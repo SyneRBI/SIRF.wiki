@@ -4,6 +4,8 @@ We are trying to move to CMake. Building SIRF assumes that you have put iUtiliti
 
     cd SIRF
     ln -s ../iUtilities
+    ln -s ../xSTIR
+    ln -s ../xGadgetron
 
 etc
 
@@ -11,6 +13,8 @@ We are trying to make the isntallation easier by making a "super-build", but as 
 
 First steps include installing a number of packages including [[STIR|http://stir.sourceforge.net]], [[ismrmrd|https://ismrmrd.github.io/]], [[gadgetron|http://gadgetron.github.io/]], etc. Please get their source
 by cloning from https://github.com/CCPPETMR. Each of these packages has its own installation instructions which you will need to follow. We recommend building these all in a folder called build, and installing these all in a folder called install (set <CMAKE_INSTALL_PREFIX>). You also need [[SWIG||http://www.swig.org]] and of course either Python or MATLAB (or both).
+
+See below for specific caveats when you want to use MATLAB.
 
 # Steps on Linux
 
@@ -53,17 +57,28 @@ Probably the above works as well.
 
 # Steps on Windows
 
-This is Work in Progress and painful. These are steps that KT followed (currently still trying):
+Note: compiling Gadgetron on Windows is currently quite hard. Instructions are [[here|https://github.com/gadgetron/gadgetron/wiki/Windows-Installation-VS2013]]. As an alternative, we normally run Gadgetron on our VM, and let
+SIRF communicate to that. Instructions to follow.
+
+Building SIRF on Windows Work in Progress and painful. These are steps that KT followed (currently still trying):
 
 1. Get Visual Studio Community Edition 2015 (free). Install with custom options and select C++ and "Python Tools for Visual Studio". You probably also want to select the git and github add-ons such that you don't need to install these separately.
 
 2. Get HDF5 libraries from https://support.hdfgroup.org/HDF5/release/obtain518.html (use the 64-bit, VS2015 version) and install
 
-3. Install [[Anaconda|https://www.continuum.io/downloads#windows]], use the 64-bit version.
+3. Install [[Anaconda|https://www.continuum.io/downloads#windows]], use the 64-bit version. After this, you probably want to open a command prompt and type
+
+    conda update conda
+    conda update --all
 
 4. Install [[Boost|http://www.boost.org]]. KT got it from https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-14.0-64.exe/download
 
-5. Instal [[FFTW|http://www.fftw.org/]]. KT got it from ftp://ftp.fftw.org/pub/fftw/fftw-3.3.5-dll64.zip
+5. Install [[FFTW|http://www.fftw.org/]]. KT got it from ftp://ftp.fftw.org/pub/fftw/fftw-3.3.5-dll64.zip. Unzip this file
+in a separate folder. Open your "Developer Command Prompt for VS2015". cd to the folder and execute
+
+     lib /machine:x64 /def:libfftw3f-3.def
+     lib /machine:x64 /def:libfftw3-3.def
+     lib /machine:x64 /def:libfftw3l-3.def
 
 6. git clone SIRF etc
 
@@ -73,3 +88,22 @@ This is Work in Progress and painful. These are steps that KT followed (currentl
 
 9. Somehow tell Python where everything is.
 
+# MATLAB caveats
+
+There are a few caveats:
+
+- Our FindMATLAB.cmake does its best to find the location of your MATLAB but can fail. It’s best to specify this from the start. On KT's system this works as follows(only the first time you run CMake)
+
+    $CCMAKE -DMATLAB_ROOT=/cs/sys/software0/Matlab/matlab-R2016a path_to_SIRF
+
+- You have to compile EVERYTHING with a MATLAB compatible compiler. Check for instance
+https://uk.mathworks.com/support/sysreq/previous_releases.html
+On Linux/Mac you can do this as follows
+
+    CC=gcc-4.7 CXX=g++4.7 ccmake ...
+
+If you don’t want to do this, you will have problems (on Linux only?) with shared libraries that MATLAB supplies which are older than the ones you used. See also next point.
+
+- You might still have problems which you could try to resolve by pre-loading your shared libraries. On Linux (in bash):
+
+    LD_PRELOAD=/lib64/libstdc++.so.6:/lib64/libhdf5.so matlab&
