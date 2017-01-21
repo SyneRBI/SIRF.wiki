@@ -60,29 +60,32 @@ Probably the above works as well.
 Note: compiling Gadgetron on Windows is currently quite hard. Instructions are [[here|https://github.com/gadgetron/gadgetron/wiki/Windows-Installation-VS2013]]. As an alternative, we normally run Gadgetron on our VM, and let
 SIRF communicate to that. Instructions to follow.
 
-Building SIRF on Windows Work in Progress and painful. These are steps that KT followed (currently still trying):
+Building SIRF on Windows Work in Progress and painful. Note that VS2015 by default comes only with the 32-bit tools. You could try to get the 64-bit tools but it's probably not worth it. 
+
+These are steps that KT followed (currently still trying):
 
 1. Get Visual Studio Community Edition 2015 (free). Install with custom options and select C++ and "Python Tools for Visual Studio". You probably also want to select the git and github add-ons such that you don't need to install these separately.
 
-2. Get HDF5 libraries from https://support.hdfgroup.org/HDF5/release/obtain518.html (use the 64-bit, VS2015 version) and install
+2. Get HDF5 libraries from https://support.hdfgroup.org/HDF5/release/obtain518.html (use the 32-bit, VS2015 version) and install
 
-3. Install [[Anaconda|https://www.continuum.io/downloads#windows]], use the 64-bit version. After this, you probably want to open a command prompt and type
+3. Install [[Anaconda|https://www.continuum.io/downloads#windows]], use the 32-bit version. After this, you probably want to open a command prompt and type
 
     conda update conda
     conda update --all
 
-4. Install [[Boost|http://www.boost.org]]. KT got it from https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-14.0-64.exe/download
+4. Install [[Boost|http://www.boost.org]]. KT got it from https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-14.0-32.exe/download
 
-5. Install [[FFTW|http://www.fftw.org/]]. KT got it from ftp://ftp.fftw.org/pub/fftw/fftw-3.3.5-dll64.zip. Unzip this file
+5. Install [[FFTW|http://www.fftw.org/]]. KT got it from ftp://ftp.fftw.org/pub/fftw/fftw-3.3.5-dll32.zip. Unzip this file
 in a separate folder. Open your "Developer Command Prompt for VS2015". cd to the folder and execute
 
-     lib /machine:x64 /def:libfftw3f-3.def
-     lib /machine:x64 /def:libfftw3-3.def
-     lib /machine:x64 /def:libfftw3l-3.def
+     lib /def:libfftw3f-3.def
+     lib /def:libfftw3-3.def
+     lib /def:libfftw3l-3.def
 
 6. git clone SIRF etc
 
-7. Run CMake with SIRF as source, and build/SIRF as destination. Make sure CMake finds everything by setting <STIR_DIR>, <BOOST_ROOT>, <HDF5_DIR> etc etc.
+7. Run CMake with SIRF as source, and build/SIRF as destination. Make sure CMake finds everything by setting <STIR_DIR>, <BOOST_ROOT>, <HDF5_DIR> etc etc. Some examples
+- set <BOOST_ROOT> to something like <C:/Users/krisf/Documents/devel/boost_1_63_0> if that is where you installed it. Note that if you don't see the <BOOST_ROOT> variable, you have to tick the "Advanced" box.
 
 8. Run Visual Studio, open the SIRF solution. Build the default target (probably in Release mode), and then the INSTALL target.
 
