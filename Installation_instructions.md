@@ -12,10 +12,17 @@ etc
 We are trying to make the isntallation easier by making a "super-build", but as this is not yet available, you have to work a bit harder.
 
 First steps include installing a number of packages including [[STIR|http://stir.sourceforge.net]], [[ismrmrd|https://ismrmrd.github.io/]], [[gadgetron|http://gadgetron.github.io/]], etc. Please get their source
-by cloning from https://github.com/CCPPETMR. Each of these packages has its own installation instructions which you will need to follow. We recommend building these all in a folder called build, and installing these all in a folder called install (set <CMAKE_INSTALL_PREFIX>). You also need [[SWIG||http://www.swig.org]] and of course either Python or MATLAB (or both).
+by cloning from https://github.com/CCPPETMR. Each of these packages has its own installation instructions which you will need to follow. 
+
+# General notes
+
+We recommend building these all in a folder called build, and installing these all in a folder called install (set <CMAKE_INSTALL_PREFIX>). You also need [[SWIG||http://www.swig.org]] and of course either Python or MATLAB (or both).
 
 See below for specific caveats when you want to use MATLAB.
 
+## Note for Windows users
+When running CMake, it is important to select the correct 'generator'. This page is written for Visual Studio 2015 with
+64bit development, so be careful to use 
 # Steps on Linux
 
 The following lines are an example how you could build (I’ve actually not tested the exact lines below!). Obviously you will need to change paths. The first lines use csh syntax, but bash will look similar.
@@ -60,36 +67,38 @@ Probably the above works as well.
 Note: compiling Gadgetron on Windows is currently quite hard. Instructions are [[here|https://github.com/gadgetron/gadgetron/wiki/Windows-Installation-VS2013]]. As an alternative, we normally run Gadgetron on our VM, and let
 SIRF communicate to that. Instructions to follow.
 
-Building SIRF on Windows Work in Progress and painful. Note that VS2015 by default comes only with the 32-bit tools. You could try to get the 64-bit tools but it's probably not worth it. 
+Building SIRF on Windows Work in Progress and painful. Note that these instructions are for using Win64. You could try to use the 32-bit tools but it's probably not worth it. 
 
 These are steps that KT followed (currently still trying):
 
 1. Get Visual Studio Community Edition 2015 (free). Install with custom options and select C++ and "Python Tools for Visual Studio". You probably also want to select the git and github add-ons such that you don't need to install these separately.
 
-2. Get HDF5 libraries from https://support.hdfgroup.org/HDF5/release/obtain518.html (use the 32-bit, VS2015 version) and install
+2. Get HDF5 libraries from https://support.hdfgroup.org/HDF5/release/obtain518.html (use the 64-bit, VS2015 version) and install.
 
-3. Install [[Anaconda|https://www.continuum.io/downloads#windows]], use the 32-bit version. After this, you probably want to open a command prompt and type
+3. Install [[Anaconda|https://www.continuum.io/downloads#windows]], use the 64-bit version. After this, you probably want to open a command prompt and type
 
     conda update conda
     conda update --all
 
-4. Install [[Boost|http://www.boost.org]]. KT got it from https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-14.0-32.exe/download
+4. Install [[Boost|http://www.boost.org]]. KT got it from https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-14.0-64.exe/download
 
-5. Install [[FFTW|http://www.fftw.org/]]. KT got it from ftp://ftp.fftw.org/pub/fftw/fftw-3.3.5-dll32.zip. Unzip this file
+5. Install [[FFTW|http://www.fftw.org/]]. KT got it from ftp://ftp.fftw.org/pub/fftw/fftw-3.3.5-dll64.zip. Unzip this file
 in a separate folder. Open your "Developer Command Prompt for VS2015". cd to the folder and execute
 
-     lib /def:libfftw3f-3.def
-     lib /def:libfftw3-3.def
-     lib /def:libfftw3l-3.def
+     lib /machine:x64 /def:libfftw3f-3.def
+     lib /machine:x64 /def:libfftw3-3.def
+     lib /machine:x64 /def:libfftw3l-3.def
 
-6. git clone SIRF etc
+6. Get SWIG. KT used http://prdownloads.sourceforge.net/swig/swigwin-3.0.11.zip and extracted.
 
-7. Run CMake with SIRF as source, and build/SIRF as destination. Make sure CMake finds everything by setting <STIR_DIR>, <BOOST_ROOT>, <HDF5_DIR> etc etc. Some examples
+7. git clone SIRF etc
+
+8. Run CMake with SIRF as source, and build/SIRF as destination. Make sure CMake finds everything by setting <STIR_DIR>, <BOOST_ROOT>, <HDF5_DIR> etc etc. Some examples
 - set <BOOST_ROOT> to something like <C:/Users/krisf/Documents/devel/boost_1_63_0> if that is where you installed it. Note that if you don't see the <BOOST_ROOT> variable, you have to tick the "Advanced" box.
 
-8. Run Visual Studio, open the SIRF solution. Build the default target (probably in Release mode), and then the INSTALL target.
+9. Run Visual Studio, open the SIRF solution. Build the default target (probably in Release mode), and then the INSTALL target.
 
-9. Somehow tell Python where everything is.
+10. Somehow tell Python where everything is.
 
 # MATLAB caveats
 
