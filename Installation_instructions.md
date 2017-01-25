@@ -15,14 +15,17 @@ First steps include installing a number of packages including [[STIR|http://stir
 by cloning from https://github.com/CCPPETMR. Each of these packages has its own installation instructions which you will need to follow. 
 
 # General notes
-
+For most people it's probably easiest to use `cmake-gui` to get a GUI. You can also use `cmake` from the command line but this doesn't allow you to adjust variables so easily.
+ 
 We recommend building these all in a folder called build, and installing these all in a folder called install (set `CMAKE_INSTALL_PREFIX`). You also need [[SWIG||http://www.swig.org]] and of course either Python or MATLAB (or both).
 
 See below for specific caveats when you want to use MATLAB.
 
 ## Note for Windows users
 When running CMake, it is important to select the correct 'generator'. This page is written for Visual Studio 2015 with
-64bit development, so be careful to use the "Visual Studio 14 2015 Win64" generator.
+64bit development, so be careful to use the "Visual Studio 14 2015 Win64" generator. 
+
+**Please use a very recent CMake (at least 3.7.2) on Windows**. Older versions will likely fail to find your HDF5 files due to bugs.
 
 # Steps on Linux
 
