@@ -1,15 +1,9 @@
 This page can be used to document how to build SIRF under various scenarios. Please add yours.
 
-We are moving to CMake. Building SIRF assumes that you have put iUtilities, xGadgetron and xSTIR as sub-folders of STIR. This will happen automatically soon. If it doesn't yet, you can always symbolically link your iUtilities etc folders into SIRF (but it's probably easier to clone inside SIRF).
+Currently you will find INSTALL files in various sub-directories. These will likely still work.
+However, we are moving to CMake to make the building process of SIRF a single process as opposed to various bits for the sub-projects.
 
-    cd SIRF
-    ln -s ../iUtilities
-    ln -s ../xSTIR
-    ln -s ../xGadgetron
-
-etc
-
-We are trying to make the installation easier by making a "super-build", but as this is not yet available, you have to work a bit harder.
+Note that we are trying to make the installation easier by making a "super-build", but as this is not yet available, so currently you have to work a bit harder.
 
 First steps include installing a number of packages including [[STIR|http://stir.sourceforge.net]], [[ismrmrd|https://ismrmrd.github.io/]], [[gadgetron|http://gadgetron.github.io/]], etc. Please get their source
 by cloning from https://github.com/CCPPETMR. Each of these packages has its own installation instructions which you will need to follow. 
@@ -104,7 +98,7 @@ Sadly there seems to be a bug in the CMake files for HDF5 which causes linking e
 
 6. Get SWIG. KT used http://prdownloads.sourceforge.net/swig/swigwin-3.0.11.zip and extracted it. You could add this folder to your PATH, or set `SWIG_EXECUTABLE` when running CMake.
 
-7. git clone SIRF etc
+7. git clone SIRF
 
 8. Run CMake with SIRF as source, and build/SIRF as destination. Make sure CMake finds everything by setting `STIR_DIR`, `BOOST_ROOT`, `HDF5_DIR` etc etc. First run Configure and hope for the best. If bits are missing, set the variables
 appropriately. Some examples for the local settings used by KT that might help you:
