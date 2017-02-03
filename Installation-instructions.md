@@ -68,7 +68,7 @@ These are steps that KT followed:
 
 1. Get Visual Studio Community Edition 2015 (free). Install with custom options and select C++ and "Python Tools for Visual Studio". You probably also want to select the git and github add-ons such that you don't need to install these separately.
 
-2. Get HDF5 libraries from https://support.hdfgroup.org/HDF5/release/obtain518.html (use the 64-bit, VS2015 version) and install.
+2. Get HDF5 libraries from https://support.hdfgroup.org/HDF5/release/obtain518.html (use the 64-bit, VS2015 version) and install (please use version 1.8.18). You could create an environment variable `HDF5_ROOT` to point to the folder where you extracted it, e.g. `C:/Program Files/HDF_Group/HDF5/1.8.18/`.
 
 3. Install [[Anaconda|https://www.continuum.io/downloads#windows]], use the 64-bit version. After this, you probably want to open a command prompt and type
     ```
@@ -90,8 +90,9 @@ in a separate folder. Open your "Developer Command Prompt for VS2015". cd to the
 You could create an environment variable `FFTW3_ROOT_DIR` to point to the folder where you extracted it.
 
 6. Compile ismrmrd and optionally Gadgetron. Instructions are [[here|https://github.com/gadgetron/gadgetron/wiki/Windows-Installation-VS2013]] but we recommend the following
-   * ismrmrd can be built using normal CMake (see also below for some info on setting relevant variables). 
-Sadly there seems to be a bug in the CMake files for HDF5 which causes linking errors. After configuring, we had to set
+   * ismrmrd can be built using normal CMake (see also below for some info on setting relevant variables). If it doesn't find your HDF5 libraries, either set an environment variable `HDF5_ROOT` as above, or add a CMake variable in the GUI called `HDF5_ROOT` of type `Path` and set it.
+
+     Sadly there seems to be a bug in the CMake files for HDF5 which causes linking errors. After configuring, we had to set
 `HDF5_hdf5_LIBRARY_RELEASE` to `C:/Program Files/HDF_Group/HDF5/1.8.18/lib/libhdf5.lib;C:/Program Files/HDF_Group/HDF5/1.8.18/lib/zlib.lib;C:/Program Files/HDF_Group/HDF5/1.8.18/lib/szip.lib`
 
    * Compiling Gadgetron on Windows is currently quite hard. As an alternative, we normally run Gadgetron on our VM, and let SIRF communicate to that by forwarding port 9002 to the VM. Instructions are in xGadgetron\INSTALL.txt.
