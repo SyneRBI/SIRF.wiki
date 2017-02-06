@@ -92,9 +92,11 @@ You could create an environment variable `FFTW3_ROOT_DIR` to point to the folder
 6. Compile ismrmrd and optionally Gadgetron. Instructions are [[here|https://github.com/gadgetron/gadgetron/wiki/Windows-Installation-VS2013]] but we recommend the following
    * ismrmrd can be built using normal CMake (see also below for some info on setting relevant variables). If it doesn't find your HDF5 libraries, either set an environment variable `HDF5_ROOT` as above, or add a CMake variable in the GUI called `HDF5_ROOT` of type `Path` and set it.
 
-     Sadly there seems to be a bug in the CMake files for HDF5 which causes linking errors. After configuring, we had to set
-`HDF5_hdf5_LIBRARY_RELEASE` to `C:/Program Files/HDF_Group/HDF5/1.8.18/lib/libhdf5.lib;C:/Program Files/HDF_Group/HDF5/1.8.18/lib/zlib.lib;C:/Program Files/HDF_Group/HDF5/1.8.18/lib/szip.lib`
+     Sadly there seems to be a bug in the CMake files for HDF5 which causes linking errors. Here are some alternative solutions how to fix this in CMake after configuring:
+        - set `HDF5_hdf5_LIBRARY_RELEASE` to `C:/Program Files/HDF_Group/HDF5/1.8.18/lib/libhdf5.lib;C:/Program Files/HDF_Group/HDF5/1.8.18/lib/zlib.lib;C:/Program Files/HDF_Group/HDF5/1.8.18/lib/szip.lib`
+        - Or you can use `C:/Program Files/HDF_Group/HDF5/1.8.18/lib/hdf5.lib` but then add `-DH5_BUILT_AS_DYNAMIC_LIB=1` to your `CMAKE_C_FLAGS` and `CMAKE_CXX_FLAGS`.
 
+     You can probably use the files from Anaconda2 as well, but have to use the same fixes.
    * Compiling Gadgetron on Windows is currently quite hard. As an alternative, we normally run Gadgetron on our VM, and let SIRF communicate to that by forwarding port 9002 to the VM. Instructions are in xGadgetron\INSTALL.txt.
 
 6. Get SWIG. KT used http://prdownloads.sourceforge.net/swig/swigwin-3.0.11.zip and extracted it. You could add this folder to your PATH, or set `SWIG_EXECUTABLE` when running CMake.
@@ -103,7 +105,7 @@ You could create an environment variable `FFTW3_ROOT_DIR` to point to the folder
 
 8. Run CMake with SIRF as source, and build/SIRF as destination. Make sure CMake finds everything by setting `STIR_DIR`, `BOOST_ROOT`, `HDF5_DIR` etc etc. First run Configure and hope for the best. If bits are missing, set the variables
 appropriately. Some examples for the local settings used by KT that might help you:
-  - Best to set `CMAKE_INSTALL_PREFIX` first. A future configure might find more stuff. KT used `C:/Users/krisf/Documents/devel/install-VC`.
+  - Best to set `CMAKE_INSTALL_PREFIX` first and then Configure again. This configure might find more stuff. KT used `C:/Users/krisf/Documents/devel/install-VC`.
   - set `BOOST_ROOT` to something like `C:/Users/krisf/Documents/devel/boost_1_63_0` if that is where you installed it. Note that if you don't see the `BOOST_ROOT` variable, you have to tick the "Advanced" box.
   - set `FFTW3F_LIBRARY` to `C:/Users/krisf/Documents/devel/fftw-3.3.5-dll64/libfftw3f-3.lib` and  `FFTW3_INCLUDE_DIR` to `C:/Users/krisf/Documents/devel/fftw-3.3.5-dll64/`  (you will have to tick the "Advanced" box).
   - set `ISMRMRD_DIR` to `C:/Users/krisf/Documents/devel/install-VC/lib/cmake/ISMRMRD`
