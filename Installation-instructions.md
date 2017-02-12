@@ -58,7 +58,8 @@ The following lines are an example how you could build (I’ve actually not test
 
 # Steps on MacOS
 
-Probably the above works as well.
+The above instructions using CMake are likely to work on MacOS. Alternatively, the script `build-mac` can be used for the MR components of this software. Instructions are in a comment at the top of the script. Essentially it sets environment variables and calls `make` for the various sub-folders. 
+
 
 # Steps on Windows
 
