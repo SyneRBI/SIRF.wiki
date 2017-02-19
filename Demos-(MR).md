@@ -1,4 +1,4 @@
-MATLAB and Python demo files are provided as described below. Demo files are located in `SIRF/src/xGadgetron/examples/Matlab` or `SIRF/src/xGadgetron/examples/Python`. Matlab files also need `ccp_libload.m` on your path (this is in the same folder as the demos). Matlab demos work best with the Image Processing Toolbox.
+MATLAB and Python demo files are provided as described below. Demo files are located in `SIRF/src/xGadgetron/examples/Matlab` or `SIRF/src/xGadgetron/examples/Python`. Matlab files also need `ccp_libload.m` on your path (this is in the same folder as the demos). Matlab demos work best with the Image Processing Toolbox. Most demos make explicit use of gadgets from the Gadgetron, but this is hidden from the user in `grappa_basic` and `fully_sampled_recon`.
 
 `acquisitions_handling.m` Demonstrates some methods for accessing and manipulating data.
 
@@ -9,7 +9,7 @@ Python only. Demonstrates methods for calculating coil sensitivity maps.
 Demo showing reconstruction of fully sampled MR data. Includes info on example data sets.
 
 `fully_sampled_recon.m` 
-Alternative Matlab demo for recon of fully sampled data.
+Alternative Matlab demo for recon of fully sampled data. 
 
 `fully_sampled_recon_single_chain.m` & `fully_sampled_recon_single_chain.py`
 Demo with data procssing and recon in a single chain
@@ -25,7 +25,7 @@ Matlab function to simulate the ISMRMRD HDF5 data from a GRAPPA undersampled acq
 `grappa_and_steepest_descent.m` Demo showing use of functionality for getting coil sensitivity maps and setting an acquisition model.
 
 `grappa_basic.m` & `grappa_basic.py`
-Demo showing basic reconstruction of data acquired with GRAPPA undersampling.
+Demo showing basic reconstruction of data acquired with GRAPPA undersampling. No explicit gadgets mentioned.
 
 `grappa_detail.m` & `grappa_detail.py`
 Similar to `grappa_basic.m` or `grappa_detail.py` but with more annotations in code, output of g-factors and explicit mention of Gadgets.
