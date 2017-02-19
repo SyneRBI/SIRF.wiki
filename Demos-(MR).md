@@ -1,5 +1,7 @@
 MATLAB and Python demo files are provided as described below. Demo files are located in `SIRF/src/xGadgetron/examples/Matlab` or `SIRF/src/xGadgetron/examples/Python`. Matlab files also need `ccp_libload.m` on your path (this is in the same folder as the demos).
 
+`acquisitions_handling.m` Demonstrates some methods for accessing and manipulating data.
+
 `coil_sensitivity_maps.py`
 Python only. Demonstrates methods for calculating coil sensitivity maps.
 
