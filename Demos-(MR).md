@@ -1,4 +1,7 @@
-MATLAB and Python demo files are provided as described below. Demo files are located in `SIRF/src/xGadgetron/examples/Matlab` or `SIRF/src/xGadgetron/examples/Python`. Matlab files also need `ccp_libload.m` on your path (this is in the same folder as the demos). Matlab demos work best with the Image Processing Toolbox. Most demos make explicit use of gadgets from the Gadgetron, but this is hidden from the user in `grappa_basic` and `fully_sampled_recon`.
+MATLAB and Python demo files are provided. Matlab demos provide improved graphical output when the user has the Image Processing Toolbox. 
+
+
+Demo files are located in `SIRF/src/xGadgetron/examples/Matlab` or `SIRF/src/xGadgetron/examples/Python`. Matlab files also need `ccp_libload.m` on your path (this is in the same folder as the demos).  Most demos make explicit use of gadgets from the Gadgetron, but this is hidden from the user in `grappa_basic` and `fully_sampled_recon`.
 
 `acquisitions_handling.m` Demonstrates some methods for accessing and manipulating data.
 
