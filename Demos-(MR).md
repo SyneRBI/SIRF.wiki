@@ -1,13 +1,22 @@
-MATLAB and Python demo files are provided. Matlab demos provide improved graphical output when the user has the Image Processing Toolbox. 
+MATLAB and Python demo files are provided. Matlab demos will provide improved graphical output if the user has the MATLAB Image Processing Toolbox installed. 
 
-Demo files are located:
+All MR demo files currently use Gadgetron behind-the-scenes as the reconstruction engine, however the demos located in the folders named "MR" (with no "Gadgetron" in the name) hide this from the user and in principle could use a different engine in the future. The folders are:
 
- SIRF/examples/Matlab/MR
- SIRF/examples/Matlab/MR/Gadgetron
- SIRF/examples/Python/MR
- SIRF/examples/Python/MR/Gadgetron
+    SIRF/examples/Matlab/MR
+    SIRF/examples/Matlab/MR/Gadgetron
+    SIRF/examples/Python/MR
+    SIRF/examples/Python/MR/Gadgetron
 
-Demo files are located in `SIRF/examples/Matlab` or `SIRF/examples/Python`. Within thMatlab files also need `ccp_libload.m` on your path (this is in the same folder as the demos).  Most demos make explicit use of gadgets from the Gadgetron, but this is hidden from the user in `grappa_basic` and `fully_sampled_recon`.
+For MATLAB, the demo and code folders need to be on your MATLAB path. You can do this:
+  
+    addpath( fullfile( getenv('HOME'), 'SIRF', 'src', 'common')) ;
+    addpath( fullfile( getenv('HOME'), 'SIRF', 'src', 'iUtilities')) ;
+    addpath( fullfile( getenv('HOME'), 'SIRF', 'src', 'xGadgetron', 'mGadgetron')) ;
+    addpath( fullfile( getenv('HOME'), 'SIRF', 'examples', 'Matlab' , 'MR')) ;
+    addpath( fullfile( getenv('HOME'), 'SIRF', 'examples', 'Matlab' , 'MR', 'Gadgetron' )) ;
+
+    
+Matlab files also need `ccp_libload.m` on your path (this is in the same folder as the demos).  Most demos make explicit use of gadgets from the Gadgetron, but this is hidden from the user in `grappa_basic` and `fully_sampled_recon`.
 
 `acquisitions_handling.m` Demonstrates some methods for accessing and manipulating data.
 
