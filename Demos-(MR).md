@@ -18,7 +18,7 @@ For MATLAB, the demo and code folders need to be on your MATLAB path. Assuming t
     
 Most demos make explicit use of gadgets from the Gadgetron, but this is hidden from the user in `grappa_basic` and `fully_sampled_recon`.
 
-## GRAPPA under sampled reconstructions
+## GRAPPA Undersampled reconstructions
 `gen_us_data.m`  (requires `add_noise.m`)
 Matlab function to create an ISMRMRD HDF5 data file simulating a GRAPPA undersampled acquisition.
 
