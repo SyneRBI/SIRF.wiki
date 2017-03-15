@@ -18,7 +18,7 @@ For MATLAB, the demo and code folders need to be on your MATLAB path. Assuming t
     
 Most demos make explicit use of gadgets from the Gadgetron, but this is hidden from the user in `grappa_basic` and `fully_sampled_recon`.
 
-## GRAPPA Undersampled reconstructions
+### GRAPPA Undersampled reconstructions
 `gen_us_data.m`  (requires `add_noise.m`)
 Matlab function to create an ISMRMRD HDF5 data file simulating a GRAPPA undersampled acquisition.
 
@@ -30,7 +30,7 @@ Demo showing basic reconstruction of data acquired with GRAPPA undersampling. No
 `grappa_detail.m` & `grappa_detail.py`
 Similar to `grappa_basic.m` or `grappa_detail.py` but with more annotations in code, output of g-factors and explicit mention of Gadgets.
 
-## Fully Sampled Data Reconstructions
+### Fully Sampled Data Reconstructions
 `fully_samp_basic.m`
 Demo showing reconstruction of fully sampled MR data. Includes info on example data sets.
 
@@ -46,7 +46,7 @@ Demo with data procssing and recon in a single gadget chain
 Demo showing the data reading and reconstruction process split into 3 separate Gadgetron chains with data interaction (filtering applied) between the chains.
 
 
-## Other
+### Other
 `acquisitions_handling.m` Gives a flavour of methods for accessing and manipulating data.
 
 `coil_sensitivity_maps.py`
