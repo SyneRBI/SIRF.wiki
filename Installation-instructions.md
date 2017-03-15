@@ -8,7 +8,7 @@ A strength of SIRF is that it uses the expertise of other well-developed Open So
 * [[ISMRMRD|https://ismrmrd.github.io/]] required for handling of MRI data in ISMRMRD format,
 * [[Gadgetron|http://gadgetron.github.io/]] required for the reconstruction of MR data.
 
-Instructions for ISMRMRD and Gadgetron installation can be found from the [[Gadgetron Wiki|https://github.com/gadgetron/gadgetron/wiki]] (expand menu on right hand side).
+Instructions for ISMRMRD and Gadgetron installation can be found on the [[Gadgetron Wiki|https://github.com/gadgetron/gadgetron/wiki]] (expand menu on right hand side).
 
 If you have manufacturer's MR raw data, it will need to be converted to ISMRMRD format using tools such as `siemens_to_ismrmrd` available from the [[ISMRMRD Git site|https://github.com/ismrmrd]], or the SIRF [[siemens_to_ismrmrd clone|https://github.com/CCPPETMR/siemens_to_ismrmrd]] .
  
