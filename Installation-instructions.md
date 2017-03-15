@@ -1,12 +1,16 @@
-This page can be used to document how to build SIRF under various scenarios. Please add yours.
+These instructions are for building SIRF under various scenarios. Please add or amend.
 
-Currently you will find INSTALL files in various sub-directories. These will likely still work.
-However, we are moving to CMake to make the building process of SIRF a single process as opposed to various bits for the sub-projects.
+A strength of SIRF is that it uses the expertise of other well-developed Open Source packages for medical image reconstruction. A downside is that these external packages and their dependencies need to be installed. Within SIRF, there are various components that need to be built. We are moving towards a single "super-build" but this is not yet ready. Currently installation requires two steps - first the external packages and second the components of SIRF.
 
-Note that we are trying to make the installation easier by making a "super-build", but as this is not yet available, so currently you have to work a bit harder.
 
-First steps include installing a number of packages including [[STIR|http://stir.sourceforge.net]], [[ismrmrd|https://ismrmrd.github.io/]], [[gadgetron|http://gadgetron.github.io/]], etc. Please get their source
-by cloning from https://github.com/CCPPETMR. Each of these packages has its own installation instructions which you will need to follow. 
+**First steps:** The external packages required are listed below. We have cloned these projects so that you can build against versions we have tested. The clones are located here: https://github.com/CCPPETMR
+* [[STIR|http://stir.sourceforge.net]] required for PET reconstruction,
+* [[ISMRMRD|https://ismrmrd.github.io/]] required for handling of MRI data in ISMRMRD format,
+* [[Gadgetron|http://gadgetron.github.io/]] required for the reconstruction of MR data.
+
+If you have manufacturer's MR raw data, you will need to convert to ISMRMRD format using tools such as `siemens_to_ismrmrd` available from the [[ISMRMRD Git site|https://github.com/ismrmrd]], or the SIRF [[siemens_to_ismrmrd clone|https://github.com/CCPPETMR/siemens_to_ismrmrd]] .
+ 
+**Second Steps:** The SIRF components need to be built (either individually, or using CMake). We are moving to a CMake building process to handle the building of all the SIRF components and installation of their dependencies. Currently you will also find INSTALL files in various sub-directories with instructions for separately building the SIRF components. These will likely still work.
 
 # General notes
 For most people it's probably easiest to use `cmake-gui` to get a GUI. You can also use `cmake` from the command line but this doesn't allow you to adjust variables so easily.
@@ -58,7 +62,7 @@ The following lines are an example how you could build (I’ve actually not test
 
 # Steps on MacOS
 
-The above instructions using CMake are likely to work on MacOS. Alternatively, the script `build-mac` can be used for the MR components of this software. Instructions are in a comment at the top of the script. Essentially it sets environment variables and calls `make` for the various sub-folders. 
+The above instructions using CMake are likely to work on MacOS. Alternatively, the script `build-mac` can be used for the MR components of this software. Instructions are in a comment at the top of the script. Essentially it sets environment variables and calls `make` for the various SIRF sub-folders. 
 
 
 # Steps on Windows
