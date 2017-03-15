@@ -7,7 +7,7 @@ All MR demo files currently use Gadgetron behind-the-scenes as the reconstructio
     SIRF/examples/Python/MR
     SIRF/examples/Python/MR/Gadgetron
 
-For MATLAB, the demo and code folders need to be on your MATLAB path. You can do this:
+For MATLAB, the demo and code folders need to be on your MATLAB path. Assuming there is an environment variable set called "HOME" you can modify the MATLAB path as follows:
   
     addpath( fullfile( getenv('HOME'), 'SIRF', 'src', 'common')) ;
     addpath( fullfile( getenv('HOME'), 'SIRF', 'src', 'iUtilities')) ;
@@ -16,29 +16,11 @@ For MATLAB, the demo and code folders need to be on your MATLAB path. You can do
     addpath( fullfile( getenv('HOME'), 'SIRF', 'examples', 'Matlab' , 'MR', 'Gadgetron' )) ;
 
     
-Matlab files also need `ccp_libload.m` on your path (this is in the same folder as the demos).  Most demos make explicit use of gadgets from the Gadgetron, but this is hidden from the user in `grappa_basic` and `fully_sampled_recon`.
+Most demos make explicit use of gadgets from the Gadgetron, but this is hidden from the user in `grappa_basic` and `fully_sampled_recon`.
 
-`acquisitions_handling.m` Demonstrates some methods for accessing and manipulating data.
-
-`coil_sensitivity_maps.py`
-Python only. Demonstrates methods for calculating coil sensitivity maps.
-
-`fully_samp_basic.m`
-Demo showing reconstruction of fully sampled MR data. Includes info on example data sets.
-
-`fully_sampled_recon.m` 
-Alternative Matlab demo for recon of fully sampled data. 
-
-`fully_sampled_recon_single_chain.m` & `fully_sampled_recon_single_chain.py`
-Demo with data procssing and recon in a single chain
-
-`fully_sampled_recon_single_chain_short.py`  Python demo that uses one gadget and a gadget set to perform the complete reconstruction.
-
-`fully_sampled_recon_threee_chains.m` & `fully_sampled_recon_threee_chains.py`
-Demo showing the data reading and reconstruction process split into 3 separate Gadgetron chains with data interaction (filtering applied) between the chains.
-
+## GRAPPA under sampled reconstructions
 `gen_us_data.m`  (requires `add_noise.m`)
-Matlab function to simulate the ISMRMRD HDF5 data from a GRAPPA undersampled acquisition.
+Matlab function to create an ISMRMRD HDF5 data file simulating a GRAPPA undersampled acquisition.
 
 `grappa_and_steepest_descent.m` Demo showing use of functionality for getting coil sensitivity maps and setting an acquisition model.
 
@@ -47,3 +29,26 @@ Demo showing basic reconstruction of data acquired with GRAPPA undersampling. No
 
 `grappa_detail.m` & `grappa_detail.py`
 Similar to `grappa_basic.m` or `grappa_detail.py` but with more annotations in code, output of g-factors and explicit mention of Gadgets.
+
+## Fully Sampled Data Reconstructions
+`fully_samp_basic.m`
+Demo showing reconstruction of fully sampled MR data. Includes info on example data sets.
+
+`fully_sampled_recon.m` 
+Alternative Matlab demo for recon of fully sampled data. 
+
+`fully_sampled_recon_single_chain.m` & `fully_sampled_recon_single_chain.py`
+Demo with data procssing and recon in a single gadget chain
+
+`fully_sampled_recon_single_chain_short.py`  Python demo that uses one gadget and a gadget set to perform the complete reconstruction.
+
+`fully_sampled_recon_threee_chains.m` & `fully_sampled_recon_threee_chains.py`
+Demo showing the data reading and reconstruction process split into 3 separate Gadgetron chains with data interaction (filtering applied) between the chains.
+
+
+## Other
+`acquisitions_handling.m` Gives a flavour of methods for accessing and manipulating data.
+
+`coil_sensitivity_maps.py`
+Python only. Demonstrates methods for calculating coil sensitivity maps.
+
