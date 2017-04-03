@@ -4,7 +4,7 @@ A strength of SIRF is that it uses the expertise of other well-developed Open So
 
 Currently we have 2 ways of installing SIRF: **manually** and using the so called **SuperBuild**.
 
-The [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild)" handles the compilation of most of the required software _automagically_. 
+The [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) handles the compilation of most of the required software _automagically_. 
 
 ## SuperBuild Installation
 
