@@ -1,6 +1,20 @@
 These instructions are for building SIRF under various scenarios. Please add or amend.
 
-A strength of SIRF is that it uses the expertise of other well-developed Open Source packages for medical image reconstruction. A downside is that these external packages and their dependencies need to be installed. Within SIRF, there are various components that need to be built. We are moving towards a single "super-build" but this is not yet ready. Currently installation requires two steps - first the external packages and second the components of SIRF.
+A strength of SIRF is that it uses the expertise of other well-developed Open Source packages for medical image reconstruction. A downside is that these external packages and their dependencies need to be installed. Within SIRF, there are various components that need to be built. 
+
+Currently we have 2 ways of installing SIRF: **manually** and using the so called **SuperBuild**.
+
+The [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild)" handles the compilation of most of the required software _automagically_. 
+
+## SuperBuild Installation
+
+To proceed with the SuperBuild one should clone the project [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) and follow the instructions at the website. The SuperBuild has been **tested on Linux** and could/should work out of the box with MacOSX. Work is in progress for the Windows platform.
+
+Although the SuperBuild is intended to save the user the pain of installing all the dependencies, we pragmatically still require the user to install a few packages: a C/C++ compiler, make and [SWIG](http://swig.org). Refer to the [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) website for more specific instructions.
+
+## Manual Installation
+
+Currently installation requires two steps - first the external packages and second the components of SIRF.
 
 
 **First steps:** The external packages required are listed below. We have cloned these projects so that you can build against versions we have tested. The clones are located here: https://github.com/CCPPETMR
