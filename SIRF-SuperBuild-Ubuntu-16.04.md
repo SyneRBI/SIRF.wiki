@@ -67,7 +67,7 @@ Ensure the correct cmake version is installed
 # 9. Open a terminal and start Gadgetron
     gadgetron
 
-# 10. Run python examples for MR and PET image reconstructions
+# 10. Run Python examples for MR and PET image reconstructions
     cd  ~/Documents/devel/SIRF-SuperBuild/SIRF/examples/Python/MR
     run python fully_sampled_recon.py 
 
