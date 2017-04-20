@@ -12,6 +12,29 @@ This manual explains how to install the SIRF-SuperBuild and its dependencies on 
 # 2. Install dependencies for ISMRMRD and Gadgetron
     sudo apt-get install libhdf5-serial-dev cmake git-core libboost-all-dev build-essential libfftw3-dev h5utils hdf5-tools python-dev python-numpy liblapack-dev libxml2-dev libxslt-dev libarmadillo-dev libace-dev python-h5py python-matplotlib python-libxml2 gcc-multilib python-psutil libgtest-dev nvidia-cuda-toolkit libplplot-dev 
 
+    libhdf5-serial-dev 
+    cmake 
+    git-core 
+    libboost-all-dev 
+    build-essential 
+    libfftw3-dev 
+    h5utils 
+    hdf5-tools 
+    python-dev python-numpy 
+    liblapack-dev 
+    libxml2-dev 
+    libxslt-dev 
+    libarmadillo-dev 
+    libace-dev 
+    python-h5py 
+    python-matplotlib 
+    python-libxml2 
+    gcc-multilib 
+    python-psutil 
+    libgtest-dev 
+    nvidia-cuda-toolkit 
+    libplplot-dev 
+
 # 3. Install Ismrmrd
     git clone https://github.com/CCPPETMR/ismrmrd.git
     cd ismrmrd/
