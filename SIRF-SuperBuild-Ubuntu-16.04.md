@@ -1,5 +1,3 @@
-**Note**: steps given below will work but we will update this text soon to simpplify the steps somewhat.
-
 This manual explains how to install the SIRF-SuperBuild and its dependencies on a clean Ubuntu 16.04 system and run a simple MR and PET image reconstruction using Python. The installation is done in a new folder devel in ~/Documents
 ```
     cd ~/Documents
@@ -46,6 +44,8 @@ Install the actual super-build
   cmake .
   make
 ```
+As opposed to running CMake with default options, you could run `cmake-gui` or `ccmake` to select some
+options, but this is out-of-scope for this page.
 # 4. Rename the example configuration file for Gadgetron
 ```
  mv INSTALL/share/gadgetron/config/gadgetron.xml.example INSTALL/share/gadgetron/config/gadgetron.xml
