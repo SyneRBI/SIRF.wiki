@@ -58,6 +58,7 @@ options, but this is out-of-scope for this page.
   export SIRF_PATH=~/Documents/devel/SIRF-SuperBuild/SIRF/
   export GADGETRON_HOME=~/Documents/devel/SIRF-SuperBuild/INSTALL/
   export ISMRMRD_HOME=~/Documents/devel/SIRF-SuperBuild/INSTALL/
+  PATH=~/Documents/devel/SIRF-SuperBuild/INSTALL/bin:$PATH
 ```
 # 6. Install Ismrmrd-python-tools
 ```
