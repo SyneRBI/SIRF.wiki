@@ -10,7 +10,7 @@ The [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) handles the compil
 
 To proceed with the SuperBuild one should clone the project [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) and follow the instructions at the website. The SuperBuild has been **tested on Linux** and could/should work out of the box with MacOSX. Work is in progress for the Windows platform.
 
-Although the SuperBuild is intended to save the user the pain of installing all the dependencies, we pragmatically still require the user to install a few packages: a C/C++ compiler, make and [SWIG](http://swig.org). Refer to the [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) website for more specific instructions.
+Although the SuperBuild is intended to save the user the pain of installing all the dependencies, we pragmatically still require the user to install a few packages: a C/C++ compiler, make and [Cmake](http://cmake.org). Refer to the [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) website for more specific instructions.
 
 ## Manual Installation
 
