@@ -37,11 +37,21 @@ Ensure the correct cmake version is installed (we need at least 3.7.2)
   sudo bash cmake-3.7.2-Linux-x86_64.sh --prefix=/opt/cmake
   export PATH=/opt/cmake/bin:$PATH
 ```
-Install the actual super-build
+Get the actual super-build. 
 ```
   git clone https://github.com/CCPPETMR/SIRF-SuperBuild
   cd SIRF-SuperBuild/
+```
+And install it
+```
   cmake .
+  make
+```
+Note that if you want to use MATLAB, you need to specify a compiler supported by MATLAB. You need to do this
+the very first time you run CMake. For instance:
+```
+  sudo apt-get install g++-4.7
+  CC=gcc-4.7 CXX=g++-4.7 cmake .
   make
 ```
 As opposed to running CMake with default options, you could run `cmake-gui` or `ccmake` to select some
