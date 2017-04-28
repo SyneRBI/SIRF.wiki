@@ -47,25 +47,35 @@ Please note that we recommend to use the SuperBuild on Linux. Steps below are fo
 First install required dependencies, see 
 https://github.com/CCPPETMR/CCPPETMR_VM/blob/master/scripts/INSTALL_prerequisites_with_apt-get.sh
 
-The following lines are an example how you could build. Obviously you will need to change paths. The first lines use csh syntax, but bash will look similar.
+The following lines are an example how you could build.
 
-    set BUILD_DIR=/slms/inm/research/tools/kris-build/
-    set INSTALL_DIR=$BUILD_DIR/install
-    setenv SRC_PATH ~/devel
+First create environment variables. This wiki currently uses csh syntax, but bash will look similar (remove `set`, and replace `setenv A B` with `export A=B`). You would want to add them to your .cshrc (or .bashrc)
+
+    # set locations according to your preference
+    set BUILD_PATH=~/devel/build/
+    set INSTALL_PATH=$BUILD_PATH/install
+    set SRC_PATH=~/devel
     # set run-time paths for later
-    setenv PYTHONPATH $INSTALL_DIR/python:$SRC_PATH/ismrmrd-python-tools
-    setenv LD_LIBRARY_PATH $INSTALL_DIR/lib:$LD_LIBRARY_PATH
+    setenv PYTHONPATH $INSTALL_PATH/python:$SRC_PATH/ismrmrd-python-tools
+    setenv LD_LIBRARY_PATH $INSTALL_PATH/lib:$LD_LIBRARY_PATH
+    setenv SIRF_PATH $SRC_PATH/SIRF
+    set path=( $INSTALL_PATH/bin $path )
+
+Now download and install
+
     # create variable that uses ccmake and above variables
     # you could use cmake or cmake-gui
-    set CCMAKE="ccmake -DCMAKE_PREFIX_PATH:PATH=$INSTALL_DIR/lib/cmake -DCMAKE_INSTALL_PREFIX=$INSTALL_DIR"
+    set CCMAKE="ccmake -DCMAKE_PREFIX_PATH:PATH=$INSTALL_PATH/lib/cmake -DCMAKE_INSTALL_PREFIX=$INSTALL_PATH"
     
+    mkdir -p $SRC_PATH
+    mkdir -p $BUILD_PATH
     cd $SRC_PATH
     git clone --recursive https://github.com/CCPPETMR/STIR
     git clone --recursive https://github.com/CCPPETMR/ismrmrd
     git clone --recursive https://github.com/CCPPETMR/gadgetron
     git clone --recursive https://github.com/CCPPETMR/SIRF
 
-    cd $BUILD_DIR
+    cd $BUILD_PATH
     
     mkdir STIR
     cd STIR
