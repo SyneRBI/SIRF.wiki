@@ -31,7 +31,7 @@ If you have manufacturer's MR raw data, it will need to be converted to ISMRMRD 
 # General notes
 For most people it's probably easiest to use `cmake-gui` to get a GUI. You can also use `cmake` from the command line but this doesn't allow you to adjust variables so easily.
  
-We recommend building these all in a folder called build, and installing these all in a folder called install (set `CMAKE_INSTALL_PREFIX`). You also need [[SWIG||http://www.swig.org]] and of course either Python or MATLAB (or both).
+We recommend building these all in a folder called build, and installing these all in a folder called install (set `CMAKE_INSTALL_PREFIX`). You also need [SWIG](http://swig.org) and of course either Python or MATLAB (or both).
 
 See below for specific caveats when you want to use MATLAB.
 
@@ -42,11 +42,15 @@ When running CMake, it is important to select the correct 'generator'. This page
 **Please use a very recent CMake (at least 3.7.2) on Windows**. Older versions will likely fail to find your HDF5 files due to bugs.
 
 # Steps on Linux
+Please note that we recommend to use the SuperBuild on Linux. Steps below are for more adventurous people!
 
-The following lines are an example how you could build (I’ve actually not tested the exact lines below!). Obviously you will need to change paths. The first lines use csh syntax, but bash will look similar.
+First install required dependencies, see 
+https://github.com/CCPPETMR/CCPPETMR_VM/blob/master/scripts/INSTALL_prerequisites_with_apt-get.sh
+
+The following lines are an example how you could build. Obviously you will need to change paths. The first lines use csh syntax, but bash will look similar.
 
     set BUILD_DIR=/slms/inm/research/tools/kris-build/
-    set INSTALL_DIR=/slms/inm/research/tools/kris-build/install
+    set INSTALL_DIR=$BUILD_DIR/install
     setenv SRC_PATH ~/devel
     # set run-time paths for later
     setenv PYTHONPATH $INSTALL_DIR/python:$SRC_PATH/ismrmrd-python-tools
@@ -55,6 +59,12 @@ The following lines are an example how you could build (I’ve actually not test
     # you could use cmake or cmake-gui
     set CCMAKE="ccmake -DCMAKE_PREFIX_PATH:PATH=$INSTALL_DIR/lib/cmake -DCMAKE_INSTALL_PREFIX=$INSTALL_DIR"
     
+    cd $SRC_PATH
+    git clone --recursive https://github.com/CCPPETMR/STIR
+    git clone --recursive https://github.com/CCPPETMR/ismrmrd
+    git clone --recursive https://github.com/CCPPETMR/gadgetron
+    git clone --recursive https://github.com/CCPPETMR/SIRF
+
     cd $BUILD_DIR
     
     mkdir STIR
@@ -68,7 +78,13 @@ The following lines are an example how you could build (I’ve actually not test
     $CCMAKE $SRC_PATH/ismrmrd
     make install
     cd ..
-    
+
+    mkdir gadgetron
+    cd gadgetron
+    $CCMAKE $SRC_PATH/gadgetron
+    make install
+    cd ..    
+
     mkdir SIRF
     cd SIRF
     $CCMAKE $SRC_PATH/SIRF
