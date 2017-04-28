@@ -6,42 +6,37 @@ Currently we have 2 ways of installing SIRF: **manually** and using the so calle
 
 The [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) handles the compilation of most of the required software _automagically_. 
 
-## SuperBuild Installation
+# SuperBuild Installation
 
 To proceed with the SuperBuild one should clone the project [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) and follow the instructions at the website. The SuperBuild has been **tested on Linux** and could/should work out of the box with MacOSX. Work is in progress for the Windows platform.
 
 Although the SuperBuild is intended to save the user the pain of installing all the dependencies, we pragmatically still require the user to install a few packages: a C/C++ compiler, make and [Cmake](http://cmake.org). Refer to the [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) website for more specific instructions.
 
-## Manual Installation
+# Manual Installation
+
+## General Notes
 
 Currently installation requires two steps - first the external packages and second the components of SIRF.
 
 
-**First steps:** The external packages required are listed below. We have cloned these projects so that you can build against versions we have tested. The clones are located here: https://github.com/CCPPETMR
+**First steps:** SIRF relies on external projects which we have forked so that you can build against versions we have tested. The forks are located here: https://github.com/CCPPETMR
 * [[STIR|http://stir.sourceforge.net]] required for PET reconstruction,
 * [[ISMRMRD|https://ismrmrd.github.io/]] required for handling of MRI data in ISMRMRD format,
 * [[Gadgetron|http://gadgetron.github.io/]] required for the reconstruction of MR data.
 
-Instructions for ISMRMRD and Gadgetron installation can be found on the [[Gadgetron Wiki|https://github.com/gadgetron/gadgetron/wiki]] (expand menu on right hand side).
+Installation instructions for ISMRMRD and Gadgetron can be found on the [[Gadgetron Wiki|https://github.com/gadgetron/gadgetron/wiki]] (expand menu on right hand side), but steps for Linux are given below.
 
 If you have manufacturer's MR raw data, it will need to be converted to ISMRMRD format using tools such as `siemens_to_ismrmrd` available from the [[ISMRMRD Git site|https://github.com/ismrmrd]], or the SIRF [[siemens_to_ismrmrd clone|https://github.com/CCPPETMR/siemens_to_ismrmrd]] .
  
-**Second Steps:** The SIRF components need to be built (either individually, or using CMake). We are moving to a CMake building process to handle the building of all the SIRF components and installation of their dependencies. Currently you will also find INSTALL files in various sub-directories with instructions for separately building the SIRF components. These will likely still work.
+**Second Steps:** SIRF needs to be built using CMake. 
 
-# General notes
 For most people it's probably easiest to use `cmake-gui` to get a GUI. You can also use `cmake` from the command line but this doesn't allow you to adjust variables so easily.
  
-We recommend building these all in a folder called build, and installing these all in a folder called install (set `CMAKE_INSTALL_PREFIX`). You also need [SWIG](http://swig.org) and of course either Python or MATLAB (or both).
+We recommend building all projects in a folder called build, and installing these all in a folder called install (set `CMAKE_INSTALL_PREFIX`). You also need [SWIG](http://swig.org) and of course either Python or MATLAB (or both).
 
 See below for specific caveats when you want to use MATLAB.
 
-## Note for Windows users
-When running CMake, it is important to select the correct 'generator'. This page is written for Visual Studio 2015 with
-64bit development, so be careful to use the "Visual Studio 14 2015 Win64" generator. 
-
-**Please use a very recent CMake (at least 3.7.2) on Windows**. Older versions will likely fail to find your HDF5 files due to bugs.
-
-# Steps on Linux
+## Steps on Linux
 Please note that we recommend to use the SuperBuild on Linux. Steps below are for more adventurous people!
 
 First install required dependencies, see 
@@ -102,14 +97,18 @@ Now download and install
     cd ..
 
 
-# Steps on MacOS
+## Steps on MacOS
 
 The above instructions using CMake are likely to work on MacOS. Alternatively, the script `build-mac` can be used for the MR components of this software. Instructions are in a comment at the top of the script. Essentially it sets environment variables and calls `make` for the various SIRF sub-folders. 
 
-
-# Steps on Windows
+## Steps on Windows
 
 Building SIRF on Windows Work in Progress and painful. Note that these instructions are for using Win64. You could try to use the 32-bit tools but it's probably not worth it. 
+
+When running CMake, it is important to select the correct 'generator'. This page is written for Visual Studio 2015 with
+64bit development, so be careful to use the "Visual Studio 14 2015 Win64" generator. 
+
+**Please use a very recent CMake (at least 3.7.2) on Windows**. 
 
 These are steps that KT followed:
 
