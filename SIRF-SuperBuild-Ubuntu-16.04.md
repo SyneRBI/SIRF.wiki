@@ -77,6 +77,7 @@ options, but this is out-of-scope for this page.
  sudo python setup.py install
 ```
 # 7. Open a terminal and start Gadgetron
+If you didn't add the PATH statement to your .bashrc, you will have to repeat them in this terminal first
 ```
  gadgetron
 ```
@@ -84,7 +85,7 @@ options, but this is out-of-scope for this page.
 Run this in your original terminal
 ```
   cd  ~/Documents/devel/SIRF-SuperBuild/SIRF/examples/Python/MR
-  run python fully_sampled_recon.py 
+  python fully_sampled_recon.py 
 
   cd ~/Documents/devel/SIRF-SuperBuild/SIRF/examples/Python/PET
   python osem_reconstruction.py
