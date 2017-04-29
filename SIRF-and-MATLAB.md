@@ -1,0 +1,43 @@
+# Using MATLAB with SIRF
+SIRF can be used from MATLAB. There are however a few things you need to be aware of...
+
+## Supported MATLAB releases and compilers
+If you want to use MATLAB, we strongly advise you to use a compiler supported by MATLAB,
+check the [MathWorks web-site](http://uk.mathworks.com/support/compilers.html). 
+
+### Linux 
+For MATLAB 2016b onwards on Linux your gcc needs to be 4.9.2, for (somewhat) older MATLAB versions
+you need gcc 4.7.2.
+
+However, Gadgetron needs a gcc version at least 4.8.  We therefore recommend to use MATLAB 2016b or more recent.
+You can try to compile Gadgetron and SIRF with different compilers (but we have not tested this).
+
+You then need to tell CMake which compiler to use. We recommend to do the following before you install SIRF.
+```
+  sudo apt-get install g++-4.9
+  export CC=gcc-4.9 
+  export CXX=g++-4.9
+```
+
+If you don’t want to use a MATLAB supported compiler, you will have problems (on Linux only?) with shared libraries that MATLAB supplies which are older than the ones you used. See also next point.
+
+You might have problems with shared libraries which you could try to resolve by pre-loading. As an
+example (but you will need to adapt this to your system):
+```
+    LD_PRELOAD=/lib64/libstdc++.so.6:/lib64/libhdf5.so matlab&
+```
+## Building does not find MATLAB
+
+Our FindMATLAB.cmake does its best to find the location of your MATLAB but can fail. It’s best to specify this from the start. You can resolve this by creating an environment variable (do this **before** you run CMake). For instance,
+on Linux when using bash
+```
+    MATLAB_ROOT=/whereever/Matlab/matlab-R2016b
+    export MATLAB_ROOT
+```
+or set the `MATLAB_ROOT` environment variable before you run CMake.
+
+## Setting the MATLAB path
+You will need to add the directory where SIRF installed the MATLAB files to your MATLAB path. For instance,
+```
+    addpath /whereever/INSTALL/matlab
+```
