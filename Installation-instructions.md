@@ -56,6 +56,8 @@ First create environment variables. This wiki currently uses csh syntax, but bas
     setenv SIRF_PATH $SRC_PATH/SIRF
     set path=( $INSTALL_PATH/bin $path )
 
+If you want to use MATLAB, check our [SIRF and MATLAB page](SIRF-and-MATLAB) for additional settings.
+
 Now download and install
 
     # create variable that uses ccmake and above variables
@@ -168,25 +170,4 @@ KT had to do
    ```
 12. Obviously you will have to set your MATLAB path as well.
 
-# MATLAB caveats
-
-There are a few caveats:
-
-- Our FindMATLAB.cmake does its best to find the location of your MATLAB but can fail. It’s best to specify this from the start. On KT's system this works as follows (only the first time you run CMake)
-    ```
-    $CCMAKE -DMATLAB_ROOT=/cs/sys/software0/Matlab/matlab-R2016a path_to_SIRF
-    ```
-or set the `MATLAB_ROOT` environment variable before you run CMake.
-
-- You have to compile EVERYTHING with a MATLAB compatible compiler. Check for instance
-https://uk.mathworks.com/support/sysreq/previous_releases.html
-On Linux/Mac you can do this as follows
-    ```
-    CC=gcc-4.7 CXX=g++4.7 ccmake ...
-    ```
-If you don’t want to do this, you will have problems (on Linux only?) with shared libraries that MATLAB supplies which are older than the ones you used. See also next point.
-
-- You might still have problems which you could try to resolve by pre-loading your shared libraries. On Linux (in bash):
-    ```
-    LD_PRELOAD=/lib64/libstdc++.so.6:/lib64/libhdf5.so matlab&
-    ```
+See also our [SIRF and MATLAB page](SIRF-and-MATLAB).
