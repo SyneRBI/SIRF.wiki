@@ -4,9 +4,14 @@ This manual explains how to install the SIRF-SuperBuild and its dependencies on 
     mkdir devel
     cd devel
 ```
+Note that this might work for other Debian-based systems as well but we have not tested this.
 # 1. Install dependencies for SIRF
 ```
- sudo apt-get install build-essential python-matplotlib g++ python-dev python-docopt git
+ sudo apt-get install build-essential git g++
+```
+You probably want Python support
+```
+ sudo apt-get install python-matplotlib python-dev python-docopt 
 ```
 # 2. Install dependencies for Gadgetron
 ```
@@ -37,6 +42,9 @@ Ensure the correct cmake version is installed (we need at least 3.7.2)
   sudo bash cmake-3.7.2-Linux-x86_64.sh --prefix=/opt/cmake
   export PATH=/opt/cmake/bin:$PATH
 ```
+Note that if you want to use MATLAB, you need to specify a compiler supported by MATLAB. Please
+check our [SIRF and MATLAB page](SIRF-and-MATLAB).
+
 Get the actual super-build. 
 ```
   git clone https://github.com/CCPPETMR/SIRF-SuperBuild
@@ -45,13 +53,6 @@ Get the actual super-build.
 And install it
 ```
   cmake .
-  make
-```
-Note that if you want to use MATLAB, you need to specify a compiler supported by MATLAB. You need to do this
-the very first time you run CMake. For instance:
-```
-  sudo apt-get install g++-4.7
-  CC=gcc-4.7 CXX=g++-4.7 cmake .
   make
 ```
 As opposed to running CMake with default options, you could run `cmake-gui` or `ccmake` to select some
