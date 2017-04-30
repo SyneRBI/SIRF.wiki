@@ -13,6 +13,8 @@ You probably want Python support
 ```
  sudo apt-get install python-matplotlib python-dev python-docopt 
 ```
+Please check also our pages with specific instructions for [SIRF and MATLAB](SIRF-and-MATLAB), and 
+[SIRF and Python](SIRF-and-Python).
 # 2. Install dependencies for Gadgetron
 ```
  sudo apt-get install \
