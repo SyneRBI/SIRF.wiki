@@ -75,8 +75,9 @@ options, but this is out-of-scope for this page.
 ```
  git clone https://github.com/ismrmrd/ismrmrd-python-tools.git
  cd ismrmrd-python-tools/
- sudo python setup.py install
+ python setup.py --user install
 ```
+(or use `python3` of course if that's your version)
 # 7. Open a terminal and start Gadgetron
 If you didn't add the PATH statement to your .bashrc, you will have to repeat them in this terminal first
 ```
