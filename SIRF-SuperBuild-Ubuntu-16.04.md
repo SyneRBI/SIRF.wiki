@@ -18,18 +18,18 @@ Please check also our pages with specific instructions for [SIRF and MATLAB](SIR
 # 2. Install dependencies for Gadgetron
 ```
  sudo apt-get install \
-    libfftw3-dev \
     h5utils \ 
-    python-dev python-numpy \
     liblapack-dev \
+    libace-dev
+```
+Installing the following will add extra functionality to Gadgetron which you might want (but are currently
+not used by SIRF).
+```
     libxml2-dev \
     libxslt-dev \
-    libarmadillo-dev \
-    libace-dev \
     python-h5py \
     python-libxml2 \
     python-psutil \
-    libgtest-dev \
     libplplot-dev 
 ```
 Optionally install CUDA suport if you have a NVidia GPU
@@ -58,7 +58,12 @@ And install it
   make
 ```
 As opposed to running CMake with default options, you could run `cmake-gui` or `ccmake` to select some
-options, but this is out-of-scope for this page.
+options. You could for instance decide to use Ubuntu packages for some of the dependencies after installing
+```
+    sudo apt-get install libfftw3-dev libboost-all-dev libhdf5-serial-dev \
+       libarmadillo-dev libgtest-dev swig
+```
+More detail on this is out-of-scope for this page.
 # 4. Rename the example configuration file for Gadgetron
 ```
  mv INSTALL/share/gadgetron/config/gadgetron.xml.example INSTALL/share/gadgetron/config/gadgetron.xml
