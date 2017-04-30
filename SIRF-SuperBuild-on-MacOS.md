@@ -1,0 +1,75 @@
+This is a page under construction with instruction how to install the SIRF SuperBuild on Mac OS. It is 
+based on the [Gadgetron Wiki page on Mac OS installation](https://github.com/gadgetron/gadgetron/wiki/Mac-OS-X-Installation) and also uses XCode and Homebrew.
+
+Please check also our pages with specific instructions for [SIRF and MATLAB](SIRF-and-MATLAB), and 
+[SIRF and Python](SIRF-and-Python).
+
+These instruction assume you install the SuperBuild in `~/Documents/devel`.
+
+** These instructions are currently untested. **
+
+# 1. Install XCode and Homebrew 
+
+Follow first two steps on the [Gadgetron Wiki](https://github.com/gadgetron/gadgetron/wiki/Mac-OS-X-Installation).
+
+# 2. Set environment variables in `~/.bash_profile` or its equivalent
+
+    ```
+    # Put homebrew paths first
+    export PATH=/usr/local/bin:/usr/local/sbin:$PATH
+
+    # Python
+    export PYTHONHOME=/usr/local/Frameworks/Python.framework/Versions/2.7
+
+    # MATLAB
+    export MATLAB_HOME=/Applications/MATLAB_R2015b.app
+    export PATH=$MATLAB_HOME/bin:$PATH
+    export DYLD_FALLBACK_LIBRARY_PATH=$DYLD_FALLBACK_LIBRARY_PATH:$MATLAB_HOME/bin/maci64
+
+    # SIRF paths
+    export PYTHONPATH=$PYTHONPATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/python
+    export DYLD_FALLBACK_LIBRARY_PATH=$LDYLD_FALLBACK_LIBRARY_PATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/lib
+    export SIRF_PATH=~/Documents/devel/SIRF-SuperBuild/SIRF
+    PATH=~/Documents/devel/SIRF-SuperBuild/INSTALL/bin:$PATH
+    ```
+
+# 3. Add the brew science formulae and the python formulae
+
+        brew tap homebrew/science
+        brew tap Homebrew/python
+
+# 4. Install dependencies
+
+        brew install wget cmake glew ace qt
+        brew install python boost-python numpy scipy
+        brew install matplotlib --with-pygtk --with-pyqt
+
+Optionally install some dependencies via brew, you can then disable building these
+in the SuperBuild
+
+        brew install boost fftw swig armadillo 
+        brew install hdf5 --enable-cxx 
+
+Optionally install extra libraries that will give you more features for Gadgetron (but are currently not used by SIRF)
+
+        brew install libxml2 --with-python 
+        brew install dcmtk doxygen docbook-xsl fop
+        pip install h5py PyXB
+
+# 5.  Install the SIRF SuperBuild:
+
+        mkdir -p ~/Documents/devel
+        cd ~/Documents/devel
+        git clone https://github.com/CCPPETMR/SIRF-SuperBuild
+        cd SIRF-SuperBuild
+        cmake .
+        make
+
+As opposed to running CMake with default options, you could run `cmake-gui` to select some
+options, for instance to use some brew packages.
+
+# 6. Optionally Install ISMRMRD Python Tools
+
+        git clone https://github.com/ismrmrd/ismrmrd-python-tools
+        cd ismrmrd-python-tools
+        python setup.py --user install
