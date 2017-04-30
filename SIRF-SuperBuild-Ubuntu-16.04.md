@@ -73,7 +73,7 @@ More detail on this is out-of-scope for this page.
 ```
   export PYTHONPATH=$PYTHONPATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/python
   export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/lib
-  export SIRF_PATH=~/Documents/devel/SIRF-SuperBuild/SIRF/
+  export SIRF_PATH=~/Documents/devel/SIRF-SuperBuild/SIRF
   PATH=~/Documents/devel/SIRF-SuperBuild/INSTALL/bin:$PATH
 ```
 # 6. Install Ismrmrd-python-tools
