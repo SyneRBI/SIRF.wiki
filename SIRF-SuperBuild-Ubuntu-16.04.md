@@ -57,6 +57,8 @@ And install it
   cmake .
   make
 ```
+If you have a multi-core system you can speed-up the compilation by using parallel builds. For instance, on a 4 core system you could try to use `make -j -l3` as opposed to `make`.
+
 As opposed to running CMake with default options, you could run `cmake-gui` or `ccmake` to select some
 options. You could for instance decide to use Ubuntu packages for some of the dependencies after installing
 ```
