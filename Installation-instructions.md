@@ -12,6 +12,9 @@ To proceed with the SuperBuild one should clone the project [SuperBuild](https:/
 
 Although the SuperBuild is intended to save the user the pain of installing all the dependencies, we pragmatically still require the user to install a few packages: a C/C++ compiler, make and [Cmake](http://cmake.org). Refer to the [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) website for more specific instructions.
 
+Please check also our pages with specific instructions for [SIRF and MATLAB](SIRF-and-MATLAB), and 
+[SIRF and Python](SIRF-and-Python).
+
 # Manual Installation
 
 ## General Notes
@@ -56,7 +59,8 @@ First create environment variables. This wiki currently uses csh syntax, but bas
     setenv SIRF_PATH $SRC_PATH/SIRF
     set path=( $INSTALL_PATH/bin $path )
 
-If you want to use MATLAB, check our [SIRF and MATLAB page](SIRF-and-MATLAB) for additional settings.
+Please check also our pages with specific instructions for [SIRF and MATLAB](SIRF-and-MATLAB), and 
+[SIRF and Python](SIRF-and-Python).
 
 Now download and install
 
