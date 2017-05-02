@@ -28,7 +28,7 @@ Follow first two steps on the [Gadgetron Wiki](https://github.com/gadgetron/gadg
 
     # SIRF paths
     export PYTHONPATH=$PYTHONPATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/python
-    export DYLD_FALLBACK_LIBRARY_PATH=$LDYLD_FALLBACK_LIBRARY_PATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/lib
+    export DYLD_FALLBACK_LIBRARY_PATH=$DYLD_FALLBACK_LIBRARY_PATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/lib
     export SIRF_PATH=~/Documents/devel/SIRF-SuperBuild/SIRF
     PATH=~/Documents/devel/SIRF-SuperBuild/INSTALL/bin:$PATH
     ```
@@ -64,7 +64,8 @@ Optionally install extra libraries that will give you more features for Gadgetro
         cd ~/Documents/devel
         git clone https://github.com/CCPPETMR/SIRF-SuperBuild
         cd SIRF-SuperBuild
-        cmake .
+        cmake -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib \
+              -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7 .
         make
 
 As opposed to running CMake with default options, you could run `cmake-gui` to select some
