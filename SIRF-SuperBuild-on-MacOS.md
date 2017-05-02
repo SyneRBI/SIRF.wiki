@@ -44,10 +44,12 @@ Follow first two steps on the [Gadgetron Wiki](https://github.com/gadgetron/gadg
         brew install python boost-python numpy scipy
         brew install matplotlib --with-pygtk --with-pyqt
 
+Check if your CMake version is at least 3.7.2. Otherwise [download and install a recent version](https://cmake.org/download/).
+
 Optionally install some dependencies via brew, you can then disable building these
 in the SuperBuild
 
-        brew install boost fftw swig armadillo 
+        brew install fftw swig armadillo 
         brew install hdf5 --enable-cxx 
 
 Optionally install extra libraries that will give you more features for Gadgetron (but are currently not used by SIRF)
