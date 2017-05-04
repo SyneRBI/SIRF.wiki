@@ -22,9 +22,9 @@ Follow first three steps on the [Gadgetron Wiki](https://github.com/gadgetron/ga
     export PYTHONHOME=/usr/local/Frameworks/Python.framework/Versions/2.7
 
     # MATLAB
-    export MATLAB_HOME=/Applications/MATLAB_R2015b.app
-    export PATH=$MATLAB_HOME/bin:$PATH
-    export DYLD_FALLBACK_LIBRARY_PATH=$DYLD_FALLBACK_LIBRARY_PATH:$MATLAB_HOME/bin/maci64
+    export MATLAB_ROOT=/Applications/MATLAB_R2015b.app
+    export PATH=$MATLAB_ROOT/bin:$PATH
+    export DYLD_FALLBACK_LIBRARY_PATH=$DYLD_FALLBACK_LIBRARY_PATH:$MATLAB_ROOT/bin/maci64
 
     # SIRF paths
     export PYTHONPATH=$PYTHONPATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/python
