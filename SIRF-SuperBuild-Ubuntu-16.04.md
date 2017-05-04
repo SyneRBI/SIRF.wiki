@@ -42,7 +42,7 @@ Ensure the correct cmake version is installed (we need at least 3.7.2)
   wget https://cmake.org/files/v3.7/cmake-3.7.2-Linux-x86_64.sh
   sudo mkdir /opt/cmake
   sudo bash cmake-3.7.2-Linux-x86_64.sh --prefix=/opt/cmake
-  export PATH=/opt/cmake/bin:$PATH
+  export PATH=/opt/cmake/cmake-3.7.2-Linux-x86_64/bin:$PATH
 ```
 Note that if you want to use MATLAB, you need to specify a compiler supported by MATLAB. Please
 check our [SIRF and MATLAB page](SIRF-and-MATLAB).
