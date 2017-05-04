@@ -59,6 +59,8 @@ Optionally install extra libraries that will give you more features for Gadgetro
         brew install dcmtk doxygen docbook-xsl fop
         pip install h5py PyXB
 
+Optionally install MKL, see our [separate page](https://github.com/CCPPETMR/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
+
 # 5.  Install the SIRF SuperBuild:
 
         mkdir -p ~/Documents/devel
@@ -68,6 +70,8 @@ Optionally install extra libraries that will give you more features for Gadgetro
         cmake -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib \
               -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7 .
         make
+
+This should run smoothly but will take a while.
 
 As opposed to running CMake with default options, you could run `cmake-gui` to select some
 options, for instance to use some brew packages. (If `cmake-gui` is not available, then try `brew cask install cmake` (with the `cask`), you may also need to remove cmake from your /Applications folder if it has been separately downloaded.)
