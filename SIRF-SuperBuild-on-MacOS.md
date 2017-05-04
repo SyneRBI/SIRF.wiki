@@ -70,7 +70,7 @@ Optionally install extra libraries that will give you more features for Gadgetro
         make
 
 As opposed to running CMake with default options, you could run `cmake-gui` to select some
-options, for instance to use some brew packages.
+options, for instance to use some brew packages. (If `cmake-gui` is not available, then try `brew cask install make` (with the `cask`), you may also need to remove cmake from your /Applications folder if it has been separately downloaded.)
 
 # 6. Optionally Install ISMRMRD Python Tools
 
