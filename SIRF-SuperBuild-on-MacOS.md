@@ -10,11 +10,11 @@ These instruction assume you install the SuperBuild in `~/Documents/devel`.
 
 # 1. Install XCode and Homebrew 
 
-Follow first two steps on the [Gadgetron Wiki](https://github.com/gadgetron/gadgetron/wiki/Mac-OS-X-Installation).
+Follow first three steps on the [Gadgetron Wiki](https://github.com/gadgetron/gadgetron/wiki/Mac-OS-X-Installation) to install Xcode and Homebrew.
 
 # 2. Set environment variables in `~/.bash_profile` or its equivalent
 
-    ```
+    
     # Put homebrew paths first
     export PATH=/usr/local/bin:/usr/local/sbin:$PATH
 
@@ -31,7 +31,7 @@ Follow first two steps on the [Gadgetron Wiki](https://github.com/gadgetron/gadg
     export DYLD_FALLBACK_LIBRARY_PATH=$DYLD_FALLBACK_LIBRARY_PATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/lib
     export SIRF_PATH=~/Documents/devel/SIRF-SuperBuild/SIRF
     PATH=~/Documents/devel/SIRF-SuperBuild/INSTALL/bin:$PATH
-    ```
+  
 
 # 3. Add the brew science formulae and the python formulae
 
@@ -39,6 +39,7 @@ Follow first two steps on the [Gadgetron Wiki](https://github.com/gadgetron/gadg
         brew tap Homebrew/python
 
 # 4. Install dependencies
+If already installed, they can be upgraded by replacing `brew install` with `brew upgrade`.
 
         brew install wget cmake glew ace qt
         brew install python boost-python numpy scipy
