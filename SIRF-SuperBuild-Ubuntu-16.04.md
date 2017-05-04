@@ -36,6 +36,8 @@ Optionally install CUDA suport if you have a NVidia GPU
 ```
   sudo apt-get install nvidia-cuda-toolkit 
 ```
+Optionally install MKL, see our [separate page](https://github.com/CCPPETMR/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
+
 # 3.  Install SIRF-SuperBuild
 Ensure the correct cmake version is installed (we need at least 3.7.2)
 ```
@@ -57,6 +59,8 @@ And install it
   cmake .
   make
 ```
+This should run smoothly but will take a while.
+
 If you have a multi-core system you can speed-up the compilation by using parallel builds. For instance, on a 4 core system you could try to use `make -j -l3` as opposed to `make`.
 
 As opposed to running CMake with default options, you could run `cmake-gui` or `ccmake` to select some
