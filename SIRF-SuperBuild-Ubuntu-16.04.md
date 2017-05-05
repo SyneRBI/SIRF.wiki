@@ -89,7 +89,7 @@ More detail on this is out-of-scope for this page.
 ```
  git clone https://github.com/ismrmrd/ismrmrd-python-tools.git
  cd ismrmrd-python-tools/
- python setup.py --user install
+ python setup.py install --user
 ```
 (or use `python3` of course if that's your version)
 # 7. Open a terminal and start Gadgetron
