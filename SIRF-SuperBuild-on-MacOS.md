@@ -74,7 +74,7 @@ Optionally install MKL, see our [separate page](https://github.com/CCPPETMR/SIRF
 This should run smoothly but will take a while.
 
 As opposed to running CMake with default options, you could run `cmake-gui` to select some
-options, for instance to use some brew packages. (If `cmake-gui` is not available, then try `brew cask install cmake` (with the `cask`), you may also need to remove the Cmake.app from your /Applications folder if it has been separately downloaded.)
+options, for instance to use some brew packages. (If `cmake-gui` is not available, then try `brew cask install cmake` (with the `cask`), to allow `brew` to do this install, you may also need to remove the `Cmake.app` from your `/Applications` folder if CMake has been separately downloaded.)
 
 Currently there is an issue with googletest (gtest) and installed libraries. Cmake results in an attempt to link with gtest libraries in your `/usr/local/lib/` if they exist. If you have previously followed the MacOS instructions for installing Gadgetron, you will have `libgtest.a` and `libgtest_main.a` from release 1.7 of gtest. When linked with the gtest compiled as part of SIRF, you may get an error. A work around is to move these files out of your `/usr/local/lib/`.
 
