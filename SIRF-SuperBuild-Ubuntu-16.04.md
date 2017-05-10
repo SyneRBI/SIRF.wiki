@@ -13,7 +13,7 @@ You probably want Python support
 ```
  sudo apt-get install python-matplotlib python-dev python-docopt 
 ```
-One of the PET Python demos (steepest_ascent.py) requires scipy. If you want to run it you need to install python-scipy
+One of the PET Python demos (steepest_ascent.py) requires scipy. If you want to run it, you need to install python-scipy
 ```
  sudo apt-get install python-scipy
 ```
