@@ -102,6 +102,15 @@ Now download and install
     make install
     cd ..
 
+## Updating
+
+If you want to try the latest version of SIRF, do update as follows:
+
+    cd $SRC_PATH/SIRF
+    git pull
+    cd $BUILD_PATH/SIRF
+    $CCMAKE $SRC_PATH/SIRF
+    make install
 
 ## Steps on MacOS
 
@@ -173,5 +182,7 @@ KT had to do
    Set PYTHONPATH=C:\Users\krisf\Documents\devel\install-VC\python;%PYTHONPATH%
    ```
 12. Obviously you will have to set your MATLAB path as well.
+
+13. To try the latest version of SIRF, pull from GitHub, run CMake, press Configure, then Generate, then Open Project, build and build project INSTALL (right-click on it and select Build).
 
 See also our [SIRF and MATLAB page](SIRF-and-MATLAB).
