@@ -183,6 +183,6 @@ KT had to do
    ```
 12. Obviously you will have to set your MATLAB path as well.
 
-13. To try the latest version of SIRF, pull from GitHub, run CMake, press Configure, then Generate, then Open Project, build and build project INSTALL (right-click on it and select Build).
+13. To try the latest version of SIRF, pull from GitHub, run CMake, press Configure, then Generate, then Open Project, build the default target (click on Build in the toolbar) and build target INSTALL (right-click on it and select Build).
 
 See also our [SIRF and MATLAB page](SIRF-and-MATLAB).
