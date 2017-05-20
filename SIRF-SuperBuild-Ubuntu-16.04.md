@@ -1,10 +1,13 @@
-This manual explains how to install the SIRF-SuperBuild and its dependencies on a clean Ubuntu 16.04 system and run a simple MR and PET image reconstruction using Python. The installation is done in a new folder devel in ~/Documents
+This manual explains how to install the SIRF-SuperBuild and its dependencies on a clean Ubuntu 16.04 system and run a simple MR and PET image reconstruction using Python. 
+
+Note that these instructions should work for most recent Ubuntu versions. We have tried Lubuntu 15.10 and Ubuntu 17.04. In principle, this might work for other Debian-based systems as well but we have not tested this.
+
+The installation is done in a new folder devel in ~/Documents
 ```
     cd ~/Documents
     mkdir devel
     cd devel
 ```
-Note that this might work for other Debian-based systems as well but we have not tested this.
 # 1. Install dependencies for SIRF
 ```
  sudo apt-get install build-essential git g++
