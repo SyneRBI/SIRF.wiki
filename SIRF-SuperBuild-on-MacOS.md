@@ -78,7 +78,16 @@ options, for instance to use some brew packages. (If `cmake-gui` is not availabl
 
 Currently there is an issue with googletest (gtest) and installed libraries. Cmake results in an attempt to link with gtest libraries in your `/usr/local/lib/` if they exist. If you have previously followed the MacOS instructions for installing Gadgetron, you will have `libgtest.a` and `libgtest_main.a` from release 1.7 of gtest in your `/usr/local/lib/`. When linked with the gtest compiled as part of SIRF, you may get an error. A work around is to move `libgtest.a` and `libgtest_main.a` out of your `/usr/local/lib/`.
 
-# 6. Optionally Install ISMRMRD Python Tools
+# 6. Rename the example configuration file for Gadgetron
+```
+ mv INSTALL/share/gadgetron/config/gadgetron.xml.example INSTALL/share/gadgetron/config/gadgetron.xml
+```
+# 7. Set SIRF pathnames 
+(you want to add this to your .bashrc)
+```
+  source ~/Documents/devel/SIRF-SuperBuild/INSTALL/bin/env_ccppetmr.sh
+```
+# 8. Optionally Install ISMRMRD Python Tools
 
         git clone https://github.com/ismrmrd/ismrmrd-python-tools
         cd ismrmrd-python-tools
