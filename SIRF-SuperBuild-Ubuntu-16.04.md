@@ -84,10 +84,7 @@ More detail on this is out-of-scope for this page.
 # 5. Set SIRF pathnames 
 (you want to add this to your .bashrc)
 ```
-  export PYTHONPATH=$PYTHONPATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/python
-  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/lib
-  export SIRF_PATH=~/Documents/devel/SIRF-SuperBuild/SIRF
-  PATH=~/Documents/devel/SIRF-SuperBuild/INSTALL/bin:$PATH
+  source ~/Documents/devel/SIRF-SuperBuild/INSTALL/bin/env_ccppetmr.sh
 ```
 # 6. Install Ismrmrd-python-tools
 ```
