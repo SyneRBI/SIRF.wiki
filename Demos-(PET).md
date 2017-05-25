@@ -5,7 +5,7 @@ SIRF distribution comes with a set of demo scripts. Those covering SIRF PET func
 
 # Basic level demos
 
-Demos of this group help basic users to get started with SIRF: they show how to use SIRF with minimal user's effort. 
+Demos of this group help basic users to get started with SIRF: they show how to use SIRF with minimal user's effort.
 
     osem_reconstruction.m and osem_reconstruction.py
 
@@ -20,9 +20,23 @@ http://stir.sourceforge.net/documentation/doxy/html/classstir_1_1OSSPSReconstruc
 
 Demos of this group are for users that are after greater involvement with the reconstruction process.
 
+    steepest_ascent.m and steepest_ascent.py
+
+These demos show how to maximize SIRF PET objective function by user's or third-party optimization algorithm.
+
     user_osmaposl.m and user_osmaposl.py
 
 These demos show how to use SIRF functionality in implementation of user's own reconstruction algorithm, using OSMAPOSL algorithm as an example.
 
+# Exploration demos
 
-Work in progress...
+Demos of this group show how to handle basic data objects involved in PET reconstruction.
+
+    using_acquisition_data.m and using_acquisition_data.py
+
+These demos show how to handle PET acquisition data using SIRF.
+
+    using_acquisition_model.m and using_acquisition_model.py
+
+These demos show how to use PET acquisition models for generating simulated acquisition data and backprojecting it to the image space (see user_osmaposl demos for the illustration on how this functionality is used by the iterative reconstruction algorithms).
+
