@@ -1,4 +1,4 @@
-SIRF distribution comes with a set of demo scripts. Those covering SIRF PET functionality are located in folders 
+The SIRF distribution comes with a set of demo scripts. Those covering SIRF PET functionality are located in folders 
 
     SIRF/examples/Matlab/PET
     SIRF/examples/Python/PET
@@ -40,3 +40,9 @@ These demos show how to handle PET acquisition data using SIRF.
 
 These demos show how to use PET acquisition models for generating simulated acquisition data and backprojecting it to the image space (see user_osmaposl demos for the illustration on how this functionality is used by the iterative reconstruction algorithms).
 
+# Interactive demos
+
+(currently only for Python)
+
+These are intended to be run from a Python IDE such as [Spyder](https://pythonhosted.org/spyder/).
+Please check https://github.com/CCPPETMR/SIRF/blob/master/examples/Python/PET/interactive/README.md
