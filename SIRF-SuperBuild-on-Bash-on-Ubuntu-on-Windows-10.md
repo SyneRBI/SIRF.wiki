@@ -19,12 +19,13 @@ Even though graphical applications are not natively supported on Bash, you can u
 
 ### 1. Install an Xserver
 
-Recommended one: https://sourceforge.net/projects/xming/
+Recommended one: https://sourceforge.net/projects/xming/.
+
 Download and install. Default parameters are fine.
 
 ### 2. Set the environment variable
 
-run the following command in Bash: 
+Run the following command in Bash: 
 ```
 export DISPLAY=:0
 ```
@@ -51,11 +52,13 @@ However, I strongly suggest you to use a Windows folder as the installation fold
 To do so:
 1. Create an empty folder "devel" in a Windows emplacement, e.g. "Documents".
 2. Create "Documents" folder in Bash if it does not exist already.
+
 ```
 mkdir ~/Documents
 ```
 3. Add a symbolic link in Bash
-If your folder "devel" is located at "C:\Users\<YourUsername>\Documents".
+If your folder "devel" is located at "C:\Users\<YourUsername>\Documents":
+
 ```
 ln -s /mnt/c/Users/<YourUsername>/Documents/devel ~/Documents/devel 
 cd ~/Documents/devel
