@@ -23,6 +23,7 @@ Even though graphical applications are not natively supported on Bash, you can u
 Recommended one: https://sourceforge.net/projects/xming/.
 
 Download and install. Default parameters are fine.
+Launch the X server before you run a Linux graphical application from Bash.
 
 ### 2. Set the environment variable
 
@@ -30,6 +31,7 @@ Run the following command in Bash:
 ```
 export DISPLAY=:0
 ```
+Add this line to your .bashrc or .profile (located within the home directory on Bash), if you don't want to type this all the time. (nano .profile or nano .bashrc, then add the line in the end of the file and save (CTR X, Y, ENTER)).
 
 ### 3. Enjoy! 
 
