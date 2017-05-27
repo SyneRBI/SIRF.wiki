@@ -57,15 +57,18 @@ To do so:
 mkdir ~/Documents
 ```
 3. Add a symbolic link in Bash
+
 If your folder "devel" is located at "C:\Users\<YourUsername>\Documents":
 
 ```
 ln -s /mnt/c/Users/<YourUsername>/Documents/devel ~/Documents/devel 
 cd ~/Documents/devel
 ```
-4. Tadaa! You can continue the installation starting [1. Install Dependencies for SIRF](https://github.com/CCPPETMR/SIRF/wiki/SIRF-SuperBuild-Ubuntu-16.04#1-install-dependencies-for-sirf).
+4. Tadaa! It's ready!
 
-(!) Some other recommendations/warnings: 
+You can continue the installation starting [1. Install Dependencies for SIRF](https://github.com/CCPPETMR/SIRF/wiki/SIRF-SuperBuild-Ubuntu-16.04#1-install-dependencies-for-sirf).
+
+### Recommendations/Warnings - Please read! 
 
 * DO NOT attempt to modify Linux files in a Windows editor!
 Do not try to modify a file located on the Subsystem in a Windows editor. 
