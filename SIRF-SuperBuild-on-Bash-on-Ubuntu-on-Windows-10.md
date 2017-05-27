@@ -77,7 +77,7 @@ You can continue the installation starting [1. Install Dependencies for SIRF](ht
 
 * DO NOT attempt to modify Linux files in a Windows editor!
 
-Do not try to access, modify or remove a file located on the Subsystem from Windows. If you attempt to do, so you will leave your whole installation of Bash. You can access Windows files from the Subsystem only!
+Do not try to access, modify or remove a file located on the Subsystem from Windows. If you attempt to do, you will lose your whole Bash installation. Luckily, you can access Windows from the Subsystem without problems as described below.
  
 * Create your bash scripts directly on Windows!
 
@@ -87,4 +87,4 @@ Settings -> Preferences -> New Document -> Format (Line ending) -> Unix
 (You can also convert a file to Unix End Of Lines with Edit -> EOL Conversion -> Unix)
 * Use files located in regular Windows folders and symbolic links in Bash
 
-As it is very easy to access Windows folders and files from Bash (e.g. "C:\Users\Username\Desktop" is located at "/mnt/c/Users/Username/Desktop"), good practice would be to store as many files as you can in regular Windows emplacements and either run the commands in "/mnt/c/Where/Your/Files/Are" or, even easier, use symbolic links. In this way, you have all the data (input and output images/sinograms) directly accessible in Windows, so you can reprocess/visualise the data with your regular tools: ImageJ, Amide, Matlab etc. 
+As it is very easy to access Windows folders and files from Bash (e.g. "C:\Users\<YourUsername>\Desktop" is located at "/mnt/c/Users/<YourUsername>/Desktop"), good practice would be to store as many files as you can in regular Windows emplacements and either run the commands in "/mnt/c/Where/Your/Files/Are" or, even easier, use symbolic links. In this way, you have all the data (input and output images/sinograms) directly accessible in Windows, so you can reprocess/visualise the data with your regular tools: ImageJ, Amide, Matlab etc. 
