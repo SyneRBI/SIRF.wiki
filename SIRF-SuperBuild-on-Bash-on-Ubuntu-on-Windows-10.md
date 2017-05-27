@@ -77,7 +77,7 @@ You can continue the installation starting [1. Install Dependencies for SIRF](ht
 
 * DO NOT attempt to modify Linux files in a Windows editor!
 
-Do not try to access, modify or remove a file located on the Subsystem from Windows. If you attempt to do, you will lose your whole Bash installation. Luckily, you can access Windows from the Subsystem without problems as described below.
+Do not try to access, modify or remove a file located on the Subsystem from Windows. If you attempt to do so, you will lose your whole Bash installation. Luckily, you can access Windows from the Subsystem without problems as described below.
  
 * Create your bash scripts directly on Windows!
 
