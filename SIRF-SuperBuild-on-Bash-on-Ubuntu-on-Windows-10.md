@@ -73,7 +73,8 @@ You can continue the installation starting [1. Install Dependencies for SIRF](ht
 
 * DO NOT attempt to modify Linux files in a Windows editor!
 
-Do not try to modify a file located on the Subsystem in a Windows editor. 
+Do not try to access, modify or remove a file located on the Subsystem from Windows. If you attempts to do so you will leave your whole installation of Bash. You can access Windows files from the Subsystem only!
+ 
 * Create your bash scripts directly on Windows!
 
 You can download an text editor on Windows to create your bash files. I recommend using [Notepad++](https://sourceforge.net/projects/notepad-plus/) as it is very easy to use. 
