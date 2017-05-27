@@ -5,6 +5,7 @@ These instructions refer to the manuel "[SIRF SuperBuild Ubuntu 16.04](https://g
 # Introduction to Bash on Ubuntu on Windows (Windows Subsystem for Linux)
 
 If you use Windows 10 and do not want the hassle of running a virtual machine, "Bash on Ubuntu on Windows" or simply "Bash" could be a good option for you. It provides you a bash shell and a Linux environment and most Linux tools can be used, directly on Windows. 
+
 Nota bene: You could also run Windows executables directly on Bash.
 
 ## How to enable it
@@ -71,11 +72,14 @@ You can continue the installation starting [1. Install Dependencies for SIRF](ht
 ### Recommendations/Warnings - Please read! 
 
 * DO NOT attempt to modify Linux files in a Windows editor!
+
 Do not try to modify a file located on the Subsystem in a Windows editor. 
 * Create your bash scripts directly on Windows!
+
 You can download an text editor on Windows to create your bash files. I recommend using [Notepad++](https://sourceforge.net/projects/notepad-plus/) as it is very easy to use. 
 You will have to use Unix line endings to be able to run a bash script, so modify the default format to Unix:
 Settings -> Preferences -> New Document -> Format (Line ending) -> Unix
 (You can also convert a file to Unix End Of Lines with Edit -> EOL Conversion -> Unix)
 * Use files located in regular Windows folders and symbolic links in Bash
+
 As it is very easy to access Windows folders and files from Bash (e.g. "C:\Users\Username\Desktop" is located at "/mnt/c/Users/Username/Desktop"), good practice would be to store as many files as you can in regular Windows emplacements and either run the commands in "/mnt/c/Where/Your/Files/Are" or, even easier, use symbolic links. In this way, you have all the data (input and output images/sinograms) directly accessible in Windows, so you can reprocess/visualise the data with your regular tools: ImageJ, Amide, Matlab etc. 
