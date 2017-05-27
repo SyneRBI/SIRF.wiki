@@ -25,8 +25,9 @@ Download and install. Default parameters are fine.
 ### 2. Set the environment variable
 
 run the following command in Bash: 
-
-> export DISPLAY=:0
+```
+export DISPLAY=:0
+```
 
 ### 3. Enjoy! 
 
@@ -36,9 +37,10 @@ Basic GUI applications (ccmake-gui, gedit, ...) should work fine.
 
 ## Update Linux subsystem
 
-> sudo apt-get update
-> sudo apt-get upgrade
-
+```
+sudo apt-get update
+sudo apt-get upgrade
+```
 Now you should be all set to install and run SIRF!
 
 # Installation of SIRF using SIRF SuperBuild
@@ -49,11 +51,15 @@ However, I strongly suggest you to use a Windows folder as the installation fold
 To do so:
 1. Create an empty folder "devel" in a Windows emplacement, e.g. "Documents".
 2. Create "Documents" folder in Bash if it does not exist already.
-> mkdir ~/Documents
+```
+mkdir ~/Documents
+```
 3. Add a symbolic link in Bash
 If your folder "devel" is located at "C:\Users\<YourUsername>\Documents".
-> ln -s /mnt/c/Users/<YourUsername>/Documents/devel ~/Documents/devel 
-> cd ~/Documents/devel
+```
+ln -s /mnt/c/Users/<YourUsername>/Documents/devel ~/Documents/devel 
+cd ~/Documents/devel
+```
 4. Tadaa! You can continue the installation starting [1. Install Dependencies for SIRF](https://github.com/CCPPETMR/SIRF/wiki/SIRF-SuperBuild-Ubuntu-16.04#1-install-dependencies-for-sirf).
 
 (!) Some other recommendations/warnings: 
