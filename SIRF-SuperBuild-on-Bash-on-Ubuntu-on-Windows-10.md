@@ -67,7 +67,9 @@ Do not try to access, modify or remove a file located on the Subsystem from Wind
 * Windows native Python and Matlab cannot be used to build SIRF
 
 Please use Linux native Python only (Matlab does not work on Bash at the moment), to build and run .py scripts.
+
 N.B.: `spyder` runs smoothly on Bash ; you can run your .py scripts there within a user-friendly graphical interface.
+
 Install it using `sudo apt-get install spyder`.
 
 * Create your bash scripts directly on Windows
