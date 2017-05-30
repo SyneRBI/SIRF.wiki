@@ -64,6 +64,12 @@ You can continue the installation starting with [1. Install Dependencies for SIR
 
 Do not try to access, modify or remove a file located on the Subsystem from Windows. If you attempt to do so, you will lose your whole Bash installation. Luckily, you can access Windows from the Subsystem without problems as described below.
 
+* Windows native Python and Matlab cannot be used to build SIRF
+
+Please use Linux native Python only (Matlab does not work on Bash at the moment), to build and run .py scripts.
+N.B.: `spyder` runs smoothly on Bash ; you can run your .py scripts there within a user-friendly graphical interface.
+Install it using `sudo apt-get install spyder`.
+
 * Create your bash scripts directly on Windows
 
 You can download a text editor on Windows to create your bash files, such as [Notepad++](https://sourceforge.net/projects/notepad-plus/). You will have to use Unix line endings (LF) to be able to run a bash script, which are not handled well by window's built-in notepad.
