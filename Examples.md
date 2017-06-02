@@ -16,4 +16,4 @@ The structure of the examples subfolder is as follows:
 
 The contents of subfolders named MR are described [here](https://github.com/CCPPETMR/SIRF/wiki/Demos-(MR)) and the contents of PET folders [here](https://github.com/CCPPETMR/SIRF/wiki/Demos-(PET)).
 
-Synergistic PET-MR reconstruction has not yet been implemented in SIRF, for now we just provide simplistic scripts in PETMR subfolders showing how we envisage the use of PET an MR functionality of SIRF within one script.
+Synergistic PET-MR reconstruction has not yet been implemented in SIRF, for now we just provide simplistic scripts in PETMR subfolders showing how we envisage the syntax of the simultaneous use of PET an MR functionality of SIRF.
