@@ -1,0 +1,19 @@
+SIRF root folder has a subfolder examples that contains Matlab and Python scripts demonstrating how to use SIRF for PET and MR reconstruction.
+
+The structure of the examples subfolder is as follows:
+
+    examples
+        Matlab
+            MR
+                Gadgetron
+            PET
+            PETMR
+        Python
+            MR
+                Gadgetron
+            PET
+            PETMR
+
+The contents of subfolders named MR are described [here](https://github.com/CCPPETMR/SIRF/wiki/Demos-(MR)) and the contents of PET folders [here](https://github.com/CCPPETMR/SIRF/wiki/Demos-(PET)).
+
+Synergistic PET-MR reconstruction has not yet been implemented in SIRF, for now we just provide simplistic scripts in PETMR subfolders showing how we envisage the use of PET an MR functionality of SIRF within one script.
