@@ -32,7 +32,7 @@ Demos of this group show how to handle basic data objects involved in PET recons
 show how to handle PET acquisition data using SIRF.
 
 `using_acquisition_model.m` and `using_acquisition_model.py`
-show how to use PET acquisition models for generating simulated acquisition data and backprojecting it to the image space (see user_osmaposl demos for the illustration on how this functionality is used by the iterative reconstruction algorithms).
+show how to use PET acquisition models for generating simulated acquisition data and backprojecting it to the image space (see `user_osmaposl` demos for the illustration on how this functionality is used by the iterative reconstruction algorithms).
 
 # Interactive demos
 
