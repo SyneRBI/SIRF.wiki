@@ -39,7 +39,9 @@ Demo showing the data reading and reconstruction process split into 3 separate G
 
 
 ### Other
-`acquisitions_handling.m` Gives a flavour of methods for accessing and manipulating data.
+`using acquisition_data.m` & `using acquisition_data.py` show how to access and manipulate acquisition data.
+
+`using acquisition_model.m` & `using acquisition_model.py` show how to generate simulated acquisition data and backproject it into image space.
 
 `coil_sensitivity_maps.py`
 Python only. Demonstrates methods for calculating coil sensitivity maps.
