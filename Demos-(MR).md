@@ -37,7 +37,7 @@ show the reconstruction of fully sampled data without explicit use of Gadgetron 
 show the reconstruction of fully sampled data with explicit use of a chain of Gadgetron gadgets. 
 
 `Gadgetron/fully_sampled_recon_three_chains.m` & `Gadgetron/fully_sampled_recon_three_chains.py`
-show the same data reconstruction process split into 3 separate Gadgetron chains with data filtering between the chains.
+show how to split a Gadgetron reconstruction chain into 3 separate chains with data filtering applied between the chains.
 
 
 ### Other
