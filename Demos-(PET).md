@@ -3,7 +3,7 @@ The SIRF distribution comes with a set of demo scripts. Those covering SIRF PET 
     SIRF/examples/Matlab/PET
     SIRF/examples/Python/PET
 
-# Basic level demos
+# Basic use demos
 
 Demos of this group help basic users to get started with SIRF: they show how to use SIRF with minimal user's effort.
 
@@ -14,7 +14,7 @@ illustrate PET reconstruction by Ordered Subsets Expectation Minimization (OSEM)
 illustrates PET reconstruction by Ordered Subsets Separable Paraboloidal Surrogate reconstruction algorithm, see
 http://stir.sourceforge.net/documentation/doxy/html/classstir_1_1OSSPSReconstruction.html.
 
-# Advanced demos
+# Advanced use demos
 
 Demos of this group are for users that are after greater involvement with the reconstruction process.
 
