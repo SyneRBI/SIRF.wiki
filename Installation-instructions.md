@@ -116,7 +116,8 @@ If you want to try the latest version of SIRF, do update as follows:
 
 ## Steps on MacOS
 
-The above instructions using CMake are likely to work on MacOS. Alternatively, the script `build-mac` can be used for the MR components of this software. Instructions are in a comment at the top of the script. Essentially it sets environment variables and calls `make` for the various SIRF sub-folders. 
+The above instructions using CMake are likely to work on MacOS (you will have to use the bash syntax most likely). Information on the dependencies can be found on the
+[SuperBuild page for MacOS](SIRF-SuperBuild-on-MacOS). Note that as opposed to using `make` you could let `CMake` generate an XCode project.
 
 ## Steps on Windows
 
