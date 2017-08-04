@@ -127,7 +127,7 @@ When running CMake, it is important to select the correct 'generator'. This page
 64bit development, so be careful to **use the "Visual Studio 14 2015 Win64" generator** (if you insist on running
 CMake from the command line, use `cmake -DCMAKE_GENERATOR_PLATFORM=x64` for all the projects built with CMake).
 
-**Please use a very recent CMake (at least 3.7.2) on Windows**. 
+**Please use a very recent CMake (at least 3.9.0) on Windows**. This version is known to have a bug in corner cases for HDF5 libraries. This will be fixed in the next version of CMake.
 
 These are steps that KT followed:
 
