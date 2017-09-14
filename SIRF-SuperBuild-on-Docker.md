@@ -35,5 +35,5 @@ The first line starts the `sirf` docker container. The second line starts `gadge
 
 # Notes
 
-- You may have to run `xhost +` on to allow X11 forwarding on your host linux system
+- "Cannot connect to display" errors are usually fixed by running `xhost +` on the host linux system
 - Non-linux users (e.g. Windows) will need to set up a desktop and vnc server in order to have a GUI (docker files coming soon)
