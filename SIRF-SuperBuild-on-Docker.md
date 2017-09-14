@@ -15,15 +15,29 @@ This works best on a linux system due to:
     + [docker-compose](https://github.com/docker/compose/releases)
 - The [SIRF-SuperBuild repository](https://github.com/CCPPETMR/SIRF-SuperBuild)
 
-## SIRF Installation
+## SIRF Container Building
+
+### Linux
+
+For easier file and window sharing, the container should be built using the host user's ID and some environment variables.
 
 ```sh
+SIRF-SuperBuild$ docker-compose -f docker-compose.yml -f docker-compose.nix.yml --build-arg UID=$(id -u) --build-arg GROUPS=$(id -g) build sirf
 SIRF-SuperBuild$ docker-compose create
 ```
+### Windows
 
-Well, that was easy. This will have pulled `ubuntu:16.04`, and fetched and built `SIRF` and all its dependencies into an image tagged in docker as `ccppetmr/sirf`.
+For the first step, instead of passing user IDs, Windows requires that
+[file sharing is enabled](https://docs.docker.com/docker-for-windows/#shared-drives).
+
+```
+SIRF-SuperBuild> docker-compose create
+```
 
 ## Usage
+
+Well, that was easy. This will have pulled `ubuntu:16.04`, and fetched and built `SIRF` and all its dependencies into an image tagged in docker as `ccppetmr/sirf`. A container called `sirf` is then created based on this image.
+The container can be run interactively for daily use.
 
 ```sh
 SIRF-SuperBuild$ docker-compose start -ai sirf
@@ -38,5 +52,5 @@ Note that the `devel` folder in the host's `SIRF-SuperBuild` directory is mounte
 
 # Notes
 
-- "Cannot connect to display" errors are usually fixed by running `xhost +` on the host linux system
+- "Cannot connect to display" errors are usually fixed by running `xhost +local:""` on the host linux system
 - Non-linux users (e.g. Windows) will need to set up a desktop and vnc server in order to have a GUI (docker files coming soon)
