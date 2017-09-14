@@ -27,11 +27,14 @@ Well, that was easy. This will have pulled `ubuntu:16.04`, and fetched and built
 
 ```sh
 SIRF-SuperBuild$ docker-compose start -ai sirf
-(py2) sirfuser@hash:~$ gadgetron &
-(py2) sirfuser@hash:~$ python SIRF-SuperBuild/INSTALL/SIRF/examples/Python/MR/fully_sampled_recon.py
+sirf:~$ gadgetron &
+sirf:~$ python SIRF-SuperBuild/INSTALL/SIRF/examples/Python/MR/fully_sampled_recon.py
 ```
 
-The first line starts the `sirf` docker container. The second line starts `gadgetron` within the container as a background process. Finally, we can then run an example.
+The first line starts the `sirf` docker container.
+The second line starts `gadgetron` within the container as a background process.
+Finally, we can then run an example.
+Note that the `devel` folder in the host's `SIRF-SuperBuild` directory is mounted to `/devel` in the container.
 
 # Notes
 
