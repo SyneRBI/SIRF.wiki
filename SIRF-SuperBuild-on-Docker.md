@@ -22,8 +22,8 @@ This works best on a linux system due to:
 For easier file and window sharing, the container should be built using the host user's ID and some environment variables.
 
 ```sh
-SIRF-SuperBuild$ docker-compose -f docker-compose.yml -f docker-compose.nix.yml --build-arg UID=$(id -u) --build-arg GROUPS=$(id -g) build sirf
-SIRF-SuperBuild$ docker-compose create
+SIRF-SuperBuild/docker$ docker-compose -f docker-compose.yml -f docker-compose.nix.yml --build-arg UID=$(id -u) --build-arg GROUPS=$(id -g) build sirf
+SIRF-SuperBuild/docker$ docker-compose create
 ```
 ### Windows
 
@@ -31,7 +31,7 @@ For the first step, instead of passing user IDs, Windows requires that
 [file sharing is enabled](https://docs.docker.com/docker-for-windows/#shared-drives).
 
 ```
-SIRF-SuperBuild> docker-compose create
+SIRF-SuperBuild/docker> docker-compose create
 ```
 
 ## Usage
@@ -40,17 +40,18 @@ Well, that was easy. This will have pulled `ubuntu:16.04`, and fetched and built
 The container can be run interactively for daily use.
 
 ```sh
-SIRF-SuperBuild$ docker-compose start -ai sirf
+SIRF-SuperBuild/docker$ docker-compose start -ai sirf
 sirf:~$ gadgetron &
-sirf:~$ python SIRF-SuperBuild/INSTALL/SIRF/examples/Python/MR/fully_sampled_recon.py
+sirf:~$ python SIRF-SuperBuild/SIRF/examples/Python/MR/fully_sampled_recon.py
 ```
 
 The first line starts the `sirf` docker container.
 The second line starts `gadgetron` within the container as a background process.
 Finally, we can then run an example.
-Note that the `devel` folder in the host's `SIRF-SuperBuild` directory is mounted to `/devel` in the container.
+Note that the `devel` folder in the host's `SIRF-SuperBuild/docker` directory is mounted to `/devel` in the container.
 
 # Notes
 
 - "Cannot connect to display" errors are usually fixed by running `xhost +local:""` on the host linux system
 - Non-linux users (e.g. Windows) will need to set up a desktop and vnc server in order to have a GUI (docker files coming soon)
+- On host systems with less than 16GB RAM, before `docker-compose create` you may want to edit `SIRF-SuperBuild/docker/user_sirf-ubuntu.sh`, changing the line `make -j` to simply `make`. This increases build time and reduces build memory requirements.
