@@ -31,10 +31,10 @@ example (but you will need to adapt this to your system):
 Our FindMATLAB.cmake does its best to find the location of your MATLAB but can fail. It’s best to specify this from the start. You can resolve this by creating an environment variable (do this **before** you run CMake). For instance,
 on Linux/Mac when using bash
 ```
-    MATLAB_ROOT=/whereever/Matlab/matlab-R2016b
-    export MATLAB_ROOT
+    Matlab_ROOT_DIR=/whereever/Matlab/matlab-R2016b
+    export Matlab_ROOT_DIR
 ```
-You can find the value for the `MATLAB_ROOT` variable by typing `matlabroot` on your MATLAB prompt.
+You can find the value for the `Matlab_ROOT_DIR` variable by typing `matlabroot` on your MATLAB prompt.
 
 ## Setting the MATLAB path
 You will need to add the directory where SIRF installed the MATLAB files to your MATLAB path. For instance, on the MATLAB prompt
