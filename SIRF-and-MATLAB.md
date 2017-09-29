@@ -41,3 +41,4 @@ You will need to add the directory where SIRF installed the MATLAB files to your
 ```
     addpath /whereever/INSTALL/matlab
 ```
+If you are using SuperBuild on Linux or MacOS, then MATLAB path is set by sourcing env_ccppetmr.csh or env_ccppetmr.sh - see SuperBuild installation instructions. 
