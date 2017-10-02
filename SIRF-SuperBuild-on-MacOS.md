@@ -21,17 +21,10 @@ Follow first three steps on the [Gadgetron Wiki](https://github.com/gadgetron/ga
     # Python
     export PYTHONHOME=/usr/local/Frameworks/Python.framework/Versions/2.7
 
-    # MATLAB
-    export MATLAB_ROOT=/Applications/MATLAB_R2015b.app
-    export PATH=$MATLAB_ROOT/bin:$PATH
-    export DYLD_FALLBACK_LIBRARY_PATH=$DYLD_FALLBACK_LIBRARY_PATH:$MATLAB_ROOT/bin/maci64
-
-    # SIRF paths
-    export PYTHONPATH=$PYTHONPATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/python
-    export DYLD_FALLBACK_LIBRARY_PATH=$DYLD_FALLBACK_LIBRARY_PATH:~/Documents/devel/SIRF-SuperBuild/INSTALL/lib
-    export SIRF_PATH=~/Documents/devel/SIRF-SuperBuild/SIRF
-    PATH=~/Documents/devel/SIRF-SuperBuild/INSTALL/bin:$PATH
-  
+    # possibly set something like this for MATLAB (might not be necessary on your system)
+    export Matlab_ROOT_DIR=/Applications/MATLAB_R2015b.app
+    export PATH=$Matlab_ROOT_DIR/bin:$PATH
+    export DYLD_FALLBACK_LIBRARY_PATH=$DYLD_FALLBACK_LIBRARY_PATH:$Matlab_ROOT_DIR/bin/maci64
 
 # 3. Add the brew science formulae and the python formulae
 
