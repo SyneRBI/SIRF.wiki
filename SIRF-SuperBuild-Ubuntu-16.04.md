@@ -53,12 +53,10 @@ Ensure the correct cmake version is installed (we need at least 3.7.2)
   sudo bash cmake-3.7.2-Linux-x86_64.sh --prefix=/opt/cmake
   export PATH=/opt/cmake/cmake-3.7.2-Linux-x86_64/bin:$PATH
 ```
-Note that if you want to use MATLAB, you need to specify a compiler supported by MATLAB. Please
-check our [SIRF and MATLAB page](SIRF-and-MATLAB). We recommend that you create a `MATLAB_ROOT` 
-environment variable pointing to your favorite matlab version. 
-```
-   export MATLAB_ROOT=/usr/local/mymatlab/
-```
+Note that if you want to use MATLAB, you need to use (and specify) a compiler supported by MATLAB
+and might have to tell CMake where MATLAB is located. Please
+check our [SIRF and MATLAB page](SIRF-and-MATLAB).
+
 Get the actual super-build. 
 ```
   git clone https://github.com/CCPPETMR/SIRF-SuperBuild
