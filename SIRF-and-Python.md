@@ -37,6 +37,14 @@ When you want to use Python2, the following might work
 ```
 cmake -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7 
 ```  
+## SuperBuild installation
+
+After building and installing SIRF with the SuperBuild, two environment files for (bash and csh) are created. These files contain all the necessary information about the binary installation to avoid conflicts of versions of software. 
+
+Before using SIRF, these files should be sourced in a shell session. In particular, they contain the fields 
+
+* `$SIRF_PYTHON_EXECUTABLE` which points to the python executable that was used during the build. 
+* `$PYTHON_DEST`
 
 # Python packages
 ## Using Anaconda
