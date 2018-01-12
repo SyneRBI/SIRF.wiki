@@ -44,7 +44,7 @@ After building and installing SIRF with the SuperBuild, two environment files fo
 Before using SIRF, these files should be sourced in a shell session. In particular, they contain the fields 
 
 * `$SIRF_PYTHON_EXECUTABLE` which points to the python executable that was used during the build. 
-* `$PYTHON_DEST`
+* `$PYTHON_DEST` which points to the location of the python modules for SIRF
 
 # Python packages
 ## Using Anaconda
