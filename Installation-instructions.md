@@ -8,13 +8,13 @@ The [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) handles the compil
 
 # SuperBuild Installation
 
-To proceed with the SuperBuild one should clone the project [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) and follow the instructions at the website. The SuperBuild has been **tested on Linux and MacOS**. Work is in progress for the Windows platform.
+To proceed with the SuperBuild, one should clone the project [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) and follow the instructions on the website. The SuperBuild has been **tested on Linux and MacOS**. Work is in progress for the Windows platform.
 
-Although the SuperBuild is intended to save the user the pain of installing all the dependencies, we pragmatically still require the user to install a few packages: a C/C++ compiler, make and [Cmake](http://cmake.org). Refer to the [SuperBuild's README.md](https://github.com/CCPPETMR/SIRF-SuperBuild) (scroll down to see it) for general instructions and specifics for
+Although the SuperBuild is intended to save the user the pain of installing all the dependencies, we pragmatically still require the user to install a few packages: a C/C++ compiler, make and [Cmake](http://cmake.org). Refer to the [SuperBuild's README.md](https://github.com/CCPPETMR/SIRF-SuperBuild) (scroll down to see it) for general instructions and specifics for:
 - [Ubuntu](SIRF-SuperBuild-Ubuntu-16.04)
 - [MacOS](SIRF-SuperBuild-on-MacOS)
 
-Please check also our pages with specific instructions for [SIRF and MATLAB](SIRF-and-MATLAB), and 
+Please also check our pages with specific instructions for [SIRF and MATLAB](SIRF-and-MATLAB), and 
 [SIRF and Python](SIRF-and-Python).
 
 # Manual Installation
@@ -191,4 +191,16 @@ KT had to do
 
 13. To try the latest version of SIRF, pull from GitHub, run CMake, press Configure, then Generate, then Open Project, build the default target (click on Build in the toolbar) and build target INSTALL (right-click on it and select Build).
 
-See also our [SIRF and MATLAB page](SIRF-and-MATLAB).
+## Advanced installation
+
+### SIRF and MATLAB
+SIRF can be used from MATLAB. For more information on this, see our [SIRF and MATLAB page](SIRF-and-MATLAB).
+
+### Compiling against your own packages
+SIRF depends on many packages. By default, these packages are installed by the Superbuild. However, the user can decide to compile SIRF against their own versions of certain packages. This can be done via the `USE_SYSTEM_*` options in `CMake`. For example, if you wish to compile SIRF against a version of Boost that is already on your machine, you could set `USE_SYSTEM_BOOST` to `ON`.
+
+This `USE_SYSTEM_*` function can be used for as many or as few packages as desired. Advantages to building against your own version of certain packages are decreased compilation times and the potential to use newer versions of these packages. 
+
+However, we have only tested SIRF with the versions of the required dependencies that are built by default in the Superbuild. If you decide to compile SIRF using system versions of the dependencies, you run a greater risk of something going wrong. 
+
+For this reason, we advise new SIRF users to compile with all the `USE_SYSTEM_*` options disabled. If you decide to use system versions of certain packages, we would be interested to hear about it any compatibility issues that you may run into.
