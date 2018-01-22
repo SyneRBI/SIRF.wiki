@@ -27,13 +27,13 @@ Please check also our pages with specific instructions for [SIRF and MATLAB](SIR
  sudo apt-get install \
     h5utils \ 
     liblapack-dev \
-    libace-dev
+    libace-dev \
+    libxml2-dev \     
+    libxslt-dev 
 ```
 Installing the following will add extra functionality to Gadgetron which you might want (but are currently
 not used by SIRF).
 ```
-    libxml2-dev \
-    libxslt-dev \
     python-h5py \
     python-libxml2 \
     python-psutil \
@@ -46,30 +46,11 @@ Optionally install CUDA suport if you have a NVidia GPU
 Optionally install MKL, see our [separate page](https://github.com/CCPPETMR/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
 
 # 3.  Install SIRF-SuperBuild
-Ensure the correct cmake version is installed (we need at least 3.7.2)
-```
-  wget https://cmake.org/files/v3.7/cmake-3.7.2-Linux-x86_64.sh
-  sudo mkdir /opt/cmake
-  sudo bash cmake-3.7.2-Linux-x86_64.sh --prefix=/opt/cmake
-  export PATH=/opt/cmake/cmake-3.7.2-Linux-x86_64/bin:$PATH
-```
+Follow [README.md](https://github.com/CCPPETMR/SIRF-SuperBuild/blob/master/README.md) to install the SIRF-SuperBuild.
+
 Note that if you want to use MATLAB, you need to use (and specify) a compiler supported by MATLAB
 and might have to tell CMake where MATLAB is located. Please
 check our [SIRF and MATLAB page](SIRF-and-MATLAB).
-
-Get the actual super-build. 
-```
-  git clone https://github.com/CCPPETMR/SIRF-SuperBuild
-  cd SIRF-SuperBuild/
-```
-And install it
-```
-  cmake .
-  make
-```
-This should run smoothly but will take a while.
-
-If you have a multi-core system you can speed-up the compilation by using parallel builds. For instance, on a 4 core system you could try to use `make -j -l3` as opposed to `make`.
 
 As opposed to running CMake with default options, you could run `cmake-gui` or `ccmake` to select some
 options. You could for instance decide to use Ubuntu packages for some of the dependencies after installing
@@ -78,28 +59,20 @@ options. You could for instance decide to use Ubuntu packages for some of the de
        libarmadillo-dev libgtest-dev swig
 ```
 More detail on this is out-of-scope for this page.
-# 4. Rename the example configuration file for Gadgetron
-```
- mv INSTALL/share/gadgetron/config/gadgetron.xml.example INSTALL/share/gadgetron/config/gadgetron.xml
-```
-# 5. Set SIRF pathnames 
-(you want to add this to your .bashrc)
-```
-  source ~/Documents/devel/SIRF-SuperBuild/INSTALL/bin/env_ccppetmr.sh
-```
-# 6. Install Ismrmrd-python-tools
+
+# 4. Install Ismrmrd-python-tools
 ```
  git clone https://github.com/ismrmrd/ismrmrd-python-tools.git
  cd ismrmrd-python-tools/
  python setup.py install --user
 ```
 (or use `python3` of course if that's your version)
-# 7. Open a terminal and start Gadgetron
+# 5. Open a terminal and start Gadgetron
 If you didn't add the PATH statement to your .bashrc, you will have to repeat them in this terminal first
 ```
  gadgetron
 ```
-# 8. Run Python examples for MR and PET image reconstructions
+# 6. Run Python examples for MR and PET image reconstructions
 Run this in your original terminal
 ```
   cd  ~/Documents/devel/SIRF-SuperBuild/SIRF/examples/Python/MR
