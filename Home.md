@@ -4,4 +4,4 @@ A space for contributing your documentation. See however [the main CCP-PETMR web
 
 * [[Installation instructions|Installation-instructions]]
 * [A Software User's Guide](https://github.com/CCPPETMR/SIRF/blob/master/doc/UserGuide.md)
-* [Documentation | Documentation]
+* [[Documentation | Documentation]]
