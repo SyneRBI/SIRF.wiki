@@ -12,17 +12,22 @@ This works best on a linux system due to:
 
 - Docker
     + The free [Community Edition (CE)](https://www.docker.com/community-edition) is sufficient
+- Optional but recommended: to build from source
     + [docker-compose](https://github.com/docker/compose/releases)
-- The [SIRF-SuperBuild repository](https://github.com/CCPPETMR/SIRF-SuperBuild)
+    + The [SIRF-SuperBuild repository](https://github.com/CCPPETMR/SIRF-SuperBuild)
 
 ## SIRF Container Building
+
+The docker image can be built from source using `CCPPETMR/SIRF-SuperBuild` and `docker-compose` by following the steps below. Alternatively, simply run `docker pull ccppetmr/sirf` to download the pre-built image.
 
 ### Linux
 
 For easier file and window sharing, the container should be built using the host user's ID and some environment variables.
 
 ```sh
-SIRF-SuperBuild/docker$ docker-compose -f docker-compose.yml -f docker-compose.nix.yml --build-arg UID=$(id -u) --build-arg GROUPS=$(id -g) build sirf
+SIRF-SuperBuild/docker$ docker-compose -f docker-compose.yml \
+  -f docker-compose.nix.yml build \
+  --build-arg UID=$(id -u) --build-arg GROUPS=$(id -g) sirf
 SIRF-SuperBuild/docker$ docker-compose create
 ```
 ### Windows
