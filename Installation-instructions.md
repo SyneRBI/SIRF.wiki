@@ -1,7 +1,8 @@
 # Table of Contents
 
-1. [SuperBuild Installation](#SuperBuild_Installation)
-2. [Manual Installation](#Manual_Installation)
+1. [Installing SIRF](#Installing_SIRF)
+2. [SuperBuild Installation](#SuperBuild_Installation)
+3. [Manual Installation](#Manual_Installation)
     1. [General Notes](#General_notes)
     2. [Steps on Linux](#Steps_on_Linux)
     3. [Updating](#Updating)
@@ -10,6 +11,8 @@
     6. [Advanced installation](#Advanced_installation)
         1. [SIRF and MATLAB](#SIRF_and_MATLAB)
         2. [Compiling against your own packages](#Compiling_own_packages)
+
+# Installing SIRF <a name="Installing_SIRF"></a>
 
 These instructions are for building SIRF under various scenarios. Please add or amend.
 
