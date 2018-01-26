@@ -29,7 +29,7 @@ Please check also our pages with specific instructions for [SIRF and MATLAB](SIR
     liblapack-dev \
     libace-dev 
 ```
-With the SIRF SuperBuild also the [siemens_to_ismrmrd](https://github.com/ismrmrd/siemens_to_ismrmrd) package can be installed. This package allows for the transformation of Siemens MR raw data to the (ISMRMRD)[http://ismrmrd.github.io/] raw data format. This package requires the following dependencies:
+With the SIRF SuperBuild also the [siemens_to_ismrmrd](https://github.com/ismrmrd/siemens_to_ismrmrd) package can be installed. This package allows for the transformation of Siemens MR raw data to the [ISMRMRD](http://ismrmrd.github.io/) raw data format. This package requires the following dependencies:
 ```
     libxml2-dev \     
     libxslt-dev 
