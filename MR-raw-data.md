@@ -16,3 +16,5 @@ In order to convert MR raw data from a Siemens PET-MR scanner, install siemens_t
     siemens_to_ismrmrd –f input_file.dat –o output_file.h5 
 
 This will create one .h5 file which can then be used with SIRF for MR image reconstructions. For more details please see demo: fully_sampled_recon (.py) or (.m). 
+
+If SIRF is installed via the SIRF-SuperBuild, siemens_to_ismrmrd is automatically installed. Please refer the the relevant wiki pages on the SIRF-SuperBuild for details and additional dependencies. 
