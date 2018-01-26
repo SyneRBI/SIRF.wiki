@@ -61,7 +61,7 @@ options. You could for instance decide to use Ubuntu packages for some of the de
     sudo apt-get install libfftw3-dev libboost-all-dev libhdf5-serial-dev \
        libarmadillo-dev libgtest-dev swig
 ```
-More detail on this is out-of-scope for this page.
+More detail on this is out-of-scope for this page can be found [here](https://github.com/CCPPETMR/SIRF/wiki/Installation-instructions#advanced-installation).
 
 # 4. Install Ismrmrd-python-tools
 ```
