@@ -19,7 +19,8 @@ docker start -ai sirf
 - Docker
     + The free [Community Edition (CE)](https://www.docker.com/community-edition) is sufficient
     + [`docker-compose`](https://github.com/docker/compose/releases)
-    + The [`SIRF-SuperBuild` repository](https://github.com/CCPPETMR/SIRF-SuperBuild)
+- The [`SIRF-SuperBuild` repository](https://github.com/CCPPETMR/SIRF-SuperBuild)
+    + download and unzip or `git clone` this locally
 
 ## Glossary
 
@@ -50,7 +51,7 @@ A wonderfully tiny list of everything important to know for a basic working know
 
 The docker image can be built from source using `CCPPETMR/SIRF-SuperBuild` by following the steps below. Alternatively, simply run `docker pull ccppetmr/sirf` to download a pre-built image.
 
-`docker-compose` is used to help with creating containers (and even building them).
+`docker-compose` is used to help with creating containers (and even building images). It should be added to your `PATH` or at least have the executable copied to `SIRF-SuperBuild/docker`.
 
 ### Linux
 
@@ -114,4 +115,4 @@ Note that the `devel` folder in the host's `SIRF-SuperBuild/docker` directory is
 ```
 - "Cannot connect to display" errors are usually fixed by running `xhost +local:""` on the host linux system
 - Non-linux users (e.g. Windows) will need to set up a desktop and vnc server in order to have a GUI (docker files coming soon)
-- On host systems with less than 16GB RAM, before `docker-compose create` you may want to edit `SIRF-SuperBuild/docker/user_sirf-ubuntu.sh`, changing the line `make -j...` to simply `make`. This increases build time and reduces build memory requirements.
+- On host systems with less than 16GB RAM, before `docker-compose up ...` you may want to edit `SIRF-SuperBuild/docker/user_sirf-ubuntu.sh`, changing the line `make -j...` to simply `make`. This increases build time and reduces build memory requirements.
