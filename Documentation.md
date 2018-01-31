@@ -1,7 +1,7 @@
 Documentation of SIRF and related projects.
 
 * [[User's Guide | https://github.com/CCPPETMR/SIRF/blob/master/doc/UserGuide.md ]]
-* [[User's Specification | https://github.com/CCPPETMR/SIRF/blob/devel/doc/UserSpecification.md ]]
+* [[User's Specification | https://github.com/CCPPETMR/SIRF/blob/master/doc/UserSpecification.md ]]
 * [[Developer's Guide | https://github.com/CCPPETMR/SIRF/blob/master/doc/DeveloperGuide.md]]
 * [[Doxygen documentation | https://www.ccppetmr.ac.uk/sites/www.ccppetmr.ac.uk/files/doxygen/SIRF_html_new/html/pages.html]]
 * [[ CCP PETMR Virtual Machine information | https://github.com/CCPPETMR/CCPPETMR_VM/blob/master/README.md]]
