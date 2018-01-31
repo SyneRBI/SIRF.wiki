@@ -8,10 +8,7 @@
     3. [Updating](#Updating)
     4. [Steps on MacOS](#Steps_on_MacOS)
     5. [Steps on Windows](#Steps_on_Windows)
-    6. [Advanced installation](#Advanced_installation)
-        1. [SIRF and MATLAB](#SIRF_and_MATLAB)
-        2. [Compiling against your own packages](#Compiling_own_packages)
-
+    
 # Installing SIRF <a name="Installing_SIRF"></a>
 
 These instructions are for building SIRF under various scenarios. Please add or amend.
@@ -206,17 +203,3 @@ KT had to do
 12. Obviously you will have to set your MATLAB path as well.
 
 13. To try the latest version of SIRF, pull from GitHub, run CMake, press Configure, then Generate, then Open Project, build the default target (click on Build in the toolbar) and build target INSTALL (right-click on it and select Build).
-
-## Advanced installation <a name="Advanced_installation"></a>
-
-### SIRF and MATLAB <a name="SIRF_and_MATLAB"></a>
-SIRF can be used from MATLAB. For more information on this, see our [SIRF and MATLAB page](SIRF-and-MATLAB).
-
-### Compiling against your own packages <a name="Compiling_own_packages"></a>
-SIRF depends on many packages. By default, these packages are installed by the Superbuild. However, the user can decide to compile SIRF against their own versions of certain packages. This can be done via the `USE_SYSTEM_*` options in `CMake`. For example, if you wish to compile SIRF against a version of Boost that is already on your machine, you could set `USE_SYSTEM_BOOST` to `ON`.
-
-This `USE_SYSTEM_*` function can be used for as many or as few packages as desired. Advantages to building against your own version of certain packages are decreased compilation times and the potential to use newer versions of these packages. 
-
-However, we have only tested SIRF with the versions of the required dependencies that are built by default in the Superbuild. If you decide to compile SIRF using system versions of the dependencies, you run a greater risk of something going wrong. 
-
-For this reason, we advise new SIRF users to compile with all the `USE_SYSTEM_*` options disabled. If you decide to use system versions of certain packages, we would be interested to hear about it any compatibility issues that you may run into.
