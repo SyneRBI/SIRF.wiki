@@ -118,7 +118,7 @@ Since El Capitan, Apple have introduced System Integrity Protection. This may me
 
         dyld: Library not loaded: @rpath/<someLibraryName.dylib>
 
-To avoid this error, enable the advanced CMake option `SHARED_LIBS_ABS_PATHS`. This will install the shared libraries with absolute paths (`@rpath` will be replaced with the `absolute path`).
+To avoid this error, enable the advanced CMake option `SHARED_LIBS_ABS_PATHS`. This will install the shared libraries with absolute paths (`@rpath` will be replaced with the absolute path).
 
 ## 2. Boost <a name="Boost"></a>
 This is related to the previous point. If you decided to save time by using your system's version of boost, rather than letting the SuperBuild install it for you, you may run into trouble if you use Brew's installation of boost 1.65. This is because their installation of 1.65 uses rpaths (thus you might see the same problem as above). To solve this problem, simply upgrade to a newer version of boost (1.66 at the time of writing) with `brew upgrade boost`. 1.66 is installed with absolute paths to the shared libraries, so this should solve that problem.
