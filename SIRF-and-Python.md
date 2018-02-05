@@ -47,6 +47,21 @@ Before using SIRF, these files should be sourced in a shell session. In particul
 * `$PYTHON_DEST` which points to the location of the python modules for SIRF
 
 # Python packages
+
+In the following a list of Python packages which are needed for SIRF to work
+```python-scipy 
+python-docopt  
+python-numpy 
+python-h5py 
+python-matplotlib 
+python-libxml2 
+python-psutil 
+spyder 
+python-tk
+python-nose
+python-coverage
+```
+
 ## Using Anaconda
 Try the following
 ```
