@@ -10,7 +10,7 @@ This works best on a linux system due to:
 This is probably the easiest way to use `SIRF` due to really short installation instructions essentially consisting of:
 
 ```sh
-docker-compose up --no-start
+docker-compose up --no-start sirf
 docker start -ai sirf
 ```
 
@@ -60,34 +60,35 @@ For easier file and window sharing, the image `ccppetmr/sirf` should be built us
 ```sh
 SIRF-SuperBuild/docker$ docker-compose -f docker-compose.yml \
   -f docker-compose.nix.yml build \
-  --build-arg UID=$(id -u) --build-arg GROUPS=$(id -g) sirf
+  --build-arg UID=$(id -u) --build-arg GROUPS=$(id -g) base sirf
 ```
 
 After this a container called `sirf` is created:
 
 ```sh
-SIRF-SuperBuild/docker$ docker-compose up --no-start
+SIRF-SuperBuild/docker$ docker-compose up --no-start sirf
 ```
 
 ### Windows
 
 For the first step, instead of passing user IDs, Windows requires that
-[file sharing is enabled](https://docs.docker.com/docker-for-windows/#shared-drives). The container creation will automatically build the image if necessary:
+[file sharing is enabled](https://docs.docker.com/docker-for-windows/#shared-drives). Then:
 
 ```
-SIRF-SuperBuild/docker> docker-compose up --no-start
+SIRF-SuperBuild/docker> docker-compose build base sirf
+SIRF-SuperBuild/docker> docker-compose up --no-start sirf
 ```
 
 ### Developers
 
-To (re)build `ccppetmr/sirf` efficiently (e.g. after modifying the `Dockerfile`):
+`ccache` is used in the container to speed up rebuilding images from scratch.
+The cache is pulled from the host machine via the `devel/.ccache` folder.
+To replace the host's cache with the updated one from the container, run:
 
 ```sh
-SIRF-SuperBuild/docker$ docker build -t ccppetmr/sirf \
-  --build-arg UID=$(id -u) --build-arg GROUPS=$(id -g) .
+SIRF-SuperBuild/docker$ sudo rm -rf devel/.ccache/*
+SIRF-SuperBuild/docker$ docker-compose run --rm sirf /bin/bash -c 'sudo cp -R ccache/* /devel/.ccache/'
 ```
-
-Then simply recreate the container with `docker-compose up --no-start`.
 
 ## Usage
 
