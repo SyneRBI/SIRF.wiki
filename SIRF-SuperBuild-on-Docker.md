@@ -83,6 +83,8 @@ Then:
 SIRF-SuperBuild/docker> docker-compose up --no-start sirf
 ```
 
+You may want to consult [[SIRF-SuperBuild-on-Bash-on-Ubuntu-on-Windows-10]] regarding setting up Xserver/VNCserver and other UNIX-for-Windows-users tips.
+
 ### Developers
 
 `ccache` is used in the container to speed up rebuilding images from scratch.
