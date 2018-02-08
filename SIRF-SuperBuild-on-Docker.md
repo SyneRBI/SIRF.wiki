@@ -75,7 +75,11 @@ For the first step, instead of passing user IDs, Windows requires that
 [file sharing is enabled](https://docs.docker.com/docker-for-windows/#shared-drives). Then:
 
 ```
+Either:
+SIRF-SuperBuild/docker> docker pull ccppetmr/sirf
+Or:
 SIRF-SuperBuild/docker> docker-compose build base sirf
+Then:
 SIRF-SuperBuild/docker> docker-compose up --no-start sirf
 ```
 
