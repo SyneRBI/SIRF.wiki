@@ -91,7 +91,8 @@ To replace the host's cache with the updated one from the container, run:
 
 ```sh
 SIRF-SuperBuild/docker$ sudo rm -rf devel/.ccache/*
-SIRF-SuperBuild/docker$ docker-compose run --rm sirf /bin/bash -c 'sudo cp -R ccache/* /devel/.ccache/'
+SIRF-SuperBuild/docker$ docker-compose run --rm sirf \
+  /bin/bash -c 'sudo cp -R ccache/* /devel/.ccache/'
 ```
 
 ## Usage
