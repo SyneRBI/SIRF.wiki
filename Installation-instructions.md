@@ -135,29 +135,35 @@ The above instructions using CMake are likely to work on MacOS (you will have to
 
 ## Steps on Windows <a name="Steps_on_Windows"></a>
 
-Building SIRF on Windows Work in Progress and painful. Note that these instructions are for using Win64. You could try to use the 32-bit tools but it's probably not worth it. 
+Building SIRF on Windows Work in Progress and painful. It is **not yet recommended that you try this**. In any case, the
+SuperBuild is much easier...
+
+Note that these instructions are for using Win64. You could try to use the 32-bit tools but it's probably not worth it. 
 
 When running CMake, it is important to select the correct 'generator'. This page is written for Visual Studio 2015 with
 64bit development, so be careful to **use the "Visual Studio 14 2015 Win64" generator** (if you insist on running
 CMake from the command line, use `cmake -DCMAKE_GENERATOR_PLATFORM=x64` for all the projects built with CMake).
 
-**Please use a very recent CMake (at least 3.10.1) on Windows**. Otherwise you will have trouble with HDF5.
+**Please use a very recent CMake (at least 3.10.2) on Windows**. Otherwise you will have trouble with HDF5.
 
 **You cannot currently [create a `Debug` build of SIRF] (https://github.com/CCPPETMR/SIRF/issues/42). You would want `Release` mode anyway to get faster performance.
 
 These are steps that KT followed (note: most of this will become obsolete soon by using the SuperBuild):
 
-1. Get Visual Studio Community Edition 2015 (free). Install with custom options and select C++ and "Python Tools for Visual Studio". You probably also want to select the git and github add-ons such that you don't need to install these separately.
+1. Get Visual Studio Community Edition 2015  or later (free). Install with custom options and select C++ and "Python Tools for Visual Studio". You probably also want to select the git and github add-ons such that you don't need to install these separately.
 
-2. Get HDF5 libraries from https://support.hdfgroup.org/HDF5/release/obtain518.html (use the 64-bit, VS2015 version) and install (please use version 1.8.18). You could create an environment variable `HDF5_ROOT` to point to the folder where you extracted it, e.g. `C:/Program Files/HDF_Group/HDF5/1.8.18/`.
-
-3. Install [[Anaconda|https://www.continuum.io/downloads#windows]], use the 64-bit version. After this, you probably want to open a command prompt and type
+2. Install [[Anaconda|https://www.continuum.io/downloads#windows]], use the 64-bit version. After this, you probably want to open a command prompt and type
     ```
     conda update conda
     conda update --all
     conda install docopt
     pip install sphinx_bootstrap_theme
     ```
+
+3. Get HDF5 libraries from https://support.hdfgroup.org/HDF5/release/obtain518.html (use the 64-bit, VS2015 version) and install (please use version 1.8.18). You could create an environment variable `HDF5_ROOT` to point to the folder where you extracted it, e.g. `C:/Program Files/HDF_Group/HDF5/1.8.18/`.
+
+You can probably use the files from Anaconda2 instead.
+
 4. Install [[Boost|http://www.boost.org]]. KT got it from https://sourceforge.net/projects/boost/files/boost-binaries/1.63.0/boost_1_63_0-msvc-14.0-64.exe/download. It might be easiest to install in c:\boost for CMake to find it. Otherwise
 you could create an environment variable `BOOST_ROOT` that points to the folder where you installed it, e.g. `C:/Users/krisf/Documents/devel/boost_1_63_0`. Of course, you can set `BOOST_ROOT` also from in CMake.
 
@@ -173,11 +179,6 @@ You could create an environment variable `FFTW3_ROOT_DIR` to point to the folder
 6. Compile ismrmrd and optionally Gadgetron. Instructions are [[here|https://github.com/gadgetron/gadgetron/wiki/Windows-Installation-VS2013]] but we recommend the following
    * ismrmrd can be built using normal CMake (see also below for some info on setting relevant variables). If it doesn't find your HDF5 libraries, either set an environment variable `HDF5_ROOT` as above, or add a CMake variable in the GUI called `HDF5_ROOT` of type `Path` and set it.
 
-     Sadly there seems to be a bug in the CMake files for HDF5 which causes linking errors. Here are some alternative solutions how to fix this in CMake after configuring:
-        - set `HDF5_hdf5_LIBRARY_RELEASE` to `C:/Program Files/HDF_Group/HDF5/1.8.18/lib/libhdf5.lib;C:/Program Files/HDF_Group/HDF5/1.8.18/lib/zlib.lib;C:/Program Files/HDF_Group/HDF5/1.8.18/lib/szip.lib`
-        - Or you can use `C:/Program Files/HDF_Group/HDF5/1.8.18/lib/hdf5.lib` but then add `-DH5_BUILT_AS_DYNAMIC_LIB=1` to your `CMAKE_C_FLAGS` and `CMAKE_CXX_FLAGS`.
-
-     You can probably use the files from Anaconda2 as well, but have to use the same fixes.
    * Compiling Gadgetron on Windows is currently quite hard. As an alternative, we normally run Gadgetron on our VM, and let SIRF communicate to that by forwarding port 9002 to the VM. Instructions are in xGadgetron\INSTALL.txt.
 
 6. Get SWIG. KT used http://prdownloads.sourceforge.net/swig/swigwin-3.0.11.zip and extracted it. You could add this folder to your PATH, or set `SWIG_EXECUTABLE` when running CMake.
@@ -203,4 +204,4 @@ KT had to do
    ```
 12. Obviously you will have to set your MATLAB path as well.
 
-13. To try the latest version of SIRF, pull from GitHub, run CMake, press Configure, then Generate, then Open Project, build the default target (click on Build in the toolbar) and build target INSTALL (right-click on it and select Build).
+To upgrade to the latest version of SIRF, pull from GitHub, run CMake, press Configure, then Generate, then Open Project, build the default target (click on Build in the toolbar) and build target INSTALL (right-click on it and select Build).
