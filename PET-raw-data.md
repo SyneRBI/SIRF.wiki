@@ -24,6 +24,8 @@ where `<MYDCM>` is the path to the DICOM header. The program uses the following 
 - Sinograms will be `.s` and `.s.hdr`.
 - Normalisation files will have extensions `.n` and `.n.hdr`.
 
+*NOTE:* Header information that was previously converted via the STIR script `convertSiemensToInterfile.sh` is no longer supported. STIR now reads the Siemens mMR Interfile header natively. It is necessary to re-extract any previously converted headers from the original raw data to be able to perform PET reconstruction with SIRF. 
+
 ### Sinograms
 
 The sinograms can be compressed and must be decompressed before reconstruction. This can only be performed via the scanner console or with Siemens offline processing tools. To our knowledge, listmode data are not compressed. 
