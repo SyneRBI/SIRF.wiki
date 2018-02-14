@@ -55,31 +55,34 @@ The docker image can be built from source using `CCPPETMR/SIRF-SuperBuild` by fo
 
 ### Linux
 
-For easier file and window sharing, the image `ccppetmr/sirf` should be built using the host user's ID and some environment variables:
-
-```sh
-SIRF-SuperBuild/docker$ docker-compose -f docker-compose.yml \
-  -f docker-compose.nix.yml build \
-  --build-arg UID=$(id -u) --build-arg GROUPS=$(id -g) base sirf
+```bash
+# Either:
+SIRF-SuperBuild/docker$ docker pull ccppetmr/sirf
+# Or:
+SIRF-SuperBuild/docker$ docker-compose build core sirf
 ```
 
 After this a container called `sirf` is created:
+For easier file and window sharing, the `sirf` container should be started using the host user's ID and some environment variables:
 
-```sh
-SIRF-SuperBuild/docker$ docker-compose up --no-start sirf
+```bash
+SIRF-SuperBuild/docker$ docker-compose -f docker-compose.yml \
+  -f docker-compose.nix.yml up --no-start sirf
 ```
 
 ### Windows
-
-For the first step, instead of passing user IDs, Windows requires that
-[file sharing is enabled](https://docs.docker.com/docker-for-windows/#shared-drives). Then:
 
 ```
 Either:
 SIRF-SuperBuild/docker> docker pull ccppetmr/sirf
 Or:
-SIRF-SuperBuild/docker> docker-compose build base sirf
-Then:
+SIRF-SuperBuild/docker> docker-compose build core sirf
+```
+
+Instead of passing user IDs, Windows requires that
+[file sharing is enabled](https://docs.docker.com/docker-for-windows/#shared-drives). Then:
+
+```
 SIRF-SuperBuild/docker> docker-compose up --no-start sirf
 ```
 
@@ -91,17 +94,17 @@ You may want to consult [[SIRF-SuperBuild-on-Bash-on-Ubuntu-on-Windows-10]] rega
 The cache is pulled from the host machine via the `devel/.ccache` folder.
 To replace the host's cache with the updated one from the container, run:
 
-```sh
+```bash
 SIRF-SuperBuild/docker$ sudo rm -rf devel/.ccache/*
 SIRF-SuperBuild/docker$ docker-compose run --rm sirf \
-  /bin/bash -c 'sudo cp -R ccache/* /devel/.ccache/'
+  /bin/bash -c 'sudo cp -a /opt/ccache/* /devel/.ccache/'
 ```
 
 ## Usage
 
 Well, that was easy. The container can be run interactively for daily use.
 
-```sh
+```bash
 SIRF-SuperBuild/docker$ docker start -ai sirf
 (py2) sirf:~$ gadgetron >> /dev/null &
 (py2) sirf:~$ python SIRF-SuperBuild/SIRF/examples/Python/MR/fully_sampled_recon.py
@@ -115,11 +118,9 @@ Note that the `devel` folder in the host's `SIRF-SuperBuild/docker` directory is
 
 # Notes
 
-- Tests can be run (after `gadgetron` is started) as follows:
-```sh
-(py2) sirf:~$ cd SIRF-SuperBuild
-(py2) sirf:~/SIRF-SuperBuild (master)$ pip install nose
-(py2) sirf:~/SIRF-SuperBuild (master)$ ctest -VV
+- Tests can be run as follows:
+```bash
+(py2) sirf:~$ /devel/test.sh
 ```
 - "Cannot connect to display" errors are usually fixed by running `xhost +local:""` on the host linux system
 - Non-linux users (e.g. Windows) will need to set up a desktop and vnc server in order to have a GUI (docker files coming soon)
