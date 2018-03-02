@@ -68,7 +68,11 @@ On a debian based system you would issue
 apt-get install python-scipy  python-docopt python-numpy python-h5py python-matplotlib python-libxml2 python-psutil spyder python-tk python-nose python-coverage
 ```
 
-## Using Anaconda
+## Using different python package managers
+
+The current list of required python packages can be found above. In the next sections you can find an *incomplete* set of instruction for `conda` and `pip`.
+
+### Using Anaconda
 Try the following
 ```
 conda update conda
@@ -77,7 +81,7 @@ conda install docopt
 pip install sphinx_bootstrap_theme
 ```
 
-## Using pip
+### Using pip
 This might work. Use `pip3` when using Python3. Add the `--user` option if you don't have administrator permissions.
 ```
 pip install --upgrade pip setuptools wheel
