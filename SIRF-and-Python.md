@@ -33,10 +33,15 @@ PYTHON_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.4m.so
 PYTHON_INCLUDE_DIR=/usr/include/python3.4m
 ```
 ## MacOS
-When you want to use Python2, the following might work
+When you want to use Python2, the following should work:
 ```
 cmake -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7 
 ```  
+If you prefer to use python3, you will need to find the relevant locations of your Python library and include directories. If you installed python3 with brew, the parent directory should be something like the one shown below:
+```
+/usr/local/Cellar/python3/<exact_version>/Frameworks/Python.framework/Versions/3.6
+```
+
 ## SuperBuild installation
 
 After building and installing SIRF with the SuperBuild, two environment files for (bash and csh) are created. These files contain all the necessary information about the binary installation to avoid conflicts of versions of software. 
