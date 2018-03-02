@@ -85,11 +85,13 @@ Optionally install MKL, see our [separate page](https://github.com/CCPPETMR/SIRF
         cd ~/Documents/devel
         git clone https://github.com/CCPPETMR/SIRF-SuperBuild
         cd SIRF-SuperBuild
-        cmake -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib \
-              -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7 .
+        cmake -DPYTHON_LIBRARY=<see_below> \
+              -DPYTHON_INCLUDE_DIR=<see_below> .
         make
 
-This should run smoothly but will take a while.
+For help filling in the python options required by CMake (the two saying `<see_below>`), please refer to the [MacOS section of the SIRF and Python page](https://github.com/CCPPETMR/SIRF/wiki/SIRF-and-Python#macos).
+
+Once this is done, things should run smoothly but will take a while.
 
 As opposed to running CMake with default options, you could run `cmake-gui` to select some
 options, for instance to use some brew packages. (If `cmake-gui` is not available, then try `brew cask install cmake` (with the `cask`), to allow `brew` to do this install, you may also need to remove the `Cmake.app` from your `/Applications` folder if CMake has been separately downloaded.)
