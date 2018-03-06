@@ -1,4 +1,4 @@
-SIRF root folder has a subfolder examples that contains Matlab and Python scripts demonstrating how to use SIRF for PET and MR reconstruction.
+SIRF root folder (`$SIRF_PATH`)has a subfolder examples that contains Matlab and Python scripts demonstrating how to use SIRF for PET and MR reconstruction.
 
 The structure of the examples subfolder is as follows:
 
