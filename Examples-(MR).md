@@ -9,11 +9,12 @@ All MR demo files currently use Gadgetron behind-the-scenes as the reconstructio
 
 For MATLAB, the demo and code folders need to be on your MATLAB path. Assuming there is an environment variable set called "HOME" you can modify the MATLAB path as follows:
   
-    addpath( fullfile( getenv('HOME'), 'SIRF', 'examples', 'Matlab' , 'MR')) ;
-    addpath( fullfile( getenv('HOME'), 'SIRF', 'examples', 'Matlab' , 'MR', 'Gadgetron' )) ;
+    SIRF_PATH = fullfile( getenv('HOME'), 'devel', 'build', 'sources','SIRF') ;
+    addpath( fullfile( SIRF_PATH, 'examples', 'Matlab' , 'MR')) ;
+    addpath( fullfile( SIRF_PATH, 'examples', 'Matlab' , 'MR', 'Gadgetron' )) ;
 
     
-Although most demos make use of gadgets from the Gadgetron, this is hidden from the user in the 'MR' demos. Only demos in 'MR/Gadgetron' use gadgets explicitly.
+Although most demos make use of gadgets from the Gadgetron, this is hidden from the user in the 'MR' demos. Only demos in 'MR/Gadgetron' use gadgets explicitly. You will also need a MATLAB path to the `~/devel/build/INSTALL/matlab` folder.
 
 ### GRAPPA Undersampled reconstructions
 
@@ -48,4 +49,3 @@ show how to split a Gadgetron reconstruction chain into 3 separate chains with d
 
 `coil_sensitivity_maps.py`
 demonstrates methods for calculating coil sensitivity maps (Python only).
-
