@@ -76,11 +76,12 @@ If you didn't add the PATH statement to your .bashrc, you will have to repeat th
  gadgetron
 ```
 # 6. Run Python examples for MR and PET image reconstructions
-Run this in your original terminal
+Run this in your original terminal (assuming you have sourced `env_ccppetmr.*sh` as suggested above)
 ```
-  cd  ~/Documents/devel/SIRF-SuperBuild/SIRF/examples/Python/MR
+  cd  $SIRF_PATH/examples/Python/MR
   python fully_sampled_recon.py 
 
-  cd ~/Documents/devel/SIRF-SuperBuild/SIRF/examples/Python/PET
+  cd $SIRF_PATH/examples/Python/PET
   python osem_reconstruction.py
 ```
+or any of the other demos, or use MATLAB of course.
