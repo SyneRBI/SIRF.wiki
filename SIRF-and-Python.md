@@ -32,15 +32,35 @@ This tells you that appropriate settings are
 PYTHON_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.4m.so
 PYTHON_INCLUDE_DIR=/usr/include/python3.4m
 ```
+
 ## MacOS
-When you want to use Python2, the following should work:
-```
-cmake -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7 
-```  
-If you prefer to use python3, you will need to find the relevant locations of your Python library and include directories. If you installed python3 with brew, the parent directory should be something like the one shown below:
-```
-/usr/local/Cellar/python3/<exact_version>/Frameworks/Python.framework/Versions/3.6
-```
+
+It is important that you use the same version of python throughout the installation.
+
+### Python2
+If you wish to use python2, the following should work:
+
+        cmake -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib \
+              -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7 
+
+### Python3
+If you prefer to use python3, you will need to find the relevant locations of your Python library and include directories. If you installed python3 with brew, the CMake command would look something like:
+
+        cmake -DPYTHON_LIBRARY=/usr/local/Cellar/python3/<exact_version>/Frameworks/Python.framework/Versions/3.6/lib \
+              -DPYTHON_INCLUDE_DIR=/usr/local/Cellar/python3/<exact_version>/Frameworks/Python.framework/Versions/3.6/include/python3.6m
+
+### Debugging
+If you are still running into python errors, try specifying absolute paths to your python executable, library and include directory during the CMake step. The previous CMake commands might therefore look something like this:
+
+        cmake -DPYTHON_EXECUTABLE=/System/Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7 \
+              -DPYTHON_LIBRARY=/System/Library/Frameworks/Python.framework/Versions/2.7/lib/libpython2.7.dylib \
+              -DPYTHON_INCLUDE_DIR=/System/Library/Frameworks/Python.framework/Versions/2.7/include/python2.7
+
+
+### Pip
+If you are using `pip install` (either with the SuperBuild or manually installing the dependencies of SIRF), you need to ensure that the same version of python is used for this as will be used throughout the installation. 
+
+You can specify the python executable that you want to use for pip by replacing the `pip install` command with `/path/to/desired/python/executable -m pip install`.
 
 ## SuperBuild installation
 
