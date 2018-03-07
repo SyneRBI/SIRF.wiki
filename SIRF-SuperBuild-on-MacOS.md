@@ -124,14 +124,3 @@ To avoid this error, enable the advanced CMake option `SHARED_LIBS_ABS_PATHS`. T
 
 ## 2. Boost <a name="Boost"></a>
 This is related to the previous point. If you decided to save time by using your system's version of boost, rather than letting the SuperBuild install it for you, you may run into trouble if you use Brew's installation of boost 1.65. This is because their installation of 1.65 uses rpaths (thus you might see the same problem as above). To solve this problem, simply upgrade to a newer version of boost (1.66 at the time of writing) with `brew upgrade boost`. 1.66 is installed with absolute paths to the shared libraries, so this should solve that problem.
-
-## 3. Mismatching python versions <a name="Python_versions"></a>
-It is important that you use the same version of python throughout the installation. This means that `pip install` installations should be done with the same version of python that will be used in the SuperBuild installation. You can specify the python executable that you want to use for pip by replacing the `pip install` command with `/path/to/desired/python/executable -m pip install`, where a typical path to your python executable might be here:
-
-        /System/Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7
-
-If you are still running into python errors, try specifying all paths to your python executable, library and include directory during the CMake step. The CMake command in Step 5 might therefore look something like this:
-
-        cmake -DPYTHON_EXECUTABLE=/System/Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7
-              -DPYTHON_LIBRARY=/System/Library/Frameworks/Python.framework/Versions/2.7/lib/libpython2.7.dylib
-              -DPYTHON_INCLUDE_DIR=/System/Library/Frameworks/Python.framework/Versions/2.7/include/python2.7
