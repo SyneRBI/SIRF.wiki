@@ -19,7 +19,7 @@ set the CMake variable PYTHON_EXECUTABLE (use an absolute path!). For instance,
     cmake -DPYTHON_EXECUTABLE=/wherever/it/was/python3
 ```
 If that fails, set both `PYTHON_LIBRARY` and `PYTHON_INCLUDE_DIR`.
-On many systems `python-config` or `python3-config` can help.
+On many systems `python-config` or `python3-config` can help (but [not when using Anaconda](https://github.com/ContinuumIO/anaconda-issues/issues/1009)).
 
 ## Linux
 As an example, you could have
@@ -43,7 +43,7 @@ If you wish to use python2, the following should work:
         cmake -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib \
               -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7 
 
-If that fails, an explicit line might work, e.g.
+If that fails, specifying everything explicitly might work, e.g.
 
         cmake -DPYTHON_EXECUTABLE=/System/Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7 \
               -DPYTHON_LIBRARY=/System/Library/Frameworks/Python.framework/Versions/2.7/lib/libpython2.7.dylib \
@@ -62,36 +62,38 @@ Unfortunately, exact locations depend very much on how you installed python and 
 
 After building and installing SIRF with the SuperBuild, two environment files for (bash and csh) are created. These files contain all the necessary information about the binary installation to avoid conflicts of versions of software. 
 
-Before using SIRF, these files should be sourced in a shell session. In particular, they contain the fields 
+Before using SIRF, these files should be sourced in a shell session. In particular, they set the variables 
 
-* `$SIRF_PYTHON_EXECUTABLE` which points to the python executable that was used during the build. 
-* `$PYTHON_DEST` which points to the location of the python modules for SIRF
+* `SIRF_PYTHON_EXECUTABLE` which points to the python executable that was used during the build. 
+* `PYTHONPATH` which points to the location of the python modules for SIRF
 
 # Python packages
 
 In the following a list of Python packages which are needed for SIRF to work
-```numpy 
+```
+numpy 
 scipy 
 matplotlib 
 docopt  
 h5py 
 libxml2-python
 psutil 
-spyder 
-TkInter
 nose
 coverage
 ```
-
-
+We also recommend a Python IDE, e.g.
+```
+spyder
+```
+## Using your OS package manager
 On a debian based system you would issue
 ```
-apt-get install python-scipy  python-docopt python-numpy python-h5py python-matplotlib python-libxml2 python-psutil spyder python-tk python-nose python-coverage
+sudo apt-get install python-scipy  python-docopt python-numpy python-h5py python-matplotlib python-libxml2 python-psutil spyder python-tk python-nose python-coverage
 ```
 
 ## Using different python package managers
 
-The current list of required python packages can be found above. In the next sections you can find an *incomplete* set of instruction for `conda` and `pip`.
+The current list of required python packages can be found above. In the next sections you can find a (possibly incomplete) set of instruction for `conda` and `pip`.
 
 ### Using Anaconda
 Try the following
