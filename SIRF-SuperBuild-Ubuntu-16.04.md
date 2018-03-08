@@ -43,20 +43,15 @@ Optionally install CUDA suport if you have a NVidia GPU
 Optionally install MKL, see our [separate page](https://github.com/CCPPETMR/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
 
 # 3.  Install SIRF-SuperBuild
-Follow [README.md](https://github.com/CCPPETMR/SIRF-SuperBuild/blob/master/README.md) to install the SIRF-SuperBuild.
-
-Note that if you want to use MATLAB, you need to use (and specify) a compiler supported by MATLAB
-and might have to tell CMake where MATLAB is located. Please
-check our [SIRF and MATLAB page](SIRF-and-MATLAB).
+Follow [the SuperBuild README.md](https://github.com/CCPPETMR/SIRF-SuperBuild/blob/master/README.md) to install the SIRF-SuperBuild.
 
 As opposed to running CMake with default options, you could run `cmake-gui` or `ccmake` to select some
-options. You could for instance decide to use Ubuntu packages for some of the dependencies after installing
+options. You could for instance decide to use Ubuntu packages for some of the dependencies
+as opposed to building them via the SuperBuild [as discussed here](https://github.com/CCPPETMR/SIRF-SuperBuild/blob/master/README.md#advanced-installation-). You would then install the following first
 ```
     sudo apt-get install libfftw3-dev libboost-all-dev libhdf5-serial-dev \
        libarmadillo-dev libgtest-dev swig
 ```
-More detail on this is out-of-scope for this page can be found [here](https://github.com/CCPPETMR/SIRF/wiki/Installation-instructions#advanced-installation).
-
 # 4. Install Ismrmrd-python-tools
 ```
  git clone https://github.com/ismrmrd/ismrmrd-python-tools.git
