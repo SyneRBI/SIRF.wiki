@@ -1,0 +1,8 @@
+Documentation links for the SIRF software
+
+* [[User's Guide | https://github.com/CCPPETMR/SIRF/blob/master/doc/UserGuide.md ]]
+* [[Provided Examples | Examples]]
+* [[User's Specification | https://github.com/CCPPETMR/SIRF/blob/master/doc/UserSpecification.md ]]
+* [[Developer's Guide | https://github.com/CCPPETMR/SIRF/blob/master/doc/DeveloperGuide.md]]
+* [[Doxygen documentation | https://www.ccppetmr.ac.uk/sites/www.ccppetmr.ac.uk/files/doxygen/SIRF_1.0.0-rc1ReferenceManualhtml/html/pages.html]] for C++ developers (work-in-progress)
+
