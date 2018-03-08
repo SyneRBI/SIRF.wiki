@@ -70,14 +70,19 @@ The following lines are an example how you could build.
 First create environment variables. This wiki currently uses csh syntax, but bash will look similar (remove `set`, and replace `setenv A B` with `export A=B`). You would want to add them to your .cshrc (or .bashrc)
 
     # set locations according to your preference
-    set BUILD_PATH=~/devel/build/
+    set SRC_PATH=~/Documents/devel
+    set BUILD_PATH=~/Documents/devel/build/
     set INSTALL_PATH=$BUILD_PATH/install
-    set SRC_PATH=~/devel
     # set run-time paths for later
-    setenv PYTHONPATH $INSTALL_PATH/python:$SRC_PATH/ismrmrd-python-tools
+    setenv PYTHONPATH $INSTALL_PATH/python:$SRC_PATH/ismrmrd-python-tools:$PYTHONPATH 
+    setenv MATLABPATH $INSTALL_PATH/matlab:$MATLABPATH
     setenv LD_LIBRARY_PATH $INSTALL_PATH/lib:$LD_LIBRARY_PATH
     setenv SIRF_PATH $SRC_PATH/SIRF
     set path=( $INSTALL_PATH/bin $path )
+
+The last line for bash/sh/ksh etc will look like
+
+    PATH=$INSTALL_PATH/bin:$PATH
 
 Please check also our pages with specific instructions for [SIRF and MATLAB](SIRF-and-MATLAB), and 
 [SIRF and Python](SIRF-and-Python).
@@ -134,7 +139,7 @@ If you want to try the latest version of SIRF, do update as follows:
 
 ## Steps on MacOS <a name="Steps_on_MacOS"></a>
 
-The above instructions using CMake are likely to work on MacOS (you will have to use the bash syntax most likely). Information on the dependencies can be found on the
+The above instructions using CMake are likely to work on MacOS (you will have to use the bash syntax most likely). You will have to replace setting `LD_LIBRARY_PATH` with setting `DYLD_FALLBACK_LIBRARY_PATH`. Information on the dependencies can be found on the
 [SuperBuild page for MacOS](SIRF-SuperBuild-on-MacOS). Note that as opposed to using `make` you could let `CMake` generate an XCode project.
 
 ## Steps on Windows <a name="Steps_on_Windows"></a>
