@@ -2,19 +2,21 @@ SIRF can be called from Python. This page documents some issues that you might e
 
 # Version conflicts
 If you have more than 1 Python version installed, you could encounter conflicts when
-installing or using SIRF. For instance, many people have both python2.7 and python3,
+installing or using SIRF. It is important that you use the same version of python throughout the installation,
+and of course also when running SIRF.
+
+For instance, many people have both python2.7 and python3,
 or have different [virtualenv's](http://python-guide-pt-br.readthedocs.io/en/latest/dev/virtualenvs/).
 You will have to create a separate SIRF build for every version of Python that you want to use. Obviously,
 you will also have to install Python packages for each. Using an environment such as
 [Anaconda](https://docs.continuum.io/anaconda/) might help.
-
 
 If you have conflicts during installation, or CMake picked up the wrong version, we recommend to first try to
 set the CMake variable PYTHON_EXECUTABLE (use an absolute path!). For instance,
 ```
     # find out where python3 sits
     which python3
-    cmake -DPYTHON_EXECUTABLE=/usr/bin/python3
+    cmake -DPYTHON_EXECUTABLE=/wherever/it/was/python3
 ```
 If that fails, set both `PYTHON_LIBRARY` and `PYTHON_INCLUDE_DIR`.
 On many systems `python-config` or `python3-config` can help.
@@ -35,32 +37,26 @@ PYTHON_INCLUDE_DIR=/usr/include/python3.4m
 
 ## MacOS
 
-It is important that you use the same version of python throughout the installation.
-
 ### Python2
 If you wish to use python2, the following should work:
 
         cmake -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib \
               -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7 
 
-### Python3
-If you prefer to use python3, you will need to find the relevant locations of your Python library and include directories. If you installed python3 with brew, the CMake command would look something like:
-
-        cmake -DPYTHON_LIBRARY=/usr/local/Cellar/python3/<exact_version>/Frameworks/Python.framework/Versions/3.6/lib \
-              -DPYTHON_INCLUDE_DIR=/usr/local/Cellar/python3/<exact_version>/Frameworks/Python.framework/Versions/3.6/include/python3.6m
-
-### Debugging
-If you are still running into python errors, try specifying absolute paths to your python executable, library and include directory during the CMake step. The previous CMake commands might therefore look something like this:
+If that fails, an explicit line might work, e.g.
 
         cmake -DPYTHON_EXECUTABLE=/System/Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7 \
               -DPYTHON_LIBRARY=/System/Library/Frameworks/Python.framework/Versions/2.7/lib/libpython2.7.dylib \
               -DPYTHON_INCLUDE_DIR=/System/Library/Frameworks/Python.framework/Versions/2.7/include/python2.7
 
+### Python3
+If you prefer to use python3, you will need to find the relevant locations of your Python library and include directories. If you installed python3 with brew, the CMake command would look something like:
 
-### Pip
-If you are using `pip install` (either with the SuperBuild or manually installing the dependencies of SIRF), you need to ensure that the same version of python is used for this as will be used throughout the installation. 
+        cmake -DPYTHON_EXECUTABLE=/usr/local/Cellar/python/<exact_version>/bin/python3
+              -DPYTHON_LIBRARY=/usr/local/Cellar/python3/<exact_version>/Frameworks/Python.framework/Versions/3.6/lib \
+              -DPYTHON_INCLUDE_DIR=/usr/local/Cellar/python3/<exact_version>/Frameworks/Python.framework/Versions/3.6/include/python3.6m
 
-You can specify the python executable that you want to use for pip by replacing the `pip install` command with `/path/to/desired/python/executable -m pip install`.
+Unfortunately, exact locations depend very much on how you installed python and which version you are using.
 
 ## SuperBuild installation
 
@@ -102,14 +98,18 @@ Try the following
 ```
 conda update conda
 conda update --all
-conda install docopt
+conda install docopt nose coverage
 pip install sphinx_bootstrap_theme
 ```
 
 ### Using pip
-This might work. Use `pip3` when using Python3. Add the `--user` option if you don't have administrator permissions.
+If you are using `pip install` (either with the SuperBuild or manually installing the dependencies of SIRF), you need to ensure that the same version of python is used for this as will be used throughout the installation. 
+
+You can/should specify the python executable that you want to use for pip by replacing the `pip install` command with `/path/to/desired/python/executable -m pip install`. Assuming that this executable is stored in `SIRF_PYTHON_EXECUTABLE`,
+this might work
 ```
-pip install --upgrade pip setuptools wheel
-pip install --only-binary=numpy,scipy,matplotlib numpy scipy matplotlib
-pip install docopt
+$SIRF_PYTHON_EXECUTABLE -m pip install --upgrade pip setuptools wheel
+$SIRF_PYTHON_EXECUTABLE -m pip install --only-binary=numpy,scipy,matplotlib numpy scipy matplotlib
+$SIRF_PYTHON_EXECUTABLE -m pip install docopt nose codecov coveralls
 ```
+Add the `--user` option if you don't have administrator permissions.
