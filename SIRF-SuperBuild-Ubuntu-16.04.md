@@ -2,12 +2,6 @@ This manual explains how to install the SIRF-SuperBuild and its dependencies on 
 
 Note that these instructions should also work for most recent Ubuntu versions. We have tried Lubuntu 15.10 and Ubuntu 17.04. In principle, this might work for other Debian-based systems as well but we have not tested this.
 
-The installation is done in a new folder devel in ~/Documents
-```
-    cd ~/Documents
-    mkdir devel
-    cd devel
-```
 # 1. Install dependencies for SIRF
 ```
  sudo apt-get install build-essential git g++
