@@ -1,3 +1,6 @@
+# Overview
+This page documents how to build SIRF on your system.
+See [[ this page | How-to-obtain-SIRF]] for alternative ways to get SIRF.
 # Table of Contents
 
 1. [Installing SIRF](#Installing_SIRF)
