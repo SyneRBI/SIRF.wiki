@@ -17,7 +17,7 @@ or sending email to one of our [mailing lists](http://www.ccppetmr.ac.uk/contact
 Here are the main links to get you started. They will lead you to more information elsewhere.
 
 * [[ How to obtain SIRF | How-to-obtain-SIRF]]
-* [[Links to software documentation | Documentation]]
+* [[ Software documentation | Software-Documentation]]
 * How to get data from the scanner
     * [[MR | MR-raw-data]]
     * [[PET | PET-raw-data]]
