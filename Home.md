@@ -1,9 +1,23 @@
-Welcome to the SIRF wiki!
+# Welcome to the SIRF wiki!
 
-A space for contributing your documentation. See however [the main CCP-PETMR webpage](https://www.ccppetmr.ac.uk).
+## Overview
+This wiki provides (links to) documentation for SIRF, the Synergistic Image Reconstruction Framework.
+See [the main CCP-PETMR webpage](https://www.ccppetmr.ac.uk) for a project overview.
 
-* [[Installation instructions | Installation-instructions]]
-* [[Rebuilding after upgrades | Rebuilding-after-upgrades]]
-* [[Links to documentation | Documentation]]
-* [[Examples | Examples]]
-* [[How to get MR data from the scanner | MR-raw-data]]
+We recommend to use the wiki as your starting point.
+The SIRF documentation is currently spread between this wiki and
+text files in [Markdown](https://en.wikipedia.org/wiki/Markdown) format in the repositories.
+The wiki contains links to these files to display them nicely formatted in your web-browser.
+
+Please help us to improve the documentation, either by editing the wiki, 
+using our [issue tracker](https://github.com/CCPPETMR/SIRF/issues),
+or sending email to one of our [mailing lists](http://www.ccppetmr.ac.uk/contacts.html).
+
+## Main items
+Here are the main links to get you started. They will lead you to more information elsewhere.
+
+* [[ How to obtain SIRF | How-to-obtain-SIRF]]
+* [[Links to software documentation | Documentation]]
+* How to get data from the scanner
+    * [[MR | MR-raw-data]]
+    * [[PET | PET-raw-data]]
