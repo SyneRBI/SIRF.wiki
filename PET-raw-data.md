@@ -29,3 +29,9 @@ where `<MYDCM>` is the path to the DICOM header. The program uses the following 
 ### Sinograms
 
 The sinograms can be compressed and must be decompressed before reconstruction. This can only be performed via the scanner console or with Siemens offline processing tools. To our knowledge, listmode data are not compressed. 
+
+## Caveats
+
+Occasionally, the Siemens mMR scanner can produce list mode files that do not start with a timing tag set to zero. Handling this is [STIR Issue #70](https://github.com/UCL/STIR/issues/70). At present, you have to 
+work-around this by specifying a frame start time corresponding to the first timing tag. We have currently no
+SIRF utility to find out what this is, but you can use STIR's `list_lm_events`.
