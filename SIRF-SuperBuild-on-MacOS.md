@@ -13,9 +13,6 @@ Please check also our pages with specific instructions for [[SIRF and MATLAB|SIR
 4. [Install dependencies](#Install_dependencies)
 5. [Install the SIRF SuperBuild](#Install_the_SuperBuild)
 6. [Optionally install ISMRMRD Python Tools](#Install_ISMRMRD)
-7. [Debugging](#Debugging)
-    1. ["Library not loaded"](#Library_not_loaded)
-    2. [Boost](#Boost)
 
 # 1. Install XCode and Homebrew <a name="Install_XCode_and_Homebrew"></a>
 
@@ -56,10 +53,13 @@ The SuperBuild will compile many dependencies (which takes time). If you prefer,
 Optionally, you can install extra libraries that will give you more features for Gadgetron (but that are not currently used by SIRF):
 
         brew install libxml2 --with-python 
-        brew install boost-python dcmtk doxygen docbook-xsl fop
+        brew install boost dcmtk doxygen docbook-xsl fop
         pip install h5py PyXB
 
 Optionally install MKL, see our [separate page](https://github.com/CCPPETMR/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
+
+## Upgrade Boost
+The SuperBuild has been tested with the current version of Boost, 1.66. Ensure that your version of Boost is up to date by running `brew upgrade boost`.
 
 # 5. Install the SIRF SuperBuild <a name="Install_the_SuperBuild"></a>
 Follow [the SuperBuild README.md](https://github.com/CCPPETMR/SIRF-SuperBuild/blob/master/README.md) to install the SIRF-SuperBuild. Unfortunately, on MacOSX it is quite common to have problems with conflicting Python versions and you 
@@ -76,15 +76,3 @@ Currently there is an issue with googletest (gtest) and installed libraries. Cma
         git clone https://github.com/ismrmrd/ismrmrd-python-tools
         cd ismrmrd-python-tools
         python setup.py --user install
-
-# 9. Debugging <a name="Debugging"></a>
-
-## 1. "Library not loaded" <a name="Library_not_loaded"></a>
-Since El Capitan, Apple have introduced System Integrity Protection. This may mean that the `DYLD_LIBRARY_PATH` that was edited when `env_ccppetmr.sh` was sourced in Step 7 may not be used to find the necessary shared libraries. If this is the case, you may see an error along the lines of:
-
-        dyld: Library not loaded: @rpath/<someLibraryName.dylib>
-
-To avoid this error, enable the advanced CMake option `SHARED_LIBS_ABS_PATHS`. This will install the shared libraries with absolute paths (`@rpath` will be replaced with the absolute path).
-
-## 2. Boost <a name="Boost"></a>
-This is related to the previous point. If you decided to save time by using your system's version of boost, rather than letting the SuperBuild install it for you, you may run into trouble if you use Brew's installation of boost 1.65. This is because their installation of 1.65 uses rpaths (thus you might see the same problem as above). To solve this problem, simply upgrade to a newer version of boost (1.66 at the time of writing) with `brew upgrade boost`. 1.66 is installed with absolute paths to the shared libraries, so this should solve that problem.
