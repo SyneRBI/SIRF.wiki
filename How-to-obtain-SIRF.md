@@ -2,7 +2,6 @@
 We provide 3 different ways to install SIRF with different advantages
 ## A Virtual Machine
 A [[VM | https://en.wikipedia.org/wiki/Virtual_machine]] running Ubuntu with everything pre-installed. Provides the Python interface to SIRF only currently.
-* [[ CCP PETMR Virtual Machine information | https://github.com/CCPPETMR/CCPPETMR_VM/blob/master/README.md]]
 * [[ Download information | http://www.ccppetmr.ac.uk/downloads]]
 ## A Docker container
 [[Docker | https://en.wikipedia.org/wiki/Docker_(software)]] provides light-weight containers,
