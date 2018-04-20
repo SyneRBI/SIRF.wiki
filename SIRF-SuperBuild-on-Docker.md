@@ -1,5 +1,34 @@
 # Docker
 
+## TL;DR
+
+After installing [docker CE][docker-ce] and [`docker-compose`][docker-compose],
+
+[docker-ce]: https://docs.docker.com/install/
+[docker-compose]: https://github.com/docker/compose/releases
+
+```bash
+git clone https://github.com/CCPPETMR/SIRF-SuperBuild
+cd SIRF-SuperBuild/docker
+docker-compose -f docker-compose.yml -f docker-compose.nix.yml up --no-start sirf  # if your host is linux
+docker-compose -f docker-compose.yml up --no-start sirf  # if your host is windows
+```
+
+Then it's just
+
+```bash
+docker start -ai sirf
+```
+
+every time you want to play with `SIRF`.
+
+```bash
+docker start -ai sirf
+(pyvenv) sirf:~$ python /opt/SIRF-SuperBuild/sources/SIRF/examples/Python/PET/osem_reconstruction.py
+```
+
+## Intro
+
 Docker is a low-overhead, container-based replacement for virtual machines (VMs).
 
 This works best on a linux system due to:
@@ -17,8 +46,8 @@ docker start -ai sirf
 ## Prerequisites
 
 - Docker
-    + The free [Community Edition (CE)](https://www.docker.com/community-edition) is sufficient
-    + [`docker-compose`](https://github.com/docker/compose/releases)
+    + The free [Community Edition (CE)][docker-ce] is sufficient
+    + [`docker-compose`][docker-compose]
 - The [`SIRF-SuperBuild` repository](https://github.com/CCPPETMR/SIRF-SuperBuild)
     + download and unzip or `git clone` this locally
 
