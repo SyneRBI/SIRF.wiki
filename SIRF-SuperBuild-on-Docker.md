@@ -10,8 +10,10 @@ After installing [docker CE][docker-ce] and [`docker-compose`][docker-compose],
 ```bash
 git clone https://github.com/CCPPETMR/SIRF-SuperBuild
 cd SIRF-SuperBuild/docker
-docker-compose -f docker-compose.yml -f docker-compose.nix.yml up --no-start sirf  # if your host is linux
-docker-compose -f docker-compose.yml up --no-start sirf  # if your host is windows
+# if your host is linux:
+docker-compose -f docker-compose.yml -f docker-compose.nix.yml up --no-start sirf 
+# alternative if your host is windows:
+docker-compose up --no-start sirf
 ```
 
 Then it's just
