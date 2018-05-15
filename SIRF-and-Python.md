@@ -36,6 +36,7 @@ PYTHON_INCLUDE_DIR=/usr/include/python3.4m
 ```
 
 ## MacOS
+You could have a look at [the Python Guide for OSX](http://docs.python-guide.org/en/latest/starting/install3/osx/).
 
 ### Python2
 If you wish to use python2, the following should work:
@@ -43,20 +44,24 @@ If you wish to use python2, the following should work:
         cmake -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib \
               -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7 
 
-If that fails, specifying everything explicitly might work, e.g.
+If that fails, specifying everything explicitly might work, e.g. to use the system Python
 
         cmake -DPYTHON_EXECUTABLE=/System/Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7 \
               -DPYTHON_LIBRARY=/System/Library/Frameworks/Python.framework/Versions/2.7/lib/libpython2.7.dylib \
               -DPYTHON_INCLUDE_DIR=/System/Library/Frameworks/Python.framework/Versions/2.7/include/python2.7
 
 ### Python3
-If you prefer to use python3, you will need to find the relevant locations of your Python library and include directories. If you installed python3 with brew, the CMake command would look something like:
+If you prefer to use python3 (which is recommended these days), you will need to install it with
 
-        cmake -DPYTHON_EXECUTABLE=/usr/local/Cellar/python/<exact_version>/bin/python3
-              -DPYTHON_LIBRARY=/usr/local/Cellar/python3/<exact_version>/Frameworks/Python.framework/Versions/3.6/lib \
-              -DPYTHON_INCLUDE_DIR=/usr/local/Cellar/python3/<exact_version>/Frameworks/Python.framework/Versions/3.6/include/python3.6m
+        brew install python
 
-Unfortunately, exact locations depend very much on how you installed python and which version you are using.
+and then find the relevant location of your Python executable (CMake will then attempt to find your Python library and include directories). If you installed python3 with brew, the following might work:
+
+        PY_INST=`echo /usr/local/Cellar/python/3.*/Frameworks/Python.framework/Versions/3.*`
+        PY_EXE=$PY_INST/bin/python3
+        cmake -DPYTHON_EXECUTABLE=$PY_EXE <normal_options>
+
+Note that using `/usr/local/bin/python` will not work. If the above fails, you could check our [Travis file](https://github.com/CCPPETMR/SIRF/blob/master/.travis.yml) which also tests SIRF on OSX (search for `osx`).
 
 ## SuperBuild installation
 
@@ -69,7 +74,7 @@ Before using SIRF, these files should be sourced in a shell session. In particul
 
 # Python packages
 
-In the following a list of Python packages which are needed for SIRF to work
+Here's a list of Python packages which are needed for SIRF to work
 ```
 numpy 
 scipy 
