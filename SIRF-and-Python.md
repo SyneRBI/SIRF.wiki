@@ -107,7 +107,7 @@ conda update conda
 conda update --all
 conda create --name sirf python=3.6
 source activate sirf
-conda install numpy scipy matplotlib docopt h5py libxml2 psutil nose coverage
+conda install cmake=3.7 numpy scipy matplotlib docopt h5py libxml2 psutil nose coverage
 pip install sphinx_bootstrap_theme
 ```
 
