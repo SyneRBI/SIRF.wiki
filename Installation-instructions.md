@@ -155,7 +155,7 @@ CMake from the command line, use `cmake -DCMAKE_GENERATOR_PLATFORM=x64` for all 
 
 **Please use a very recent CMake (at least 3.10.2) on Windows**. Otherwise you will have trouble with HDF5.
 
-**You cannot currently [create a Debug build of SIRF] (https://github.com/CCPPETMR/SIRF/issues/42). You would want `Release` mode anyway to get faster performance.
+**You cannot currently [create a `Debug` build of SIRF](https://github.com/CCPPETMR/SIRF/issues/42). You would want `Release` mode anyway to get faster performance.
 
 These are steps that KT followed (note: most of this will become obsolete soon by using the SuperBuild):
 
