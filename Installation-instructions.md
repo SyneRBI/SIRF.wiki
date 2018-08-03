@@ -155,7 +155,7 @@ CMake from the command line, use `cmake -DCMAKE_GENERATOR_PLATFORM=x64` for all 
 
 **Please use a very recent CMake (at least 3.10.2) on Windows**. Otherwise you will have trouble with HDF5.
 
-**You cannot currently [create a `Debug` build of SIRF] (https://github.com/CCPPETMR/SIRF/issues/42). You would want `Release` mode anyway to get faster performance.
+**You cannot currently [create a Debug build of SIRF] (https://github.com/CCPPETMR/SIRF/issues/42). You would want `Release` mode anyway to get faster performance.
 
 These are steps that KT followed (note: most of this will become obsolete soon by using the SuperBuild):
 
@@ -201,6 +201,7 @@ appropriately. Some examples for the local settings used by KT that might help y
   - set `FFTW3F_LIBRARY` to `C:/Users/krisf/Documents/devel/fftw-3.3.5-dll64/libfftw3f-3.lib` and  `FFTW3_INCLUDE_DIR` to `C:/Users/krisf/Documents/devel/fftw-3.3.5-dll64/`  (you will have to tick the "Advanced" box).
   - set `ISMRMRD_DIR` to `C:/Users/krisf/Documents/devel/install-VC/lib/cmake/ISMRMRD`
   - set `STIR_DIR` to `C:/Users/krisf/Documents/devel/install-VC/lib/cmake`
+  - check the box `SIRF_INSTALL_DEPENDENCIES`
 9. Run Visual Studio, open the SIRF solution. Build the default target (probably in Release mode), and then the INSTALL target.
 10. Before you can run anything, you need to tell Windows where the DLLs are, which means adjusting your PATH.
 KT had to do
