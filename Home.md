@@ -21,3 +21,4 @@ Here are the main links to get you started. They will lead you to more informati
 * How to get data from the scanner
     * [[MR | MR-raw-data]]
     * [[PET | PET-raw-data]]
+* [[Proposals for new features | Proposals-for-new-features]]
