@@ -30,9 +30,11 @@ Follow first three steps on the [Gadgetron Wiki](https://github.com/gadgetron/ga
 # 3. Install dependencies <a name="Install_dependencies"></a>
 If already installed, they can be upgraded by replacing `brew install` with `brew upgrade`.
 
-        brew install wget cmake glew ace qt boost
-        brew install python numpy scipy
-        brew install matplotlib --with-pygtk --with-pyqt
+        brew install wget cmake glew ace qt boost python
+        python -m pip install -U nose codecov coveralls
+        python -m pip install --only-binary=numpy,scipy,matplotlib numpy scipy matplotlib
+
+Note that you might have to add the `--user` option after `pip install` depending on your permissions.
 
 Check if your CMake version is at least 3.7.2. Otherwise [download and install a recent version](https://cmake.org/download/).
 
@@ -45,7 +47,7 @@ Optionally, you can install extra libraries that will give you more features for
 
         brew install libxml2 --with-python 
         brew install dcmtk doxygen docbook-xsl fop
-        pip install h5py PyXB
+        python -m pip install h5py PyXB
 
 Optionally install MKL, see our [separate page](https://github.com/CCPPETMR/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
 
