@@ -30,8 +30,11 @@ Follow first three steps on the [Gadgetron Wiki](https://github.com/gadgetron/ga
 # 3. Install dependencies <a name="Install_dependencies"></a>
 If already installed, they can be upgraded by replacing `brew install` with `brew upgrade`.
 
-        brew install wget cmake glew ace qt boost python
-        python -m pip install -U nose codecov coveralls
+        brew install wget cmake glew ace qt boost
+
+Assuming you will want to use python, we recommend `brew` and `pip`, but see [[a list of instructions for alternatives here | SIRF-and-Python#python-packages]]
+
+        python -m pip install -U docopt nose codecov coveralls
         python -m pip install --only-binary=numpy,scipy,matplotlib numpy scipy matplotlib
 
 Note that you might have to add the `--user` option after `pip install` depending on your permissions.
