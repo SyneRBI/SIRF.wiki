@@ -41,8 +41,7 @@ You could have a look at [the Python Guide for OSX](http://docs.python-guide.org
 ### Python2
 If you wish to use python2, the following should work:
 
-        cmake -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib \
-              -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7 
+        cmake -DPYTHON_EXECUTABLE=/System/Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7 
 
 If that fails, specifying everything explicitly might work, e.g. to use the system Python
 
@@ -57,11 +56,17 @@ If you prefer to use python3 (which is recommended these days), you will need to
 
 and then find the relevant location of your Python executable (CMake will then attempt to find your Python library and include directories). If you installed python3 with brew, the following might work:
 
-        PY_INST=`echo /usr/local/Cellar/python/3.*/Frameworks/Python.framework/Versions/3.*`
-        PY_EXE=$PY_INST/bin/python3
+        PY_INST=$(ls -d1 /usr/local/Cellar/python/3.*/Frameworks/Python.framework/Versions/3.*|tail -n 1)
+        PY_VER=$(basename ${PY_INST})
+        PY_EXE=$PY_INST/bin/python$PY_VER
         cmake -DPYTHON_EXECUTABLE=$PY_EXE <normal_options>
 
-Note that using `/usr/local/bin/python` will not work. If the above fails, you could check our [Travis file](https://github.com/CCPPETMR/SIRF/blob/master/.travis.yml) which also tests SIRF on OSX (search for `osx`).
+(This tries to find the (alphabetically) last Python 3 version, and then assigns its executable to `PY_EXE`).
+
+Note that specifying `PYTHON_EXECUTABLE=/usr/local/bin/python` for CMake will sadly not work. If the above fails, you could check our [Travis file](https://github.com/CCPPETMR/SIRF/blob/master/.travis.yml) which also tests SIRF on OSX (search for `osx`).
+
+Please make sure that you always use the Python version that you used to build SIRF. Either save the `PY_EXE` variable
+somewhere, or see below re `SIRF_PYTHON_EXECUTABLE`.
 
 ## SuperBuild installation
 
