@@ -18,7 +18,7 @@ broadly, this will allow:
   allowing comparisons.
 - Information from other image processing from vendor or
   other-modality reconstructions. For example, motion estimates can be
-  modelled via registration on vendor or Gadgetron MR reconstructions,
+  modeled via registration on vendor or Gadgetron MR reconstructions,
   and applied in PET reconstruction.
 
 The initial plan was to implement additional functionality into SIRF,
