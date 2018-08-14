@@ -1,7 +1,11 @@
 This page provides links to our current proposals for new features of SIRF such that they can be discussed by the community. Not all features are listed here. Check also our issues and projects pages.
 
 # Image Geometry
-Ashley Gillman, Richard Brown, David Atkinson, Ben Thomas, Johannes Mayer, Evgueni Ovtchinni, Casper da Costa-Luis, Kris Thielemans
+> Ashley Gillman, Richard Brown, David Atkinson, Ben Thomas, Johannes Mayer, Evgueni Ovtchinni, Casper da Costa-Luis, Kris Thielemans
+
+_Please add any comments or questions to https://github.com/CCPPETMR/SIRF/issues/198 rather than editing directly here._
+
+## Purpose
 
 The aim of this project is to have SIRF "aware" of image geometry. In
 essence, this means the ability for a SIRF image to be able to
