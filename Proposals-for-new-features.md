@@ -207,3 +207,22 @@ mprage_prior.fill(mprage_in_pet_resampled)
 mprage_prior.fill(mprage_image)  # RuntimeError: Image spaces are different
 ```
 
+## Changes to STIR
+Previously it was intended to leave STIR as unmodified as possible.
+After further investigation it has become clear that leaving STIR
+unmodified would prove problematic:
+- An image loaded by STIR (e.g., NIfTI) and then into SIRF, and then
+  changed to NIfTI would be different.
+- Users of STIR would be "forced" into SIRF with the functionality not
+  implemented elsewhere (although alternatives like [petmr-rd-tools](https://github.com/UCL/petmr-rd-tool)).
+
+STIR has an image hierarchy for supporting non-voxelised images in the
+future, with base class [DiscretisedDensity](http://stir.sourceforge.net/documentation/doxy/html/classstir_1_1DiscretisedDensity.html). The current plan is to
+support DICOM LPS orientation directly in this class. This will be in
+addition to an internal physical geometry which will be bed-based
+(currently gantry-based).
+
+For details, see https://github.com/UCL/STIR/wiki/Proposals-for-new-features-major-changes#vendor-based-coordinate-system
+
+## Changes to Gadgetron
+It is unknown at this stage what capabilities Gadgetron has w.r.t. geometry. If it is unable to express an image in the same DICOM-LPS space as the vendor, there will likely have to be changes made.
