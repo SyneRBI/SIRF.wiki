@@ -29,14 +29,13 @@ https://github.com/CCPPETMR/SIRF/pull/193.
 ## Coordinate systems
 ### Physical Coordinate Systems
 Three important aspects define a physical coordinate system:
-1. The REFERENCE-FRAME, which will remain stationary. This can be:
-   - Scanner/Gantry (PET and MR acquisition raw data is like this),
-   - Bed (the image moves with bed shifts),
-   - Patient (the image directions are defined w.r.t. patients
-     left/right, posterior/anterior, superior/inferior).
-2. The ORIGIN. Where (0, 0, 0) is.
+1. The FRAME-OF-REFERENCE, a point which will remain stationary and is defined in image space as (0, 0, 0).
    - For most MRI, and mMR, this can be calibrated and arbitrarily
      set, but is usually set to the magnet iso-center.
+   - This can be stationary with respect to:
+      - Scanner/Gantry (PET and MR acquisition raw data is like this),
+      - Bed (the image moves with bed shifts),
+      - Patient (the image directions are defined w.r.t. patients left/right, posterior/anterior, superior/inferior). NB: This usually doesn't mean stationary with patient motion, but rather their approximate positioning (to nearest 90 degrees) at the beginning of the scan.
 3. The AXES-DIRECTIONS.
    - Which direction each axis points. Note that this may be slightly
      different between the MR and PET gantries.
@@ -56,10 +55,9 @@ There are a number of coordinate systems used within the SIRF
 ecosystem:
 - SIRF itself will use a patient-based coordinate system, as per the
   DICOM standard.
-  - The /reference frame/ is the patient's rough orientation at the
-    beginning of the scan.
-  - The /origin/ is the scanner's designated origin (we will call this
-    the VENDOR ORIGIN, you can read this as the iso-centre).
+  - The /frame of reference/ is:
+    - Patient-based
+    - (0, 0, 0) is not defined, but is the scanner's designated origin.
   - The axes directions for axis 0, 1 and 2 are left, posterior and
     supine, respectively, with respect to the patient's position in
     the scanner. (So a patient scanned head-first and subsequently
@@ -70,18 +68,15 @@ ecosystem:
     - origin: vendor-origin
     - axes-directions: LPS
   - Images - physical-coord-interface
-    - reference: Bed
-    - origin: vendor-origin
+    - frame-of-reference: Bed, (0, 0, 0) = vendor-origin
     - axes-directions: (x, y, z) = more right, more up, more into the
       gantry, as you face the scanner from the bed side.
   - Images (as of today's <2018-08-09 Thu> master)
-    - reference: Gantry
-    - origin: middle of the first ring
+    - frame-of-reference: Gantry, (0, 0, 0) = middle of the first ring
     - axes-directions: (x, y, z) = more right, more up, more into the
       gantry, as you face the scanner from the bed side.
   - Projection Data
-    - reference: Gantry
-    - origin: Middle of the gantry. Also, middle of the first ring for
+    - frame-of-reference: Gantry, (0, 0, 0) = Middle of the gantry. Also, middle of the first ring for
       some deprecated functions.
     - axes-directions: (x, y, z) = more right, more up, more into the
       gantry, as you face the scanner from the bed side.
