@@ -127,3 +127,30 @@ $SIRF_PYTHON_EXECUTABLE -m pip install --only-binary=numpy,scipy,matplotlib nump
 $SIRF_PYTHON_EXECUTABLE -m pip install docopt nose codecov coveralls
 ```
 Add the `--user` option if you don't have administrator permissions.
+
+# Run-time conflicts with shared libraries
+
+Despite best efforts, it is possible that SIRF is compiled using a version of a library that is 
+different from what is used by Python itself, for example if you compile SIRF with a more recent
+compiler than your normal system compiler. CMake should normally 
+warn you about this with something like
+```
+  Cannot generate a safe runtime search path for target _pysirfreg because
+  files in some directories may conflict with libraries in implicit
+  directories:
+
+    runtime library [libz.so.1] in /usr/lib64 may be hidden by files in:
+      /opt/Python/Python-3.6/lib
+
+```
+This might lead to run-time errors. Below is one example that we encountered on CentOS 7.
+
+## OMP library conflicts
+We did encounter a corner case on CentOS 7 when using Python 2.7 with gcc 4.9
+(possibly because the Python version was out-of-date). There was
+a conflict that the `libgomp.so.1` version used by Python was too old.
+As more recent versions of `libgomp` should contain older versions as well, this can be
+resolved by using [LD_PRELOAD](http://man7.org/linux/man-pages/man8/ld.so.8.html).
+```sh
+LD_PRELOAD=/lib64/libgomp.so.1 python
+```
