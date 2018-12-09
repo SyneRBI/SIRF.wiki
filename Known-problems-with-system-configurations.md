@@ -13,3 +13,10 @@ see [an example Travis log](https://api.travis-ci.org/v3/job/465480691/log.txt).
 
 You could try to build ACE yourself (`USE_SYSTEM_ACE=OFF`) and update this page.
 
+## OSX with Boost 1.65.1
+You [might see](https://travis-ci.org/CCPPETMR/SIRF-SuperBuild/jobs/465480605)
+```
+/Users/travis/build/CCPPETMR/SIRF-SuperBuild/INSTALL/include/boost/random/uniform_on_sphere.hpp:229:37: error: no member named 'bind2nd' in namespace 'std'
+                               std::bind2nd(std::multiplies<RealType>(), 1/sqrt(sqsum)));
+```
+for instance with XCode 9.4.1 (g++ is Apple LLVM version 9.1.0, clang-902.0.39.2). This seems a bug in that version of Boost, which was fixed in 1.68 (probably earlier)
