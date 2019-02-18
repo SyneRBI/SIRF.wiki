@@ -39,7 +39,7 @@ Assuming you will want to use python, we recommend `brew` and `pip`, but see [[a
 
 Note that you might have to add the `--user` option after `pip install` depending on your permissions.
 
-Check if your CMake version is at least 3.7.2. Otherwise [download and install a recent version](https://cmake.org/download/).
+Check if your CMake version is at least 3.12. Otherwise [download and install a recent version](https://cmake.org/download/). Older versions may not find the relevant packages (e.g., hdf5).
 
 The SuperBuild will compile many dependencies (which takes time). If you prefer, you can `brew install` some of these (faster) and then tell the SuperBuild to use these versions and not build them itself (see the [Advanced Installation](https://github.com/CCPPETMR/SIRF-SuperBuild/blob/master/README.md#advanced-installation-) instructions for more information on this):
 
