@@ -17,3 +17,6 @@ For instance, the following is the command used in the creation of the VM:
 ```
 cmake ../SIRF-SuperBuild -DCMAKE_INSTALL_PREFIX=${SIRF_INSTALL_PATH} -USIRF_URL -USIRF_TAG -USTIR_URL -USTIR_TAG -UGadgetron_URL -UGadgetron_TAG -UISMRMRD_URL -UISMRMRD_TAG -DUSE_SYSTEM_SWIG=On -DUSE_SYSTEM_Boost=On -DUSE_SYSTEM_Armadillo=On -DUSE_SYSTEM_FFTW3=On -DUSE_SYSTEM_HDF5=ON
 ```
+
+### Upgrading Boost versions
+Generally, if you have upgraded your version of boost, you will need to rebuild all of your SIRF/SIRF-Superbuild. If this is still causing problems, you may find it easiest to simply create a new binary directory and start afresh from there.
