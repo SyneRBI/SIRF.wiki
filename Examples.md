@@ -8,11 +8,14 @@ The structure of the examples subfolder is as follows:
                 Gadgetron
             PET
             PETMR
+            Registration
         Python
             MR
                 Gadgetron
             PET
+                interactive
             PETMR
+            Registration
 
 The contents of subfolders named MR are described [here](https://github.com/CCPPETMR/SIRF/wiki/Examples-(MR)) and the contents of PET folders [here](https://github.com/CCPPETMR/SIRF/wiki/Examples-(PET)).
 
