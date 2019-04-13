@@ -267,6 +267,10 @@ will persist across container (and indeed host) restarts.
 ## Usage
 
 Well, that was easy. The container can be run interactively for daily use.
+Note that the `devel` folder in the host's `SIRF-SuperBuild/docker` directory
+is mounted to `/devel` in the container.
+
+### CLI
 
 ```bash
 SIRF-SuperBuild/docker$ docker start -ai sirf
@@ -278,8 +282,18 @@ The first line starts the `sirf` docker container.
 The second line starts `gadgetron` within the container as a background process.
 Finally, we can then run an example.
 
-Note that the `devel` folder in the host's `SIRF-SuperBuild/docker` directory
-is mounted to `/devel` in the container.
+### Jupyter
+
+```bash
+SIRF-SuperBuild/docker$ ./sirf-compose-server up -d sirf
+SIRF-SuperBuild/docker$ firefox localhost:9999
+SIRF-SuperBuild/docker$ ./sirf-compose-server down
+```
+
+The first line starts the `sirf` docker container, including `gadgetron` and
+`jupyter` within the container as background processes.
+The second line open the notebook in a browser.
+Finally, after finishing our work, we can stop the container.
 
 # Notes
 
