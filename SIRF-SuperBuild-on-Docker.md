@@ -1,4 +1,5 @@
 This will be moved to [SuperBuild-docker].
+
 [SuperBuild-docker]: https://github.com/CCPPETMR/SIRF-SuperBuild/tree/master/docker
 
 # SIRF on Ubuntu 18.04 on Docker
@@ -64,11 +65,20 @@ This works best on a linux system due to:
 1. Possibility to get CUDA support within the container
 2. `X11` windows displayed natively without needing e.g. a `vnc` server or desktop in the container
 
-This is probably the easiest way to use `SIRF` due to really short installation instructions essentially consisting of:
+This is probably the easiest way to directly use `SIRF` due to really short
+installation instructions essentially consisting of:
 
 ```sh
 docker-compose up --no-start sirf
 docker start -ai sirf
+```
+
+This becomes even simpler if `SIRF` is only going to be used inside a
+Jupyter notebook:
+
+```sh
+sirf-compose-server up -d sirf
+firefox localhost:9999
 ```
 
 ## Summary
@@ -279,7 +289,8 @@ is mounted to `/devel` in the container.
 ```
 - "Cannot connect to display" errors are usually fixed by running `xhost +local:""` on the host linux system
 - Non-linux users (e.g. Windows) will need to set up a desktop and vnc server in order to have a GUI (docker files coming soon)
-- On host systems with less than 16GB RAM, before `docker-compose up ...` you may want to edit `SIRF-SuperBuild/docker/user_sirf-ubuntu.sh`, changing the line `make -j...` to simply `make`. This increases build time and reduces build memory requirements.
+- On host systems with less than 16GB RAM, before `docker-compose up ...` you may want to edit `SIRF-SuperBuild/docker/user_sirf-ubuntu.sh`, changing the line `make -j...` to simply `make`. This increases build time and reduces build memory requirements
+- `docker logs -f sirf` and `docker ps -a` are useful commands for debugging
 
 ### Links
 
