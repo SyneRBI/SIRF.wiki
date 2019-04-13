@@ -9,7 +9,8 @@ Docker wrapper for CCP PET-MR SIRF.
 ## TL;DR, I want a (Jupyter notebook) service NOW
 
 1. Install [docker CE][docker-ce] and [`docker-compose`][docker-compose],
-2. Run `./sirf-compose-server up -d sirf` (in this folder)
+2. Run `./sirf-compose-server up -d sirf` (in this folder,
+   `SIRF-SuperBuild/docker`)
 3. Open a browser at <http://localhost:9999>. It may take a few seconds.
 (Run `docker logs -f sirf` to see the container's progress -
 eventually there should be a message stating the notebook has started.)
@@ -304,6 +305,8 @@ Finally, after finishing our work, we can stop the container.
 - "Cannot connect to display" errors are usually fixed by running `xhost +local:""` on the host linux system
 - Non-linux users (e.g. Windows) will need to set up a desktop and vnc server in order to have a GUI (docker files coming soon)
 - On host systems with less than 16GB RAM, before `docker-compose up ...` you may want to edit `SIRF-SuperBuild/docker/user_sirf-ubuntu.sh`, changing the line `make -j...` to simply `make`. This increases build time and reduces build memory requirements
+- `localhost` probably won't work on Windows. The service IP address is instead:
+`docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' sirf`
 - `docker logs -f sirf` and `docker ps -a` are useful commands for debugging
 
 ### Links
