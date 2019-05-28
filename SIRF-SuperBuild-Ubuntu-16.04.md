@@ -1,18 +1,23 @@
-This manual explains how to install the SIRF-SuperBuild and its dependencies on a clean Ubuntu 16.04 system and run a simple MR and PET image reconstruction using Python. 
+This manual explains how to install the SIRF-SuperBuild and its dependencies on a clean Ubuntu system and run a simple MR and PET image reconstruction using Python. 
 
-Note that these instructions should also work for most recent Ubuntu versions. We have tried Lubuntu 15.10 and Ubuntu 17.04. In principle, this might work for other Debian-based systems as well but we have not tested this.
+***Currently recommended version is Ubuntu 18.04***. This is largely due to requirements by Gadgetron. It is possible
+to use older Ubuntu versions, but you will need to install gcc 6 or more recent and use that.
+
+Note that these instructions should also work for most recent Ubuntu versions. It should work for other Debian-based systems as well but we have not tested this.
 
 # 1. Install dependencies for SIRF
 ```
  sudo apt-get install build-essential git g++
 ```
 You probably want Python support
+```sh
+sudo apt install python-dev python-pip python-tk 
+python -m pip install --user --upgrade pip wheel setuptools
+python -m pip install --user --only-binary=numpy,scipy,matplotlib numpy matplotlib nose coverage docopt
 ```
- sudo apt-get install python-matplotlib python-dev python-docopt 
+One of the PET Python demos (steepest_ascent.py) requires scipy.
 ```
-One of the PET Python demos (steepest_ascent.py) requires scipy. If you want to run it, you need to install python-scipy
-```
- sudo apt-get install python-scipy
+python -m pip install --user scipy
 ```
 Please check also our pages with specific instructions for [SIRF and MATLAB](SIRF-and-MATLAB), and 
 [SIRF and Python](SIRF-and-Python).
