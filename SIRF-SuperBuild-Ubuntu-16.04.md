@@ -7,7 +7,7 @@ Note that these instructions should also work for most recent Ubuntu versions. I
 
 # 1. Install dependencies for SIRF
 ```
- sudo apt-get install build-essential git g++
+ sudo apt install build-essential git g++
 ```
 You probably want Python support
 ```sh
@@ -23,7 +23,7 @@ Please check also our pages with specific instructions for [SIRF and MATLAB](SIR
 [SIRF and Python](SIRF-and-Python).
 # 2. Install dependencies for Gadgetron
 ```
- sudo apt-get install \
+ sudo apt install \
     h5utils \ 
     liblapack-dev \
     libace-dev 
@@ -43,7 +43,7 @@ not used by SIRF).
 ```
 Optionally install CUDA suport if you have a NVidia GPU
 ```
-  sudo apt-get install nvidia-cuda-toolkit 
+  sudo apt install nvidia-cuda-toolkit 
 ```
 Optionally install MKL, see our [separate page](https://github.com/CCPPETMR/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
 
@@ -54,7 +54,7 @@ As opposed to running CMake with default options, you could run `cmake-gui` or `
 options. You could for instance decide to use Ubuntu packages for some of the dependencies
 as opposed to building them via the SuperBuild [as discussed here](https://github.com/CCPPETMR/SIRF-SuperBuild/blob/master/README.md#advanced-installation-). You would then install the following first
 ```
-    sudo apt-get install libfftw3-dev libboost-all-dev libhdf5-serial-dev \
+    sudo apt install libfftw3-dev libboost-all-dev libhdf5-serial-dev \
        libarmadillo-dev libgtest-dev swig
 ```
 # 4. Install Ismrmrd-python-tools
