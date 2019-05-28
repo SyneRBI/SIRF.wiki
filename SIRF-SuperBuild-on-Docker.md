@@ -143,7 +143,7 @@ every time you want to play with `SIRF`.
 A wonderfully tiny list of everything important to know for a basic working knowledge of docker.
 
 - *Base image*: the starting point for building a Docker image
-    + analogous to a clean OS (in this case `ubuntu:16.04`)
+    + analogous to a clean OS (in this case `ubuntu:18.04`)
 - *Layer*: a single build step
     + usually represented by a single line in a `Dockerfile` (e.g. `apt-get install cmake`)
 - *Image*: a sequence of *layers* (applied on top of a *base image*)
