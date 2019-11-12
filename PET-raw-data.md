@@ -13,7 +13,7 @@ Raw PET data (listmode, sinograms and normalisation files) need to be exported v
 ## Data conversion
 To perform PET reconstruction with SIRF, the exported data need to be converted first. It is necessary to extract the Interfile header contained within the DICOM header. If you have a research agreement with Siemens you may have access to their offline processing tools which can perform the extraction. How to use these tools is beyond the scope of this wiki page. 
 
-We have an open-source project ([https://github.com/UCL/petmr-rd-tools](https://github.com/UCL/petmr-rd-tools)) currently under development. The `nm_extract` tool can be used to extract the Interfile header from the DICOM file.
+We have an open-source project ([https://github.com/UCL/pet-rd-tools](https://github.com/UCL/pet-rd-tools)) currently under development. The `nm_extract` tool can be used to extract the Interfile header from the DICOM file.
 
 ### Basic usage
 ```
