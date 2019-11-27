@@ -19,6 +19,8 @@ cd buildVM
  
 conda create --name cilsirfbuild python=2.7 numpy=1.15 cmake scipy python-wget cython six pillow nose h5py matplotlib -c conda-forge
  
+conda activate cilsirfbuild
+
 cmake ../SIRF-SuperBuild/ -DBUILD_CIL=ON -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=OFF -DUSE_SYSTEM_HDF5=OFF -DUSE_ITK=ON -DSIRF_TAG=origin/add_to_sirf_classes -DCMAKE_INSTALL_PREFIX=../install
 make
 ``` 
