@@ -6,13 +6,12 @@ If you want to use MATLAB, we strongly advise you to use a compiler supported by
 check the [MathWorks web-site](http://uk.mathworks.com/support/compilers.html). 
 
 ### Linux 
-For MATLAB 2016b onwards on Linux your gcc needs to be 4.9.2, for (somewhat) older MATLAB versions
-you need gcc 4.7.2.
+For MATLAB 2018a onwards on Linux your gcc needs to be 6.3,between 2016b and 2017b it is 4.9.2, for (somewhat) older MATLAB versions you need gcc 4.7.2.
 
-However, Gadgetron needs a gcc version at least 4.8.  We therefore recommend to use MATLAB 2016b or more recent.
+Gadgetron needs a gcc version at least 4.8.  We therefore recommend to use MATLAB 2016b or more recent.
 You can try to compile Gadgetron and SIRF with different compilers (but we have not tested this).
 
-You then need to tell CMake which compiler to use. We recommend to do the following before you install SIRF.
+You then need to tell CMake which compiler to use. We strongly recommend to do the following *before* you install SIRF (for instance, for gcc 4.9):
 ```
   sudo apt-get install g++-4.9
   export CC=gcc-4.9 
