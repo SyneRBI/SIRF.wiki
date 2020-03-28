@@ -27,7 +27,7 @@ example (but you will need to adapt this to your system):
 ```
 ## Building does not find MATLAB
 
-Our FindMATLAB.cmake does its best to find the location of your MATLAB but can fail. It’s best to specify this from the start. You can resolve this by creating an environment variable (do this **before** you run CMake). For instance,
+CMake's [FindMatlab.cmake](https://cmake.org/cmake/help/latest/module/FindMatlab.html) does its best to find the location of your MATLAB but can fail. It’s best to specify this from the start. You can resolve this by creating an environment variable (do this **before** you run CMake). For instance,
 on Linux/Mac when using bash
 ```
     Matlab_ROOT_DIR=/whereever/Matlab/matlab-R2016b
