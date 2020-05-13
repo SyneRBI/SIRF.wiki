@@ -4,6 +4,6 @@ Documentation links for the SIRF software
 * [[User's Guide | https://github.com/CCPPETMR/SIRF/blob/master/doc/UserGuide.md ]]
 * [[Provided Examples | Examples]]
 * [[Developer's Guide | https://github.com/CCPPETMR/SIRF/blob/master/doc/DeveloperGuide.md]]
-* [[Doxygen documentation | https://www.ccppetmr.ac.uk/sites/www.ccppetmr.ac.uk/files/doxygen/SIRF_2.2.0-rc.1ReferenceManual/html/index.html]] for C++ developers (work-in-progress)
+* [[Doxygen documentation | https://www.ccppetmr.ac.uk/sites/www.ccppetmr.ac.uk/files/doxygen/SIRF_2.2.0-rc1ReferenceManual/html/index.html]] for C++ developers (work-in-progress)
 * [[A list of all open CCPPETMR issues | http://github.com/issues?q=is%3Aopen+is%3Aissue+user%3ACCPPETMR]]
 * [[Long term plan for SIRF | https://github.com/CCPPETMR/SIRF/blob/master/doc/SIRFLongTermPlan.md ]]
