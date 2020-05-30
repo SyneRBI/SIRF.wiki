@@ -1,6 +1,6 @@
 These are some instructions to be able to build SIRF and CIL with all prerequisites on a Linux system. It must be said that this instructions are not to be considered absolutely comprehensive and that, for instance, it is required to have a proper development toolchain with GCC >=6, cmake and so forth. 
 
-A full list of system prerequisites for Ubuntu 18.04 can be found at [this](https://github.com/CCPPETMR/SIRF/wiki/SIRF-SuperBuild-Ubuntu) page. 
+A full list of system prerequisites for Ubuntu 18.04 can be found at [this](https://github.com/SyneRBI/SIRF/wiki/SIRF-SuperBuild-Ubuntu) page. 
 
 
 To install both SIRF and CIL with prerequisites I suggest to follow these instructions (**ONLY Linux**).
@@ -13,7 +13,7 @@ Then follow these steps:
 cd ~
 mkdir devel
 cd devel
-git clone https://github.com/ccppetmr/SIRF-SuperBuild
+git clone https://github.com/SyneRBI/SIRF-SuperBuild
 mkdir buildVM
 cd buildVM
  

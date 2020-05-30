@@ -63,7 +63,7 @@ and then find the relevant location of your Python executable (CMake will then a
 
 (This tries to find the (alphabetically) last Python 3 version, and then assigns its executable to `PY_EXE`).
 
-Note that specifying `PYTHON_EXECUTABLE=/usr/local/bin/python` for CMake will sadly not work. If the above fails, you could check our [Travis file](https://github.com/CCPPETMR/SIRF/blob/master/.travis.yml) which also tests SIRF on OSX (search for `osx`).
+Note that specifying `PYTHON_EXECUTABLE=/usr/local/bin/python` for CMake will sadly not work. If the above fails, you could check our [Travis file](https://github.com/SyneRBI/SIRF/blob/master/.travis.yml) which also tests SIRF on OSX (search for `osx`).
 
 Please make sure that you always use the Python version that you used to build SIRF. Either save the `PY_EXE` variable
 somewhere, or see below re `SIRF_PYTHON_EXECUTABLE`.

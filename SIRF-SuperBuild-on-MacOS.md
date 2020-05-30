@@ -41,7 +41,7 @@ Note that you might have to add the `--user` option after `pip install` dependin
 
 Check if your CMake version is at least 3.12. Otherwise [download and install a recent version](https://cmake.org/download/). Older versions may not find the relevant packages (e.g., hdf5).
 
-The SuperBuild will compile many dependencies (which takes time). If you prefer, you can `brew install` some of these (faster) and then tell the SuperBuild to use these versions and not build them itself (see the [Advanced Installation](https://github.com/CCPPETMR/SIRF-SuperBuild/blob/master/README.md#advanced-installation-) instructions for more information on this):
+The SuperBuild will compile many dependencies (which takes time). If you prefer, you can `brew install` some of these (faster) and then tell the SuperBuild to use these versions and not build them itself (see the [Advanced Installation](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#advanced-installation-) instructions for more information on this):
 
         brew install fftw swig armadillo
         brew install hdf5 --enable-cxx 
@@ -52,14 +52,14 @@ Optionally, you can install extra libraries that will give you more features for
         brew install dcmtk doxygen docbook-xsl fop
         python -m pip install h5py PyXB
 
-Optionally install MKL, see our [separate page](https://github.com/CCPPETMR/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
+Optionally install MKL, see our [separate page](https://github.com/SyneRBI/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
 
 ## Upgrade Boost
 The SuperBuild has been tested with the current version of Boost, 1.66. Ensure that your version of Boost is up to date by running `brew upgrade boost`.
 
 # 4. Install the SIRF SuperBuild <a name="Install_the_SuperBuild"></a>
-Follow [the SuperBuild README.md](https://github.com/CCPPETMR/SIRF-SuperBuild/blob/master/README.md) to install the SIRF-SuperBuild. Unfortunately, on MacOSX it is quite common to have problems with conflicting Python versions and you 
-will likely have to tell the SuperBuild which Python version you want to use. Please refer to the [MacOS section of the SIRF and Python page](https://github.com/CCPPETMR/SIRF/wiki/SIRF-and-Python#macos).
+Follow [the SuperBuild README.md](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md) to install the SIRF-SuperBuild. Unfortunately, on MacOSX it is quite common to have problems with conflicting Python versions and you 
+will likely have to tell the SuperBuild which Python version you want to use. Please refer to the [MacOS section of the SIRF and Python page](https://github.com/SyneRBI/SIRF/wiki/SIRF-and-Python#macos).
 
 Once this is done, things should run smoothly but will take a while.
 

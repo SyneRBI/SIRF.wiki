@@ -1,6 +1,6 @@
 This page explains how to install the SIRF-SuperBuild and its dependencies using a clean install of "Ubuntu Bash for Windows" and run a simple MR and PET image reconstruction using Python.
 
-These instructions refer to the page "[SIRF SuperBuild Ubuntu](https://github.com/CCPPETMR/SIRF/wiki/SIRF-SuperBuild-Ubuntu)", showing the additional steps, specific to Ubuntu Bash for Windows 10.
+These instructions refer to the page "[SIRF SuperBuild Ubuntu](https://github.com/SyneRBI/SIRF/wiki/SIRF-SuperBuild-Ubuntu)", showing the additional steps, specific to Ubuntu Bash for Windows 10.
 
 # Introduction to Ubuntu Bash for Windows (Windows Subsystem for Linux)
 
@@ -45,7 +45,7 @@ Now you should be all set to install and run `SIRF`!
 
 # Installation of `SIRF` using SIRF `SuperBuild`
 
-The installation steps are basically the same as on Ubuntu ([here](https://github.com/CCPPETMR/SIRF/wiki/SIRF-SuperBuild-Ubuntu)).
+The installation steps are basically the same as on Ubuntu ([here](https://github.com/SyneRBI/SIRF/wiki/SIRF-SuperBuild-Ubuntu)).
 
 However, I strongly suggest you to use a Windows folder as the installation folder. To do so:
 
@@ -56,7 +56,7 @@ However, I strongly suggest you to use a Windows folder as the installation fold
     + `ln -s /mnt/c/Users/<YourUsername>/Documents/devel ~/Documents/devel`
     + `cd ~/Documents/devel`
 
-You can continue the installation starting with [1. Install Dependencies for SIRF](https://github.com/CCPPETMR/SIRF/wiki/SIRF-SuperBuild-Ubuntu#1-install-dependencies-for-sirf).
+You can continue the installation starting with [1. Install Dependencies for SIRF](https://github.com/SyneRBI/SIRF/wiki/SIRF-SuperBuild-Ubuntu#1-install-dependencies-for-sirf).
 
 # Caveats, Recommendations, Warnings - Please read!
 

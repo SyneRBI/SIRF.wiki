@@ -42,4 +42,4 @@ You will need to add the directory where SIRF installed the MATLAB files to your
 ```
 
 ## SuperBuild installation
-If you prefer to install SIRF and all its dependencies using SuperBuild, then, on Linux or MacOS, MATLAB path is set by sourcing env_ccppetmr.csh or env_ccppetmr.sh - see SuperBuild installation instructions [on Ubuntu](https://github.com/CCPPETMR/SIRF/wiki/SIRF-SuperBuild-Ubuntu) and [MacOS](https://github.com/CCPPETMR/SIRF/wiki/SIRF-SuperBuild-on-MacOS). 
+If you prefer to install SIRF and all its dependencies using SuperBuild, then, on Linux or MacOS, MATLAB path is set by sourcing env_ccppetmr.csh or env_ccppetmr.sh - see SuperBuild installation instructions [on Ubuntu](https://github.com/SyneRBI/SIRF/wiki/SIRF-SuperBuild-Ubuntu) and [MacOS](https://github.com/SyneRBI/SIRF/wiki/SIRF-SuperBuild-on-MacOS). 

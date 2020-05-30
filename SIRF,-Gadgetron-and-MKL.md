@@ -10,4 +10,4 @@ If the version of MKL you have is [not sufficient](https://github.com/gadgetron/
 
 Notice that other packages may look for a blas implementation issuing CMake's [`find_package(BLAS)`](https://github.com/Kitware/CMake/blob/master/Modules/FindBLAS.cmake#L142L148). This will look for MKL taking hint directories from the environment variable `LD_LIBRARY_PATH`, `DYLD_LIBRARY_PATH` and `LIB`, on Unix, Apple and Windows respectively. 
 
-See also [Readme](https://github.com/CCPPETMR/SIRF-SuperBuild/tree/master#building-with-intel-math-kernel-library)
+See also [Readme](https://github.com/SyneRBI/SIRF-SuperBuild/tree/master#building-with-intel-math-kernel-library)

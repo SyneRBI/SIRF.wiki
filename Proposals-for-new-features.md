@@ -3,7 +3,7 @@ This page provides links to our current proposals for new features of SIRF such 
 # Image Geometry
 > Ashley Gillman, Richard Brown, David Atkinson, Ben Thomas, Johannes Mayer, Evgueni Ovtchinni, Casper da Costa-Luis, Kris Thielemans
 
-_Please add any comments or questions to https://github.com/CCPPETMR/SIRF/issues/198 rather than editing directly here._
+_Please add any comments or questions to https://github.com/SyneRBI/SIRF/issues/198 rather than editing directly here._
 
 ## Purpose
 
@@ -24,7 +24,7 @@ broadly, this will allow:
 The initial plan was to implement additional functionality into SIRF,
 which would wrap existing STIR and Gadgetron facilities for image
 geometry. Initial work has been conducted on STIR wrapping in SIRF
-https://github.com/CCPPETMR/SIRF/pull/193.
+https://github.com/SyneRBI/SIRF/pull/193.
 
 ## Coordinate systems
 ### Physical Coordinate Systems
@@ -103,9 +103,9 @@ will give the physical coordinate of an index.
 ## SIRF Changes
 _NB: Any code in this document is pseudocode and not literal._
 
-_Ongoing discussion: https://github.com/CCPPETMR/SIRF/issues/198_
+_Ongoing discussion: https://github.com/SyneRBI/SIRF/issues/198_
 
-_See also: https://github.com/CCPPETMR/SIRF/pull/193_
+_See also: https://github.com/SyneRBI/SIRF/pull/193_
 
 ### `GeometricalInfo`
 A class, `GeometricalInfo`, is a container for the geometrical

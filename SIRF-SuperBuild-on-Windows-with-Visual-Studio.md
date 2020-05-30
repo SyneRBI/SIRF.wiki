@@ -1,1 +1,1 @@
-This is still Work in Progress. It does work, but it isn't very friendly yet. You can find some info on https://github.com/CCPPETMR/SIRF-SuperBuild/issues/7.
+This is still Work in Progress. It does work, but it isn't very friendly yet. You can find some info on https://github.com/SyneRBI/SIRF-SuperBuild/issues/7.

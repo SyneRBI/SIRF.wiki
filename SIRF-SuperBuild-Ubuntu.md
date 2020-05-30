@@ -45,14 +45,14 @@ Optionally install CUDA suport if you have a NVidia GPU
 ```
   sudo apt install nvidia-cuda-toolkit 
 ```
-Optionally install MKL, see our [separate page](https://github.com/CCPPETMR/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
+Optionally install MKL, see our [separate page](https://github.com/SyneRBI/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
 
 # 3.  Install SIRF-SuperBuild
-Follow [the SuperBuild README.md](https://github.com/CCPPETMR/SIRF-SuperBuild/blob/master/README.md) to install the SIRF-SuperBuild.
+Follow [the SuperBuild README.md](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md) to install the SIRF-SuperBuild.
 
 As opposed to running CMake with default options, you could run `cmake-gui` or `ccmake` to select some
 options. You could for instance decide to use Ubuntu packages for some of the dependencies
-as opposed to building them via the SuperBuild [as discussed here](https://github.com/CCPPETMR/SIRF-SuperBuild/blob/master/README.md#advanced-installation-). You would then install the following first
+as opposed to building them via the SuperBuild [as discussed here](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#advanced-installation-). You would then install the following first
 ```
     sudo apt install libfftw3-dev libboost-all-dev libhdf5-serial-dev \
        libarmadillo-dev libgtest-dev swig

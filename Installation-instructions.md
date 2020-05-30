@@ -21,13 +21,13 @@ A strength of SIRF is that it uses the expertise of other well-developed Open So
 
 Currently we have 2 ways of installing SIRF: **manually** and using the so called **SuperBuild**.
 
-The [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) handles the compilation of most of the required software _automagically_. 
+The [SuperBuild](https://github.com/SyneRBI/SIRF-SuperBuild) handles the compilation of most of the required software _automagically_. 
 
 # SuperBuild Installation <a name="SuperBuild_Installation"></a>
 
-To proceed with the SuperBuild, one should clone the project [SuperBuild](https://github.com/CCPPETMR/SIRF-SuperBuild) and follow the instructions on the website. The SuperBuild has been **tested on Linux and MacOS**. Work is in progress for the Windows platform.
+To proceed with the SuperBuild, one should clone the project [SuperBuild](https://github.com/SyneRBI/SIRF-SuperBuild) and follow the instructions on the website. The SuperBuild has been **tested on Linux and MacOS**. Work is in progress for the Windows platform.
 
-Although the SuperBuild is intended to save the user the pain of installing all the dependencies, we pragmatically still require the user to install a few packages: a C/C++ compiler, make and [Cmake](http://cmake.org). Refer to the [SuperBuild's README.md](https://github.com/CCPPETMR/SIRF-SuperBuild/blob/master/README.md) for general instructions. This wiki contains specifics for:
+Although the SuperBuild is intended to save the user the pain of installing all the dependencies, we pragmatically still require the user to install a few packages: a C/C++ compiler, make and [Cmake](http://cmake.org). Refer to the [SuperBuild's README.md](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md) for general instructions. This wiki contains specifics for:
 - [Ubuntu](SIRF-SuperBuild-Ubuntu)
 - [MacOS](SIRF-SuperBuild-on-MacOS)
 
@@ -42,14 +42,14 @@ This is not recommended. Only do this if you have experience with building sever
 Currently installation requires two steps - first the external packages and second the components of SIRF.
 
 
-**First steps:** SIRF relies on external projects which we have forked so that you can build against versions we have tested. The forks are located here: https://github.com/CCPPETMR
+**First steps:** SIRF relies on external projects which we have forked so that you can build against versions we have tested. The forks are located here: https://github.com/SyneRBI
 * [[STIR|http://stir.sourceforge.net]] required for PET reconstruction,
 * [[ISMRMRD|https://ismrmrd.github.io/]] required for handling of MRI data in ISMRMRD format,
 * [[Gadgetron|http://gadgetron.github.io/]] required for the reconstruction of MR data.
 
 Installation instructions for ISMRMRD and Gadgetron can be found on the [[Gadgetron Wiki|https://github.com/gadgetron/gadgetron/wiki]] (expand menu on right hand side), but steps for Linux are given below.
 
-If you have manufacturer's MR raw data, it will need to be converted to ISMRMRD format using tools such as `siemens_to_ismrmrd` available from the [[ISMRMRD Git site|https://github.com/ismrmrd]], or the SIRF [[siemens_to_ismrmrd clone|https://github.com/CCPPETMR/siemens_to_ismrmrd]] .
+If you have manufacturer's MR raw data, it will need to be converted to ISMRMRD format using tools such as `siemens_to_ismrmrd` available from the [[ISMRMRD Git site|https://github.com/ismrmrd]], or the SIRF [[siemens_to_ismrmrd clone|https://github.com/SyneRBI/siemens_to_ismrmrd]] .
  
 **Second Steps:** SIRF needs to be built using CMake. 
 
@@ -63,7 +63,7 @@ See below for specific caveats when you want to use MATLAB.
 Please note that we recommend to use the SuperBuild on Linux. Steps below are for more adventurous people!
 
 First install required dependencies, see 
-https://github.com/CCPPETMR/CCPPETMR_VM/blob/master/scripts/INSTALL_prerequisites_with_apt-get.sh
+https://github.com/SyneRBI/SyneRBI_VM/blob/master/scripts/INSTALL_prerequisites_with_apt-get.sh
 
 The following lines are an example how you could build.
 
@@ -96,10 +96,10 @@ Now download and install
     mkdir -p $SRC_PATH
     mkdir -p $BUILD_PATH
     cd $SRC_PATH
-    git clone --recursive https://github.com/CCPPETMR/STIR
-    git clone --recursive https://github.com/CCPPETMR/ismrmrd
-    git clone --recursive https://github.com/CCPPETMR/gadgetron
-    git clone --recursive https://github.com/CCPPETMR/SIRF
+    git clone --recursive https://github.com/SyneRBI/STIR
+    git clone --recursive https://github.com/SyneRBI/ismrmrd
+    git clone --recursive https://github.com/SyneRBI/gadgetron
+    git clone --recursive https://github.com/SyneRBI/SIRF
 
     cd $BUILD_PATH
     
@@ -155,7 +155,7 @@ CMake from the command line, use `cmake -DCMAKE_GENERATOR_PLATFORM=x64` for all 
 
 **Please use a very recent CMake (at least 3.10.2) on Windows**. Otherwise you will have trouble with HDF5.
 
-**You cannot currently [create a `Debug` build of SIRF](https://github.com/CCPPETMR/SIRF/issues/42). You would want `Release` mode anyway to get faster performance.
+**You cannot currently [create a `Debug` build of SIRF](https://github.com/SyneRBI/SIRF/issues/42). You would want `Release` mode anyway to get faster performance.
 
 These are steps that KT followed (note: most of this will become obsolete soon by using the SuperBuild):
 

@@ -39,4 +39,4 @@ show how to use PET acquisition models for generating simulated acquisition data
 (currently only for Python)
 
 These are intended to be run from a Python IDE such as [Spyder](https://pythonhosted.org/spyder/).
-Please check https://github.com/CCPPETMR/SIRF/blob/master/examples/Python/PET/interactive/README.md
+Please check https://github.com/SyneRBI/SIRF/blob/master/examples/Python/PET/interactive/README.md
