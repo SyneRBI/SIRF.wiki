@@ -321,4 +321,4 @@ Finally, after finishing our work, we can stop the container.
 [SIRF SuperBuild on Docker wiki]: https://github.com/SyneRBI/SIRF/wiki/SIRF-SuperBuild-on-Docker
 [SIRF]: https://github.com/SyneRBI/SIRF
 [SIRF wiki]: https://github.com/SyneRBI/SIRF/wiki
-[CCP PET-MR]: https://www.synerbi.ac.uk/
+[CCP PET-MR]: https://www.ccpsynerbi.ac.uk/
