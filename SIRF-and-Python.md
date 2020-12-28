@@ -110,9 +110,9 @@ Try the following
 ```
 conda update conda
 conda update --all
-conda create --name sirf python=3.6
+conda create --name sirf
 source activate sirf
-conda install cmake=3.7 numpy scipy matplotlib docopt h5py libxml2 psutil nose coverage
+conda install cmake numpy scipy matplotlib docopt h5py libxml2 psutil nose coverage
 pip install sphinx_bootstrap_theme
 ```
 
