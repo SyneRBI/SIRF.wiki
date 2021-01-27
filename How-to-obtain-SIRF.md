@@ -12,7 +12,7 @@ more integrated with your own OS.
 * Python-only
 * Most useful on Linux and MacOSX, though Windows installation is possible (depending on Windows version and if graphical interactivity is required, setting up X11 or VNC)
 * Using a Python IDE is possible depending on your host OS, preferred IDE, and whether you need the IDE installed in the host, in the container, or both.
-* [[SIRF using Docker | SIRF SuperBuild on Docker]], including installation instructions
+* See [SIRF using Docker](https://github.com/SyneRBI/SIRF-SuperBuild/tree/master/docker/README.md) for more information, including installation instructions.
 
 ## Building the software yourself
 This will give you the most flexibility and best performance, but needs more work to get you going.
