@@ -40,5 +40,4 @@ Unfortunately, sinograms are usually compressed by the scanner and must be decom
 ## Caveats
 
 Occasionally, the Siemens mMR scanner can produce list mode files that do not start with a timing tag set to zero. Handling this is [STIR Issue #70](https://github.com/UCL/STIR/issues/70). At present, you have to 
-work-around this by specifying a frame start time corresponding to the first timing tag. We have currently no
-SIRF utility to find out what this is, but you can use STIR's `list_lm_events`.
+work-around this by specifying a frame start time corresponding to the first timing tag. You can use STIR's `list_lm_events`. From within SIRF, you could use `ListModeToSinograms.get_time_at_which_num_prompts_exceeds_threshold`. This was originally designed for dynamic data to find where the activity enters the FOV, but should work for static data as well. Check `examples/Python/PET/reconstruct_from_listmode.py`.
