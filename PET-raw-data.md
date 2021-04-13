@@ -8,14 +8,21 @@ Raw PET data (listmode, sinograms and normalisation files) need to be exported v
 4. Select a desired export destination. The default is typically `C:\MedCom\temp\CDR_OFFLINE`. It is strongly recommended that you append a new folder name to the path to avoid exporting all files to the root of the directory. If you are able to mount USB devices, these can also be used as a destination.
 5. Click `Export`.
 6. The console will state that the transfer is complete. However, especially when exporting large listmode files, the transfer can take considerably longer than this. It is possible to check whether there is any further disk activity through Windows Explorer when in `Advanced User` mode.
-7. Once complete, the data can either be moved via network shares if available on the scanner or by safely unmounting the an attached drive. Data exported using this method should be in the form of a DICOM header (`.dcm`) and binary file (`.bf`). There should be one pair per raw data element.
+7. Once complete, the data can either be moved via network shares if available on the scanner or by safely unmounting the attached drive. Data exported using this method should be in the form of a DICOM header (`.dcm`) and binary file (`.bf`). There should be one pair per raw data element.
 
 ## Data conversion
-To perform PET reconstruction with SIRF, the exported data need to be converted first. It is necessary to extract the Interfile header contained within the DICOM header. If you have a research agreement with Siemens you may have access to their offline processing tools which can perform the extraction. How to use these tools is beyond the scope of this wiki page. 
+To perform PET reconstruction with SIRF, the exported data need to be converted first.
 
-We have an open-source project ([https://github.com/UCL/pet-rd-tools](https://github.com/UCL/pet-rd-tools)) currently under development. The `nm_extract` tool can be used to extract the Interfile headers and data from the DICOM file.
+### Data extraction from DICOM
+It is necessary to extract the Interfile header (and occasionally the raw data) contained within the DICOM header. There are 2 possibilities:
 
-### Basic usage
+#### Siemens tools
+If you have a research agreement with Siemens you may have access to their offline processing tools which can perform the extraction. How to use these tools is beyond the scope of this wiki page. 
+
+#### pet-rd-tools
+Our open-source project ([https://github.com/UCL/pet-rd-tools](https://github.com/UCL/pet-rd-tools)) includes the `nm_extract` tool which can be used to extract the Interfile headers and data from the DICOM file.
+
+Basic usage
 ```
 nm_extract -i <MYDCM>
 ```
@@ -26,9 +33,9 @@ where `<MYDCM>` is the path to the DICOM header. The program uses the following 
 
 *NOTE:* Header information that was previously converted via the STIR script `convertSiemensToInterfile.sh` is no longer supported. STIR now reads the Siemens mMR Interfile header natively. It is necessary to re-extract any previously converted headers from the original raw data to be able to perform PET reconstruction with SIRF. 
 
-### Sinograms
+### Sinograms and compression
 
-The sinograms can be compressed and must be decompressed before reconstruction. This can only be performed via the scanner console or with Siemens offline processing tools. You will need to use `intfcompr` command line tool on the console, run it to get a usage message (you might be able to copy it to another Windows machine). To our knowledge, listmode data are never compressed. 
+Unfortunately, sinograms are usually compressed by the scanner and must be decompressed before reconstruction. This can only be performed via the scanner console or with Siemens offline processing tools. You will need to use `intfcompr` command line tool on the console, run it to get a usage message. You might be able to copy it to another Windows machine for convenience. To our knowledge, listmode data are never compressed. We therefore **recommend to use listmode data** with SIRF.
 
 ## Caveats
 
