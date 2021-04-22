@@ -1,6 +1,5 @@
 Documentation links for the SIRF software
 
-* [[User's Specification | https://github.com/SyneRBI/SIRF/blob/master/doc/UserSpecification.md ]]
 * [[User's Guide | https://github.com/SyneRBI/SIRF/blob/master/doc/UserGuide.md ]]
 * [[Provided Examples | Examples]]
 * [[Developer's Guide | https://github.com/SyneRBI/SIRF/blob/master/doc/DeveloperGuide.md]]
