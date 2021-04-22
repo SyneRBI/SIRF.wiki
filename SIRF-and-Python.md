@@ -1,4 +1,4 @@
-SIRF can be called from Python. This page documents some issues that you might encounter.
+SIRF can be called from Python. Up to version 2.2.0 we supported both Python 2 and 3. From 3.0 Python 2 support has been dropped. This page documents some issues that you might encounter.
 
 # Version conflicts
 If you have more than 1 Python version installed, you could encounter conflicts when
