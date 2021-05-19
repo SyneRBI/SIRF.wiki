@@ -3,6 +3,6 @@ Documentation links for the SIRF software
 * [[User's Guide | https://github.com/SyneRBI/SIRF/blob/master/doc/UserGuide.md ]]
 * [[Provided Examples | Examples]]
 * [[Developer's Guide | https://github.com/SyneRBI/SIRF/blob/master/doc/DeveloperGuide.md]]
-* [[Doxygen documentation | https://www.ccpsynerbi.ac.uk/sites/www.ccpsynerbi.ac.uk/files/doxygen/SIRF_3.0.0ReferenceManual/html/index.html]] for C++ developers (work-in-progress)
+* [[Doxygen documentation | https://www.ccpsynerbi.ac.uk/sites/www.ccpsynerbi.ac.uk/files/doxygen/SIRF_3.0.0_ReferenceManual/doxygen/index.html]] for C++ developers (work-in-progress)
 * [[A list of all open SyneRBI issues | http://github.com/issues?q=is%3Aopen+is%3Aissue+user%3ASyneRBI]]
 * [[Long term plan for SIRF | https://github.com/SyneRBI/SIRF/blob/master/doc/SIRFLongTermPlan.md ]]
