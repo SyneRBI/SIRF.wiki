@@ -1,9 +1,10 @@
 This manual explains how to install the SIRF-SuperBuild and its dependencies on a clean Ubuntu system and run a simple MR and PET image reconstruction using Python. 
 
 ***Currently recommended version is Ubuntu 18.04***. This is largely due to requirements by Gadgetron. It is possible
-to use older Ubuntu versions, but you will need to install gcc 6 or more recent and use that.
+to use older Ubuntu versions, but you will need to install gcc 6 or more recent and use that. You can also use newer Ubuntu versions, but
+you will currently have to use install `gcc8` and [use that](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#use-a-different-compiler-than-the-system-default), see #413 for up-to-date info.
 
-Note that these instructions should also work for most recent Ubuntu versions. It should work for other Debian-based systems as well but we have not tested this.
+Note that these instructions should also work for other Debian-based systems but we have not tested this.
 
 # 1. Install dependencies for SIRF
 ```
@@ -11,13 +12,13 @@ Note that these instructions should also work for most recent Ubuntu versions. I
 ```
 You probably want Python support
 ```sh
-sudo apt install python-dev python-pip python-tk 
-python -m pip install --user --upgrade pip wheel setuptools
-python -m pip install --user --only-binary=numpy,scipy,matplotlib numpy matplotlib nose coverage docopt
+sudo apt install python3-dev python3-pip python3-tk 
+python3 -m pip install --upgrade pip wheel setuptools
+python3 -m pip install --only-binary=numpy,scipy,matplotlib numpy matplotlib nose coverage docopt
 ```
 One of the PET Python demos (steepest_ascent.py) requires scipy.
 ```
-python -m pip install --user scipy
+python3 -m pip install scipy
 ```
 Please check also our pages with specific instructions for [SIRF and MATLAB](SIRF-and-MATLAB), and 
 [SIRF and Python](SIRF-and-Python).
@@ -36,9 +37,9 @@ With the SIRF SuperBuild also the [siemens_to_ismrmrd](https://github.com/ismrmr
 Installing the following will add extra functionality to Gadgetron which you might want (but are currently
 not used by SIRF).
 ```
-    python-h5py \
-    python-libxml2 \
-    python-psutil \
+    python3-h5py \
+    python3-libxml2 \
+    python3-psutil \
     libplplot-dev 
 ```
 Optionally install CUDA suport if you have a NVidia GPU
@@ -61,7 +62,7 @@ as opposed to building them via the SuperBuild [as discussed here](https://githu
 ```
  git clone https://github.com/ismrmrd/ismrmrd-python-tools.git
  cd ismrmrd-python-tools/
- python setup.py install --user
+ python3 setup.py install --user
 ```
 (or use `python3` of course if that's your version)
 # 5. Open a terminal and start Gadgetron
@@ -70,12 +71,12 @@ If you didn't add the PATH statement to your .bashrc, you will have to repeat th
  gadgetron
 ```
 # 6. Run Python examples for MR and PET image reconstructions
-Run this in your original terminal (assuming you have sourced `env_ccppetmr.*sh` as suggested above)
+Run this in your original terminal (assuming you have sourced `env_sirf.*sh` as suggested on the install instructions)
 ```
   cd  $SIRF_PATH/examples/Python/MR
-  python fully_sampled_recon.py 
+  python3 fully_sampled_recon.py 
 
   cd $SIRF_PATH/examples/Python/PET
-  python osem_reconstruction.py
+  python3 osem_reconstruction.py
 ```
 or any of the other demos, or use MATLAB of course.
