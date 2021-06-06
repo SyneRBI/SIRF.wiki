@@ -80,7 +80,7 @@ the following might work:
 ```
 $SIRF_PYTHON_EXECUTABLE -m pip install --upgrade pip setuptools wheel
 $SIRF_PYTHON_EXECUTABLE -m pip install -U -r requirements.txt
-
+```
 ## Using Anaconda/miniconda
 Try the following
 ```
