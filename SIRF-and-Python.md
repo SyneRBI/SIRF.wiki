@@ -1,4 +1,7 @@
-SIRF can be called from Python. Up to version 2.2.0 we supported both Python 2 and 3. From 3.0 Python 2 support has been dropped. This page documents some issues that you might encounter.
+SIRF can be called from Python. This page documents some issues that you might encounter.
+
+# Python versions
+Up to SIRF version 2.2.0 we supported both Python 2 and 3. SIRF 3.0 dropped Python 2 support (it might still work, but don't try!).
 
 # Version conflicts
 If you have more than 1 Python version installed, you could encounter conflicts when
@@ -21,6 +24,8 @@ set the CMake variable PYTHON_EXECUTABLE (use an absolute path!). For instance,
 If that fails, set both `PYTHON_LIBRARY` and `PYTHON_INCLUDE_DIR`.
 On many systems `python-config` or `python3-config` can help (but [not when using Anaconda](https://github.com/ContinuumIO/anaconda-issues/issues/1009)).
 
+Please make sure that you always use the Python version that you used to build SIRF.
+
 ## Linux
 As an example, you could have
 ```
@@ -37,20 +42,7 @@ PYTHON_INCLUDE_DIR=/usr/include/python3.4m
 
 ## MacOS
 You could have a look at [the Python Guide for OSX](http://docs.python-guide.org/en/latest/starting/install3/osx/).
-
-### Python2
-If you wish to use python2, the following should work:
-
-        cmake -DPYTHON_EXECUTABLE=/System/Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7 
-
-If that fails, specifying everything explicitly might work, e.g. to use the system Python
-
-        cmake -DPYTHON_EXECUTABLE=/System/Library/Frameworks/Python.framework/Versions/2.7/bin/python2.7 \
-              -DPYTHON_LIBRARY=/System/Library/Frameworks/Python.framework/Versions/2.7/lib/libpython2.7.dylib \
-              -DPYTHON_INCLUDE_DIR=/System/Library/Frameworks/Python.framework/Versions/2.7/include/python2.7
-
-### Python3
-If you prefer to use python3 (which is recommended these days), you will need to install it with
+For instance, use
 
         brew install python
 
@@ -63,10 +55,7 @@ and then find the relevant location of your Python executable (CMake will then a
 
 (This tries to find the (alphabetically) last Python 3 version, and then assigns its executable to `PY_EXE`).
 
-Note that specifying `PYTHON_EXECUTABLE=/usr/local/bin/python` for CMake will sadly not work. If the above fails, you could check our [Travis file](https://github.com/SyneRBI/SIRF/blob/master/.travis.yml) which also tests SIRF on OSX (search for `osx`).
-
-Please make sure that you always use the Python version that you used to build SIRF. Either save the `PY_EXE` variable
-somewhere, or see below re `SIRF_PYTHON_EXECUTABLE`.
+Note that specifying `PYTHON_EXECUTABLE=/usr/local/bin/python` for CMake will sadly not work. If the above fails, you could check our [Travis file](https://github.com/SyneRBI/SIRF/blob/master/.travis.yml) where we used to on OSX (search for `osx`).
 
 ## SuperBuild installation
 
@@ -79,54 +68,38 @@ Before using SIRF, these files should be sourced in a shell session. In particul
 
 # Python packages
 
-Here's a list of Python packages which are needed for SIRF to work
-```
-numpy 
-scipy 
-matplotlib 
-docopt  
-h5py 
-libxml2-python
-psutil 
-nose
-coverage
-```
-We also recommend a Python IDE, e.g.
-```
-spyder
-```
-## Using your OS package manager
-On a debian based system you would issue
-```
-sudo apt-get install python-scipy  python-docopt python-numpy python-h5py python-matplotlib python-libxml2 python-psutil spyder python-tk python-nose python-coverage
-```
+Use the [SIRF `requirements.txt`](../blob/master/requirements.txt) to install packages. Note that if you used the SIRF-SuperBuild, you can find it in `/wherever/you/built/sources/SIRF/requirements.txt`.
 
-## Using different python package managers
+We also recommend a Python IDE, e.g. `spyder`.
 
-The current list of required python packages can be found above. In the next sections you can find a (possibly incomplete) set of instruction for `conda` and `pip`.
+## Using pip
+If you are using `pip install` (either with the SuperBuild or manually installing the dependencies of SIRF), you need to ensure that the same version of python is used for this as will be used throughout the installation. 
 
-### Using Anaconda
+You can/should specify the python executable that you want to use for pip by replacing the `pip install` command with `/path/to/desired/python/executable -m pip install`. Assuming that this executable is stored in `SIRF_PYTHON_EXECUTABLE`,
+the following might work:
+```
+$SIRF_PYTHON_EXECUTABLE -m pip install --upgrade pip setuptools wheel
+$SIRF_PYTHON_EXECUTABLE -m pip install -U -r requirements.txt
+
+## Using Anaconda/miniconda
 Try the following
 ```
 conda update conda
 conda update --all
 conda create --name sirf
 source activate sirf
-conda install cmake numpy scipy matplotlib docopt h5py libxml2 psutil nose coverage
-pip install sphinx_bootstrap_theme
+conda install cmake 
+conda install -c conda-forge -y --file requirements.txt
 ```
+(you might have to edit the `requirements.txt` somewhat).
 
-### Using pip
-If you are using `pip install` (either with the SuperBuild or manually installing the dependencies of SIRF), you need to ensure that the same version of python is used for this as will be used throughout the installation. 
+## Using your OS package manager
+(This option is not recommended and the text is out-of-date).
 
-You can/should specify the python executable that you want to use for pip by replacing the `pip install` command with `/path/to/desired/python/executable -m pip install`. Assuming that this executable is stored in `SIRF_PYTHON_EXECUTABLE`,
-this might work
+On a debian based system you would issue
 ```
-$SIRF_PYTHON_EXECUTABLE -m pip install --upgrade pip setuptools wheel
-$SIRF_PYTHON_EXECUTABLE -m pip install --only-binary=numpy,scipy,matplotlib numpy scipy matplotlib
-$SIRF_PYTHON_EXECUTABLE -m pip install docopt nose codecov coveralls
+sudo apt-get install python-scipy  python-docopt python-numpy python-h5py python-matplotlib python-libxml2 python-psutil spyder python-tk python-nose python-coverage
 ```
-Add the `--user` option if you don't have administrator permissions.
 
 # Run-time conflicts with shared libraries
 
