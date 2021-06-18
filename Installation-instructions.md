@@ -6,12 +6,8 @@ Table of Contents
 
 1. [Installing SIRF](#Installing_SIRF)
 2. [SuperBuild Installation](#SuperBuild_Installation)
-3. [Manual Installation](#Manual_Installation)
-    1. [General Notes](#General_notes)
-    2. [Steps on Linux](#Steps_on_Linux)
-    3. [Updating](#Updating)
-    4. [Steps on MacOS](#Steps_on_MacOS)
-    5. [Steps on Windows](#Steps_on_Windows)
+3. [Step by step building of dependencies and SIRF](#Step-by-step-building-of-dependencies-and-SIRF)
+
     
 # Installing SIRF <a name="Installing_SIRF"></a>
 
@@ -25,17 +21,26 @@ The [SuperBuild](https://github.com/SyneRBI/SIRF-SuperBuild) handles the compila
 
 # SuperBuild Installation <a name="SuperBuild_Installation"></a>
 
-To proceed with the SuperBuild, one should clone the project [SuperBuild](https://github.com/SyneRBI/SIRF-SuperBuild) and follow the instructions on the website. The SuperBuild has been **tested on Linux and MacOS**. Work is in progress for the Windows platform.
+To proceed with the SuperBuild, one should clone the project [SuperBuild](https://github.com/SyneRBI/SIRF-SuperBuild) and follow the instructions in its [README](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md). The SuperBuild has been **tested on Linux and MacOS**. Work is in progress for the Windows platform.
 
-Although the SuperBuild is intended to save the user the pain of installing all the dependencies, we pragmatically still require the user to install a few packages: a C/C++ compiler, make and [Cmake](http://cmake.org). Refer to the [SuperBuild's README.md](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md) for general instructions. This wiki contains specifics for:
+This wiki contains specifics for:
 - [Ubuntu](SIRF-SuperBuild-Ubuntu)
 - [MacOS](SIRF-SuperBuild-on-MacOS)
 
 Please also check our pages with instructions for [SIRF and MATLAB](SIRF-and-MATLAB), and 
 [SIRF and Python](SIRF-and-Python).
 
-# Manual Installation <a name="Manual_Installation"></a>
-This is not recommended. Only do this if you have experience with building several software packages.
+# Step by step building of dependencies and SIRF
+This is ***not recommended***. Only do this if you have experience with building several software packages.
+You can find more information on [Step by step building of dependencies and SIRF](Step-by-step-building-of-dependencies-and-SIRF).
+
+# Step by step building of dependencies and SIRF
+
+    1. [General Notes](#General_notes)
+    2. [Steps on Linux](#Steps_on_Linux)
+    3. [Updating](#Updating)
+    4. [Steps on MacOS](#Steps_on_MacOS)
+    5. [Steps on Windows](#Steps_on_Windows)
 
 ## General Notes  <a name="General_notes"></a>
 
