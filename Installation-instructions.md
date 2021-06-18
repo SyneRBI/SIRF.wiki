@@ -32,4 +32,4 @@ Please also check our pages with instructions for [SIRF and MATLAB](SIRF-and-MAT
 
 # Step by step building of dependencies and SIRF
 This is ***not recommended***. Only do this if you have experience with building several software packages.
-You can find more information on [Step by step building of dependencies and SIRF](Step-by-step-building-of-dependencies-and-SIRF).
+You can find more (outdated) information on [Step by step building of dependencies and SIRF](Step-by-step-building-of-dependencies-and-SIRF-(outdated)).
