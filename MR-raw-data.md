@@ -1,5 +1,22 @@
 # General notes
 So far only MR image reconstruction using raw data from Siemens Biograph mMR PET-MR scanners is supported.
+Both 2D (single or multi-slice) and 3D acquisitions are supported. 
+
+Supported trajectories are 
+- cartesian 
+- radial phase encoding 
+
+In the current pull request: 
+- 2D radial (uniform and golden-angle) 
+- stack of stars 
+
+Not supported are: 
+- EPI readouts 
+- 3D radial trajectory 
+
+### Caveat for 2D multi-slice acquisitions: 
+The computation of the geometrical information for 2D multi-slice data (i.e. location of reconstructed images in space) assumes that slice distance and slice thickness are identical, as well as all slices are oriented in the same direction. 
+If this is not the case a warning is issued, but the data are still reconstructed. The image content is correct, however, their location in space is not captured correctly by the VoxelisedGeometricalInformation3D object. 
 
 # Siemens mMR Biograph
 
