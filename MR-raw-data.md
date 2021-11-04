@@ -1,6 +1,7 @@
 # General notes
 So far only MR image reconstruction using raw data from Siemens Biograph mMR PET-MR scanners is supported.
-Both 2D (single or multi-slice) and 3D acquisitions are supported. 
+
+On SIRF master branch, both 2D (single or multi-slice) and 3D acquisitions are now supported. 
 
 Supported trajectories are 
 - cartesian 
