@@ -1,19 +1,10 @@
 # General notes
 So far only MR image reconstruction using raw data from Siemens Biograph mMR PET-MR scanners is supported.
 
-On SIRF master branch, both 2D (single or multi-slice) and 3D acquisitions are now supported. 
-
-Supported trajectories are 
-- cartesian 
-- radial phase encoding 
-
-In the current pull request `#980`: 
-- 2D radial (uniform and golden-angle) 
-- stack of stars 
-
-Not supported are: 
-- EPI readouts 
-- 3D radial trajectory 
+Both 2D (single or multi-slice) and 3D acquisitions are now supported. 
+- Supported trajectories (SIRF 3.1.1): cartesian, radial phase encoding.
+- Soon supported (pull request 980): 2D radial (uniform and golden-angle), stack of stars.
+- Not supported: EPI, 3D radial.
 
 ### Caveat for 2D multi-slice acquisitions: 
 The computation of the geometrical information for 2D multi-slice data (i.e. location of reconstructed images in space) assumes that slice distance and slice thickness are identical, as well as all slices are oriented in the same direction. 
