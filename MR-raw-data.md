@@ -1,5 +1,5 @@
 # General notes
-So far only MR image reconstruction using raw data from Siemens Biograph mMR PET-MR scanners is supported.
+So far only MR image reconstruction using raw data from Siemens Biograph mMR PET-MR scanners has been tested.
 
 Both 2D (single or multi-slice) and 3D acquisitions are now supported. 
 - Supported trajectories (SIRF 3.1.1): cartesian, radial phase encoding.
