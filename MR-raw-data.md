@@ -6,7 +6,7 @@ Supported trajectories are
 - cartesian 
 - radial phase encoding 
 
-In the current pull request: 
+In the current pull request `#980`: 
 - 2D radial (uniform and golden-angle) 
 - stack of stars 
 
