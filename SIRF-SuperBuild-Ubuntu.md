@@ -6,47 +6,18 @@ you will currently have to use install `gcc8` and [use that](https://github.com/
 
 Note that these instructions should also work for other Debian-based systems but we have not tested this.
 
-# 1. Install dependencies for SIRF
-```
- sudo apt install build-essential git g++
-```
-You probably want Python support
+# 1. Install dependencies
+Step-by-step instructions are [here](Step-by-step-installation-of-dependencies-on-Ubuntu). However, we recommend using our installation scripts (used on docker, the VM and GitHub Actions). You might want to check them first of they don't do anything unexpected. This would go as follows:
 ```sh
-sudo apt install python3-dev python3-pip python3-tk 
-python3 -m pip install --upgrade pip wheel setuptools
-python3 -m pip install --only-binary=numpy,scipy,matplotlib numpy matplotlib nose coverage docopt
+git clone https://github.com/SyneRBI/SIRF-SuperBuild
+cd SIRF-SuperBuild/docker
 ```
-One of the PET Python demos (steepest_ascent.py) requires scipy.
-```
-python3 -m pip install scipy
-```
-Please check also our pages with specific instructions for [SIRF and MATLAB](SIRF-and-MATLAB), and 
-[SIRF and Python](SIRF-and-Python).
-# 2. Install dependencies for Gadgetron
-```
- sudo apt install \
-    h5utils \ 
-    liblapack-dev \
-    libace-dev 
-```
-With the SIRF SuperBuild also the [siemens_to_ismrmrd](https://github.com/ismrmrd/siemens_to_ismrmrd) package can be installed. This package allows for the transformation of Siemens MR raw data to the [ISMRMRD](http://ismrmrd.github.io/) raw data format, which is the format used by SIRF for MR raw and image data. Siemens_to_ismrmrd requires the following dependencies:
-```
-    libxml2-dev \     
-    libxslt-dev 
-```
-Installing the following will add extra functionality to Gadgetron which you might want (but are currently
-not used by SIRF).
-```
-    python3-h5py \
-    python3-libxml2 \
-    python3-psutil \
-    libplplot-dev 
-```
-Optionally install CUDA suport if you have a NVidia GPU
+then copy-paste lines from [here](https://github.com/SyneRBI/SIRF-SuperBuild/blob/cab1ce7c4534bb63c5055e55fcff3c16760350d2/.github/workflows/c-cpp.yml#L74-L78)
+
+If you have an NVidia GPU, optionally do
 ```
   sudo apt install nvidia-cuda-toolkit 
 ```
-Optionally install MKL, see our [separate page](https://github.com/SyneRBI/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
 
 # 3.  Install SIRF-SuperBuild
 Follow [the SuperBuild README.md](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md) to install the SIRF-SuperBuild.
