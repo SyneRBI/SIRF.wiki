@@ -4,7 +4,7 @@ We provide 3 different ways to install SIRF with different advantages
 ## A Virtual Machine
 A [VM](https://en.wikipedia.org/wiki/Virtual_machine) running Ubuntu with everything pre-installed.
 * Python-only
-* [Download information](http://www.ccpsynerbi.ac.uk/downloads)
+* [[Download information | VM_download ]]
 
 ## A Docker container
 [Docker](https://en.wikipedia.org/wiki/Docker_(software)) provides light-weight containers,
