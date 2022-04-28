@@ -1,5 +1,7 @@
 # Using MATLAB with SIRF
-SIRF can be used from MATLAB. There are however a few things you need to be aware of...
+SIRF can be used from MATLAB. Note however that due to resource limitations, MATLAB support will no longer be updated from SIRF v3.3. Apologies for that.
+
+When using MATLAB and SIRF, rhere are a few things you need to be aware of...
 
 ## Supported MATLAB releases and compilers
 If you want to use MATLAB, we strongly advise you to use a compiler supported by MATLAB,
