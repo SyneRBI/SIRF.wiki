@@ -5,4 +5,4 @@ We provide a Virtual Machine (currently using VirtualBox) to make it easier to g
 * [[Getting started with SIRF on the VM]]
 * [[Extending the VM to full STIR]]
 * [[Using the VM as a Gadgetron server]]
-* [[Updating an existing VM]]
+* [Updating an existing VM](https://github.com/SyneRBI/SIRF/wiki/Basic-usage-of-the-VM#updating-your-vm)
