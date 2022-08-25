@@ -1,4 +1,4 @@
-The SIRF root folder (`$SIRF_PATH`) has subfolders with examples that contain Matlab and Python scripts demonstrating how to use SIRF for PET and MR reconstruction.
+The SIRF root folder (`$SIRF_PATH`) has subfolders with examples that contain Matlab and Python scripts demonstrating how to use SIRF for PET and MR reconstruction. Note however that we recommend that you start with the Jupyter notebooks from the [SIRF Exercises](https://github.com/SyneRBI/SIRF-Exercises/blob/master/README.md)
 
 The structure of the examples subfolder is as follows:
 
@@ -28,5 +28,5 @@ Environment variables for correct setup of SIRF are sourced from the [`env_sirf.
 ### Examples data path
 The resolution order for the examples data path is:
 
-1. in the directory pointed by `${SIRF_DATA_PATH}` if it set by the user externally
+1. in the directory pointed by `${SIRF_DATA_PATH}` if it sis set by the user externally
 1. in the `${SIRF_INSTALL_PATH}/share/SIRF-<version_major>.<version_minor>`
