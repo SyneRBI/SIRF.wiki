@@ -1,3 +1,6 @@
+See https://github.com/SyneRBI/SIRF/tree/readme-update/examples/Python/PET.
+
+<!--
 The SIRF distribution comes with a set of demo scripts. Those covering SIRF PET functionality are located in folders 
 
     SIRF/examples/Matlab/PET
@@ -40,3 +43,4 @@ show how to use PET acquisition models for generating simulated acquisition data
 
 These are intended to be run from a Python IDE such as [Spyder](https://pythonhosted.org/spyder/).
 Please check https://github.com/SyneRBI/SIRF/blob/master/examples/Python/PET/interactive/README.md
+-->
