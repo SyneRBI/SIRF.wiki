@@ -1,3 +1,6 @@
+See https://github.com/SyneRBI/SIRF/tree/readme-update/examples/Python/MR.
+
+<!--
 MATLAB and Python demo files are provided. Matlab demos will provide improved graphical output if the user has the MATLAB Image Processing Toolbox installed. 
 
 All MR demo files currently use Gadgetron behind-the-scenes as the reconstruction engine, however the demos located in the folders named "MR" (with no "Gadgetron" in the name) hide this from the user and in principle could use a different engine in the future. The folders are:
@@ -55,3 +58,4 @@ show how to split a Gadgetron reconstruction chain into 3 separate chains with d
 
 `coil_sensitivity_maps.py`
 demonstrates methods for calculating coil sensitivity maps (Python only).
+-->
