@@ -1,5 +1,6 @@
-The SIRF root folder (`$SIRF_PATH`) has subfolders with examples that contain Matlab and Python scripts demonstrating how to use SIRF for PET and MR reconstruction. Note however that we recommend that you start with the Jupyter notebooks from the [SIRF Exercises](https://github.com/SyneRBI/SIRF-Exercises/blob/master/README.md)
+The SIRF root folder (`$SIRF_PATH`) has [subfolder with examples](https://github.com/SyneRBI/SIRF/tree/readme-update/examples) that contain Matlab and Python scripts demonstrating how to use SIRF for PET and MR reconstruction. Note however that we recommend that you start with the Jupyter notebooks from the [SIRF Exercises](https://github.com/SyneRBI/SIRF-Exercises/blob/master/README.md).
 
+<!--
 The structure of the examples subfolder is as follows:
 
     examples
@@ -17,7 +18,7 @@ The structure of the examples subfolder is as follows:
             PETMR
             Registration
 
-The contents of subfolders named MR are described [here](https://github.com/SyneRBI/SIRF/tree/readme-update/examples/Python/MR)<!--(https://github.com/SyneRBI/SIRF/wiki/Examples-(MR))--> and the contents of PET folders [here](https://github.com/SyneRBI/SIRF/tree/readme-update/examples/Python/PET)<!--(https://github.com/SyneRBI/SIRF/wiki/Examples-(PET))-->.
+The contents of subfolders named MR are described [here](https://github.com/SyneRBI/SIRF/wiki/Examples-(MR)) and the contents of PET folders [here](https://github.com/SyneRBI/SIRF/wiki/Examples-(PET)).
 
 Synergistic PET-MR reconstruction has not yet been implemented in SIRF, for now we just provide simplistic scripts in PETMR subfolders showing how we envisage the syntax of the simultaneous use of PET an MR functionality of SIRF.
 
@@ -30,3 +31,4 @@ The resolution order for the examples data path is:
 
 1. in the directory pointed by `${SIRF_DATA_PATH}` if it sis set by the user externally
 1. in the `${SIRF_INSTALL_PATH}/share/SIRF-<version_major>.<version_minor>`
+-->
