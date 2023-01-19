@@ -7,11 +7,14 @@ You may need to re-build if things go wrong during installation, after an operat
 
 ### Rebuild with the SuperBuild with new versions of dependencies
 
-When you want to rebuild SIRF using a different version of a dependency, you probably want to remove
-your installed `include` files as above and then you must either
+When you want to rebuild SIRF using a different version of a dependency (e.g. when going to a new release of SIRF), the safest option is to start from scratch, i.e. either build *and* install in different places, or remove the build *and* install directories. 
+
+#### Advanced usage
+
+If you want to keep (some of) your CMake settings for the SuperBuild, you can do that by only removing the `builds` directory where you build the SuperBuild). You might still need to remove your installed `include` files as well as installed `lib/cmake`. Then you must either
 
   1. modify the `version_config.cmake` to match the version you want, 
-  2.  issue `cmake` forcing it to [remove cached variables](https://cmake.org/cmake/help/v3.7/manual/cmake.1.html#options) using `-U<variable_name>`
+  2.  issue `cmake` forcing it to [remove other relevant cached variables](https://cmake.org/cmake/help/v3.7/manual/cmake.1.html#options) using `-U<variable_name>`
 
 or
 
@@ -23,9 +26,10 @@ cmake ../SIRF-SuperBuild -DCMAKE_INSTALL_PREFIX=${SIRF_INSTALL_PATH} \
   -USIRF_URL -USIRF_TAG -USTIR_URL -USTIR_TAG -UGadgetron_URL -UGadgetron_TAG -UISMRMRD_URL -UISMRMRD_TAG \
   -DUSE_SYSTEM_SWIG=On -DUSE_SYSTEM_Boost=On -DUSE_SYSTEM_Armadillo=On -DUSE_SYSTEM_FFTW3=On -DUSE_SYSTEM_HDF5=ON
 ```
-(you can reset all tags by using `-D*_TAG`)
+(you can reset all tags by using `-U*_TAG`)
 
 ### Why is this so complicated?
 
-- Setting include/link paths is tricky for a build with many dependencies
+- Setting include/link paths is tricky for a build with many dependencies, especially as some of our dependencies do not install versioned files.
 - Many include files, such as `boost` files, are usually included as system files, and CMake does not check for changes in system include files (they recommend rebuilding everything when upgrading your system).
+- CMake remembers various settings to speed-up future builds.
