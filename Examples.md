@@ -1,4 +1,4 @@
-The SIRF root folder (`$SIRF_PATH`) has [subfolder with examples](https://github.com/SyneRBI/SIRF/tree/readme-update/examples) that contain Matlab and Python scripts demonstrating how to use SIRF for PET and MR reconstruction. Note however that we recommend that you start with the Jupyter notebooks from the [SIRF Exercises](https://github.com/SyneRBI/SIRF-Exercises/blob/master/README.md).
+The SIRF root folder has a [subfolder with examples](https://github.com/SyneRBI/SIRF/tree/master/examples) that contain Matlab and Python scripts demonstrating how to use SIRF for PET and MR reconstruction. Note however that we recommend that you start with the Jupyter notebooks from the [SIRF Exercises](https://github.com/SyneRBI/SIRF-Exercises/blob/master/README.md).
 
 <!--
 The structure of the examples subfolder is as follows:
