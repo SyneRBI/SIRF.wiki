@@ -1,5 +1,5 @@
 # Using MATLAB with SIRF
-SIRF can be used from MATLAB. Note however that due to resource limitations, MATLAB support will no longer be updated from SIRF v3.3. Apologies for that.
+<strong>Due to resource limitations, MATLAB support is no longer updated from SIRF v3.3 and likely broken</string>. Apologies for that.
 
 When using MATLAB and SIRF, rhere are a few things you need to be aware of...
 
@@ -37,11 +37,23 @@ on Linux/Mac when using bash
 ```
 You can find the value for the `Matlab_ROOT_DIR` variable by typing `matlabroot` on your MATLAB prompt.
 
+## MATLAB and Python conflicts
+
+We have encountered problems with either running or building SIRF on systems that have both Python and MATLAB installed due to problems with different versions of the HDF5 libraries (see e.g. [#208](https://github.com/SyneRBI/SIRF-SuperBuild/issues/208)).
+If you do have both MATLAB and Python, it might therefore be best to build twice. For instance when building via the SIRF-SuperBuild
+```sh
+cmake -DDISABLE_Matlab:BOOL=ON <other-args> -S ./SIRF-SuperBuild -B ./build_Python
+cmake --build ./build_Python --parallel
+export CC=gcc9 CXX=g++9 # or whatever the appropriate compiler is for MATLAB
+cmake -DDISABLE_Matlab:BOOL=OFF -DDISABLE_PYTHON:BOOL=OFF <other-args> -S ./SIRF-SuperBuild -B ./build_Matlab
+cmake --build ./build_Matlab --parallel
+```
+
 ## Setting the MATLAB path
 You will need to add the directory where SIRF installed the MATLAB files to your MATLAB path. For instance, on the MATLAB prompt
 ```
     addpath /whereever/INSTALL/matlab
 ```
 
-## SuperBuild installation
-If you prefer to install SIRF and all its dependencies using SuperBuild, then, on Linux or MacOS, MATLAB path is set by sourcing env_ccppetmr.csh or env_ccppetmr.sh - see SuperBuild installation instructions [on Ubuntu](https://github.com/SyneRBI/SIRF/wiki/SIRF-SuperBuild-Ubuntu) and [MacOS](https://github.com/SyneRBI/SIRF/wiki/SIRF-SuperBuild-on-MacOS). 
+
+If you installed SIRF and all its dependencies using the SIRF-SuperBuild, then, on Linux or MacOS, the MATLAB path is set by sourcing env_sirf.csh or env_sirf.sh - see SuperBuild installation instructions [on Ubuntu](https://github.com/SyneRBI/SIRF/wiki/SIRF-SuperBuild-Ubuntu) and [MacOS](https://github.com/SyneRBI/SIRF/wiki/SIRF-SuperBuild-on-MacOS). 
