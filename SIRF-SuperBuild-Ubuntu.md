@@ -1,10 +1,10 @@
 This explains how to install the SIRF-SuperBuild and its dependencies on a clean Ubuntu system, and how to run a simple MR & PET image reconstruction using Python.
 
-***Currently recommended version is Ubuntu 22.04***. Other versions may require manual installation of [`gcc-9` or more recent](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#use-a-different-compiler-than-the-system-default), see #413 for up-to-date info.
+***Currently recommended version is Ubuntu 22.04***. Other versions may require manual installation of [`gcc-9` or more recent](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#use-a-different-compiler-than-the-system-default).
 
-Note that these instructions should also work for other Debian-based systems.
+Note that these instructions should also work for other Debian-based systems. See [our page when you use conda](Building-SIRF-and-CIL-with-conda) for an alternative.
 
-# 1. Install dependencies
+# 1. Install dependencies via APT
 
 Step-by-step instructions are [here](Step-by-step-installation-of-dependencies-on-Ubuntu). However, we recommend using our installation scripts (used on docker, the VM and GitHub Actions). You might want to check them first of they don't do anything unexpected. This would go as follows:
 
@@ -27,14 +27,9 @@ Follow [the SuperBuild README.md](https://github.com/SyneRBI/SIRF-SuperBuild/blo
 
 As opposed to running CMake with default options, you could run `cmake-gui` or `ccmake` to select some
 options. You could for instance decide to use Ubuntu packages for some of the dependencies
-as opposed to building them via the SuperBuild [as discussed here](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#advanced-installation-). You would then install the following first
+as opposed to building them via the SuperBuild [as discussed here](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#advanced-installation).
 
-```sh
-sudo apt install libfftw3-dev libboost-all-dev libhdf5-serial-dev \
-  libarmadillo-dev libgtest-dev swig
-```
-
-# 3. Install `ismrmrd-python-tools`
+# 3. Optionally install `ismrmrd-python-tools`
 
 ```sh
 pip install --user 'git+https://github.com/ismrmrd/ismrmrd-python-tools.git@master#egg=ismrmrd-python-tools'
@@ -42,7 +37,7 @@ pip install --user 'git+https://github.com/ismrmrd/ismrmrd-python-tools.git@mast
 
 # 4. Open a terminal and start Gadgetron
 
-If you didn't add the PATH statement to your .bashrc, you will have to repeat them in this terminal first
+(assuming you have sourced `env_sirf.*sh` as suggested on the install instructions)
 
 ```sh
 gadgetron
@@ -60,4 +55,4 @@ cd $SIRF_PATH/examples/Python/PET
 python3 osem_reconstruction.py
 ```
 
-or any of the other demos (or use MATLAB).
+or any of the other demos.
