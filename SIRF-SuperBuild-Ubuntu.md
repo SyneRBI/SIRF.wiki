@@ -1,6 +1,6 @@
 This explains how to install the SIRF-SuperBuild and its dependencies on a clean Ubuntu system, and how to run a simple MR & PET image reconstruction using Python.
 
-***Currently recommended version is Ubuntu 22.04***. Other versions may require manual installation of [`gcc-6` or `gcc-8`](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#use-a-different-compiler-than-the-system-default), see #413 for up-to-date info.
+***Currently recommended version is Ubuntu 22.04***. Other versions may require manual installation of [`gcc-9` or more recent](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#use-a-different-compiler-than-the-system-default), see #413 for up-to-date info.
 
 Note that these instructions should also work for other Debian-based systems.
 
