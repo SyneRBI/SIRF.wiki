@@ -1,10 +1,11 @@
 This is a page under construction with instruction how to install the SIRF SuperBuild on Mac OS. It is 
 based on the [Gadgetron Wiki page on Mac OS installation](https://github.com/gadgetron/gadgetron/wiki/Mac-OS-X-Installation) and also uses XCode and Homebrew.
 
-Please check also our pages with specific instructions for [[SIRF and MATLAB|SIRF-and-MATLAB]], and 
+Please check also our pages with specific instructions for 
 [[SIRF and Python|SIRF-and-Python]].
 
-** These instructions have undergone limited testing. **
+***These instructions have undergone limited testing and are probably out-of-date.***
+You might want to check our [page when using conda](../Building-SIRF-and-CIL-with-conda) instead.
 
 # Table of Contents
 1. [Install XCode and Homebrew](#Install_XCode_and_Homebrew)
@@ -22,10 +23,6 @@ Follow first three steps on the [Gadgetron Wiki](https://github.com/gadgetron/ga
     # Put homebrew paths first
     export PATH=/usr/local/bin:/usr/local/sbin:$PATH
 
-    # possibly set something like this for MATLAB (might not be necessary on your system)
-    export Matlab_ROOT_DIR=/Applications/MATLAB_R2015b.app
-    export PATH=$Matlab_ROOT_DIR/bin:$PATH
-    export DYLD_FALLBACK_LIBRARY_PATH=$DYLD_FALLBACK_LIBRARY_PATH:$Matlab_ROOT_DIR/bin/maci64
 
 # 3. Install dependencies <a name="Install_dependencies"></a>
 If already installed, they can be upgraded by replacing `brew install` with `brew upgrade`.
@@ -35,13 +32,13 @@ If already installed, they can be upgraded by replacing `brew install` with `bre
 Assuming you will want to use python, we recommend `brew` and `pip`, but see [[a list of instructions for alternatives here | SIRF-and-Python#python-packages]]
 
         python -m pip install -U docopt nose codecov coveralls
-        python -m pip install --only-binary=numpy,scipy,matplotlib numpy scipy matplotlib
+        python -m pip install numpy scipy matplotlib numpy scipy matplotlib
 
 Note that you might have to add the `--user` option after `pip install` depending on your permissions.
 
 Check if your CMake version is at least 3.12. Otherwise [download and install a recent version](https://cmake.org/download/). Older versions may not find the relevant packages (e.g., hdf5).
 
-The SuperBuild will compile many dependencies (which takes time). If you prefer, you can `brew install` some of these (faster) and then tell the SuperBuild to use these versions and not build them itself (see the [Advanced Installation](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#advanced-installation-) instructions for more information on this):
+The SuperBuild will compile many dependencies (which takes time). If you prefer, you can `brew install` some of these (faster) and then tell the SuperBuild to use these versions and not build them itself (see the [Advanced Installation](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#advanced-installation) instructions for more information on this):
 
         brew install fftw swig armadillo
         brew install hdf5 --enable-cxx 
@@ -55,7 +52,7 @@ Optionally, you can install extra libraries that will give you more features for
 Optionally install MKL, see our [separate page](https://github.com/SyneRBI/SIRF/wiki/SIRF,-Gadgetron-and-MKL) including some info on harmless warnings you will get if you don't install MKL.
 
 ## Upgrade Boost
-The SuperBuild has been tested with the current version of Boost, 1.66. Ensure that your version of Boost is up to date by running `brew upgrade boost`.
+Ensure that your version of Boost is up to date by running `brew upgrade boost`.
 
 # 4. Install the SIRF SuperBuild <a name="Install_the_SuperBuild"></a>
 Follow [the SuperBuild README.md](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md) to install the SIRF-SuperBuild. Unfortunately, on MacOSX it is quite common to have problems with conflicting Python versions and you 
@@ -66,7 +63,8 @@ Once this is done, things should run smoothly but will take a while.
 As opposed to running CMake with default options, you could run `cmake-gui` to select some
 options, for instance to use some brew packages as mentioned above. (If `cmake-gui` is not available, then try `brew cask install cmake` (with the `cask`), to allow `brew` to do this install, you may also need to remove the `Cmake.app` from your `/Applications` folder if CMake has been separately downloaded.)
 
-Currently there is an issue with googletest (gtest) and installed libraries. Cmake results in an attempt to link with gtest libraries in your `/usr/local/lib/` if they exist. If you have previously followed the MacOS instructions for installing Gadgetron, you will have `libgtest.a` and `libgtest_main.a` from release 1.7 of gtest in your `/usr/local/lib/`. When linked with the gtest compiled as part of SIRF, you may get an error. A work around is to move `libgtest.a` and `libgtest_main.a` out of your `/usr/local/lib/`.
+At some point in the past, there was an issue with googletest (gtest) and installed libraries. Here is some info on that
+ > Cmake results in an attempt to link with gtest libraries in your `/usr/local/lib/` if they exist. If you have previously followed the MacOS instructions for installing Gadgetron, you will have `libgtest.a` and `libgtest_main.a` from release 1.7 of gtest in your `/usr/local/lib/`. When linked with the gtest compiled as part of SIRF, you may get an error. A work around is to move `libgtest.a` and `libgtest_main.a` out of your `/usr/local/lib/`.
 
 # 5. Optionally install ISMRMRD Python Tools <a name="Install_ISMRMRD"></a>
 
