@@ -11,11 +11,11 @@ git clone https://github.com/SyneRBI/SIRF-SuperBuild
 mkdir buildVM
 cd buildVM
 
-conda create --name cilsirfbuild python=3 numpy cxx-compiler cmake scipy python-wget cython six pillow nose h5py matplotlib boost pugixml libitk-devel libitk nlohmann_json libparallelproj -c conda-forge
+conda create --name cilsirfbuild python=3 numpy cxx-compiler cmake scipy python-wget cython six pillow nose h5py matplotlib boost pugixml libitk-devel libitk nlohmann_json libparallelproj swig fftw -c conda-forge
 
 conda activate cilsirfbuild
 
-cmake -S ../SIRF-SuperBuild/ -B . -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_HDF5=ON -DUSE_ITK=ON -DCMAKE_INSTALL_PREFIX=../install -DBUILD_GADGETRON=OFF
+cmake -S ../SIRF-SuperBuild/ -B . -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_ITK=ON -DCMAKE_INSTALL_PREFIX=../install -DBUILD_GADGETRON=OFF
 
 make
 ```
