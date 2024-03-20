@@ -11,7 +11,7 @@ git clone https://github.com/SyneRBI/SIRF-SuperBuild
 mkdir buildVM
 cd buildVM
 
-conda create --name cilsirfbuild python=3 numpy=1.15 cmake scipy python-wget cython six pillow nose h5py matplotlib numpy boost libitk-devel libitk nlohmann_json libparallelproj -c conda-forge
+conda create --name cilsirfbuild python=3 numpy cxx-compiler cmake scipy python-wget cython six pillow nose h5py matplotlib numpy boost libitk-devel libitk nlohmann_json libparallelproj -c conda-forge
 
 conda activate cilsirfbuild
 
