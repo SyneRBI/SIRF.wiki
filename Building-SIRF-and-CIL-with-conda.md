@@ -17,8 +17,9 @@ conda activate cilsirfbuild
 
 cmake -S ../SIRF-SuperBuild/ -B . -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DCMAKE_INSTALL_PREFIX=../install -DBUILD_GADGETRON=OFF
 
-make
+cmake --build . --config Release
 ```
+Usual CMake build instructions apply. For instance, on some systems you might need to install a build tool such as `make` or `Ninja` (which can be done via conda). When using the latter, use `cmake -G Ninja <other options from above>`.
 
 This will download, build, & install all CIL & SIRF dependencies in `~/devel/install`, however without Gadgetron toolbox support (see below).
 
