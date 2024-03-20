@@ -8,8 +8,8 @@ Then follow these steps:
 mkdir ~/devel
 cd ~/devel
 git clone https://github.com/SyneRBI/SIRF-SuperBuild
-mkdir buildVM
-cd buildVM
+mkdir buildConda
+cd buildConda
 
 conda create --name cilsirfbuild python=3 numpy cxx-compiler cmake scipy python-wget cython six pillow nose h5py matplotlib boost pugixml libitk-devel libitk nlohmann_json libparallelproj swig fftw docopt pytest pytest-cov deprecation niftyreg -c conda-forge
 
