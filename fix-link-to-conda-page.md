@@ -1,11 +1,12 @@
+***These instructions have undergone limited testing and are probably out-of-date.***
+You might want to check our [[page when using conda for dependencies|Building-SIRF-and-CIL-with-conda]] instead.
+
 This is a page under construction with instruction how to install the SIRF SuperBuild on Mac OS. It is 
 based on the [Gadgetron Wiki page on Mac OS installation](https://github.com/gadgetron/gadgetron/wiki/Mac-OS-X-Installation) and also uses XCode and Homebrew.
 
 Please check also our pages with specific instructions for 
 [[SIRF and Python|SIRF-and-Python]].
 
-***These instructions have undergone limited testing and are probably out-of-date.***
-You might want to check our [page when using conda](../Building-SIRF-and-CIL-with-conda) instead.
 
 # Table of Contents
 1. [Install XCode and Homebrew](#Install_XCode_and_Homebrew)
