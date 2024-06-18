@@ -1,6 +1,6 @@
-This page explains how to install the SIRF-SuperBuild and its dependencies using a clean install of "Ubuntu Bash for Windows" and run a simple MR and PET image reconstruction using Python.
+**This page is outdated. When using WSL2, our normal Linux installation instructions apply.**
 
-These instructions refer to the page "[SIRF SuperBuild Ubuntu](https://github.com/SyneRBI/SIRF/wiki/SIRF-SuperBuild-Ubuntu)", showing the additional steps, specific to Ubuntu Bash for Windows 10.
+This page explains how to install the SIRF-SuperBuild and its dependencies using a clean install of "Ubuntu Bash for Windows".
 
 # Introduction to Ubuntu Bash for Windows (Windows Subsystem for Linux)
 
