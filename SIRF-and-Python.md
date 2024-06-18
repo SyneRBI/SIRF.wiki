@@ -40,7 +40,9 @@ PYTHON_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.4m.so
 PYTHON_INCLUDE_DIR=/usr/include/python3.4m
 ```
 
-## MacOS
+## MacOS and brew
+(This text is likely out-of-date).
+
 You could have a look at [the Python Guide for OSX](http://docs.python-guide.org/en/latest/starting/install3/osx/).
 For instance, use
 
@@ -55,11 +57,11 @@ and then find the relevant location of your Python executable (CMake will then a
 
 (This tries to find the (alphabetically) last Python 3 version, and then assigns its executable to `PY_EXE`).
 
-Note that specifying `PYTHON_EXECUTABLE=/usr/local/bin/python` for CMake will sadly not work. If the above fails, you could check our [Travis file](https://github.com/SyneRBI/SIRF/blob/master/.travis.yml) where we used to on OSX (search for `osx`).
+Note that specifying `PYTHON_EXECUTABLE=/usr/local/bin/python` for CMake will sadly not work.
 
 ## SuperBuild installation
 
-After building and installing SIRF with the SuperBuild, two environment files for (bash and csh) are created. These files contain all the necessary information about the binary installation to avoid conflicts of versions of software. 
+After building and installing SIRF with the SuperBuild, several environment files for different shells (such as bash and csh) are created. These files contain all the necessary information about the binary installation to avoid conflicts of versions of software. 
 
 Before using SIRF, these files should be sourced in a shell session. In particular, they set the variables 
 
@@ -70,35 +72,24 @@ Before using SIRF, these files should be sourced in a shell session. In particul
 
 Use the [SIRF `requirements.txt`](../blob/master/requirements.txt) to install packages. Note that if you used the SIRF-SuperBuild, you can find it in `/wherever/you/built/sources/SIRF/requirements.txt`.
 
-We also recommend a Python IDE, e.g. `spyder`.
+We also recommend a Python IDE, e.g. `spyder` or VS Code.
 
 ## Using pip
-If you are using `pip install` (either with the SuperBuild or manually installing the dependencies of SIRF), you need to ensure that the same version of python is used for this as will be used throughout the installation. 
-
-You can/should specify the python executable that you want to use for pip by replacing the `pip install` command with `/path/to/desired/python/executable -m pip install`. Assuming that this executable is stored in `SIRF_PYTHON_EXECUTABLE`,
+If you are using `pip install` (either with the SuperBuild or manually installing the dependencies of SIRF), you need to ensure that the same version of python is used throughout the installation. Assuming that this executable is stored in `SIRF_PYTHON_EXECUTABLE`,
 the following might work:
 ```
 $SIRF_PYTHON_EXECUTABLE -m pip install --upgrade pip setuptools wheel
 $SIRF_PYTHON_EXECUTABLE -m pip install -U -r requirements.txt
 ```
 ## Using Anaconda/miniconda
-Try the following
-```
-conda update conda
-conda update --all
-conda create --name sirf
-source activate sirf
-conda install cmake 
-conda install -c conda-forge -y --file requirements.txt
-```
-(you might have to edit the `requirements.txt` somewhat).
+Check [[our page for using conda to install dependencies|Building-SIRF-and-CIL-with-conda]].
 
 ## Using your OS package manager
 (This option is not recommended and the text is out-of-date).
 
 On a debian based system you would issue
 ```
-sudo apt-get install python-scipy  python-docopt python-numpy python-h5py python-matplotlib python-libxml2 python-psutil spyder python-tk python-nose python-coverage
+sudo apt-get install python-scipy  python-docopt python-numpy python-h5py python-matplotlib python-libxml2 python-psutil python-tk python-nose python-coverage
 ```
 
 # Run-time conflicts with shared libraries
