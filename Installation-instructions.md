@@ -8,10 +8,11 @@ A strength of SIRF is that it uses the expertise of other well-developed Open So
 
 Follow the instructions in its [README](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md). The SuperBuild has been **tested on Linux and MacOS**. Work is in progress for the Windows platform.
 
-This wiki contains specifics for installing prerequisites:
+This wiki contains specifics for installing prerequisites etc:
 - [Ubuntu](SIRF-SuperBuild-Ubuntu)
 - [MacOS](SIRF-SuperBuild-on-MacOS)
 - [Installing dependencies with Conda](Building-SIRF-and-CIL-with-conda)
+- [Known problems with system configurations](Known-problems-with-system-configurations)
 
 Please also check our pages with instructions for [SIRF and MATLAB](SIRF-and-MATLAB), and 
 [SIRF and Python](SIRF-and-Python).
