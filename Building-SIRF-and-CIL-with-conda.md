@@ -15,11 +15,11 @@ conda create --name cilsirfbuild python=3 numpy cxx-compiler cmake ninja scipy p
 
 conda activate cilsirfbuild
 
-cmake -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH=~/devel/install -DCMAKE_PREFIX_PATH:PATH=$CONDA_PREFIX -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=OFF -DBUILD_CIL=ON 
+cmake -G Ninja -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH=~/devel/install -DCMAKE_PREFIX_PATH:PATH=$CONDA_PREFIX -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=OFF -DBUILD_CIL=ON 
 
 cmake --build . --config Release
 ```
-Usual CMake build instructions apply. For instance, on some systems you might need to install a build tool such as `make` or `Ninja` (which can be done via conda). When using the latter, use `cmake -G Ninja <other options from above>`.
+Usual CMake build instructions apply. For instance, if you prefer to use a build tool such as `make` over `Ninja`, you will have to install it, and use that for the `-G` option of `cmake` above.
 
 This will download, build, & install all CIL & SIRF dependencies in `~/devel/install`, however without Gadgetron toolbox support (see below).
 
