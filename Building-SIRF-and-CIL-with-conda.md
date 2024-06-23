@@ -11,11 +11,11 @@ git clone https://github.com/SyneRBI/SIRF-SuperBuild
 mkdir buildConda
 cd buildConda
 
-conda create --name cilsirfbuild python=3 numpy cxx-compiler cmake scipy python-wget cython six pillow nose h5py matplotlib boost pugixml libitk-devel libitk nlohmann_json libparallelproj swig fftw docopt pytest pytest-cov deprecation niftyreg -c conda-forge
+conda create --name cilsirfbuild python=3 numpy cxx-compiler cmake ninja scipy python-wget cython six pillow nose h5py matplotlib boost pugixml libitk-devel libitk nlohmann_json libparallelproj swig fftw docopt pytest pytest-cov deprecation niftyreg -c conda-forge
 
 conda activate cilsirfbuild
 
-cmake -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH=../install -DCMAKE_PREFIX_PATH:PATH=$CONDA_PREFIX -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=OFF -DBUILD_CIL=ON 
+cmake -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH=~/devel/install -DCMAKE_PREFIX_PATH:PATH=$CONDA_PREFIX -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=OFF -DBUILD_CIL=ON 
 
 cmake --build . --config Release
 ```
