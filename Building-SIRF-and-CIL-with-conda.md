@@ -15,7 +15,11 @@ conda create --name cilsirfbuild python=3 cxx-compiler cmake ninja swig setuptoo
   scipy python-wget cython six pillow nose h5py numpy matplotlib pytest pytest-cov \
   boost pugixml libitk-devel libitk nlohmann_json libparallelproj fftw docopt deprecation niftyreg \
   tqdm pywavelets numba zenodo_get -c conda-forge
+```
+If you have CUDA >= 12.0, add `cudatoolkit` to the above list. You might want to add other packages as well, such as pytorch or whatever. (It is generally recommended to install all conda packages when you create the environment, to give conda the opportunity to find matching versions.)
 
+Now proceed with building
+```
 conda activate cilsirfbuild
 
 cmake -G Ninja -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH=~/devel/install -DCMAKE_PREFIX_PATH:PATH=$CONDA_PREFIX -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=OFF -DBUILD_CIL=ON 
