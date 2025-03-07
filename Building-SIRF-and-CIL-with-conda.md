@@ -16,7 +16,9 @@ conda create --name cilsirfbuild python=3 cxx-compiler cmake ninja swig setuptoo
   boost pugixml libitk-devel libitk nlohmann_json libparallelproj fftw docopt deprecation niftyreg \
   tqdm pywavelets numba zenodo_get -c conda-forge
 ```
-If you have CUDA >= 12.0, add `cuda-driver-dev cuda-cudart-dev` to the above list. You might want to add other packages as well, such as pytorch or whatever. (It is generally recommended to install all conda packages when you create the environment, to give conda the opportunity to find matching versions.)
+If you have CUDA >= 12.0, add `cuda-driver-dev cuda-cudart-dev cuda-nvcc` to the above list.
+
+You might want to add other packages as well, such as pytorch or whatever. (It is generally recommended to install all conda packages when you create the environment, to give conda the opportunity to find matching versions.)
 
 Now proceed with building
 ```
