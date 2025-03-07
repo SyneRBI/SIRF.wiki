@@ -37,8 +37,6 @@ To run SIRF+CIL you need to create a shell script like the following and `source
 conda activate cilsirfbuild
 # source the SIRF environment file
 source ~/devel/install/bin/env_sirf.sh
-# add CONDA_PREFIX/lib to LD_LIBRARY_PATH (probably not necessary)
-export LD_LIBRARY_PATH=$CONDA_PREFIX/lib:$LD_LIBRARY_PATH
 ```
 
 Note that ideally we'd have a `requirements.yml` to specify all of the above. Work in progress...
