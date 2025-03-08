@@ -45,16 +45,37 @@ source ~/devel/install/bin/env_sirf.sh
 
 Note that ideally we'd have a `requirements.yml` to specify all of the above. Work in progress...
 
-## Building Gadgetron etc.
+## Building Gadgetron
 
-The above lines don't have all dependencies for Gadgetron, and you will therefore likely see failures.
-You could try to use `conda` to install Gadgetron as well. Please check the [Gadgetron conda](https://gadgetron.readthedocs.io/en/latest/obtaining.html#installing-in-conda-environment) instructions, and add above dependencies to the suggested `requirements.yml`. We haven't tried this ourselves yet.
+The above lines don't have all dependencies for Gadgetron. You have 2 options
+
+### Build Gadgetron via the SIRF-SuperBuild
+
+This is likely hard, as Gadgetron is currently (8 Mar 2025) supported for g++-11, and conda uses g++-13. We have submitted some PRs for Gadgetron so please check https://github.com/gadgetron/gadgetron/issues for current status.
+
+The following lines could work after those fixes are merged (to be executed after the above):
+```
+conda install armadillo=12.8.4 dcmtk howardhinnant_date eigen libcurl mkl mkl-include range-v3 libblas=*=*mkl gtest gmock plplot go
+cmake -DBUILD_Gadgetron=ON -DGadgetron_TAG=origin/master -DISMRMRD_TAG=origin/master -DUSE_SYSTEM_Armadillo=ON -DUSE_SYSTEM_GTest=ON -DUSE_SYSTEM_range-v3=ON -DUSE_SYSTEM_Date=ON -DGadgetron_USE_MKL=ON -B .
+cmake --build . --config Release
+```
+If there are compilation errors, you could try and suppress warnings (which Gadgetron converts to errors). At present, the following would help with that
+```sh
+cd builds/Gadgetron/build
+cmake -DBUILD_SUPPRESS_WARNINGS=ON -B .
+cd ../../..
+cmake --build . --config Release
+```
+
+### Install Gadgetron via conda.
+
+You could try to use `conda` to install Gadgetron as well. Please check the [Gadgetron conda](https://gadgetron.readthedocs.io/en/latest/obtaining.html#installing-in-conda-environment) instructions. Essentially, you'd have to add gadgetron and its channel to the original `conda install` line, and hope that versions can be resolved... We haven't tried this ourselves yet.
 
 ## Building on non-Linux systems
 
 ### Windows
 
-You will need some obvious changes from the above to accomodate for the shell syntax of course. Surprisingly, you also have to substitute `$CONDA_PREFIX` with `$Env:CONDA_PREFIX/Library` (when using Powershell).
+You will need some obvious changes from the above to accommodate for the shell syntax of course. Surprisingly, you also have to substitute `$CONDA_PREFIX` with `$Env:CONDA_PREFIX/Library` (when using Powershell).
 
 It is highly recommended to use `-DCMAKE_INSTALL_PREFIX:PATH=$Env:CONDA_PREFIX/Library -DPYTHON_DEST_DIR:PATH=$Env:CONDA_PREFIX/lib/site-packages` to avoid problems with Python permissions, see
 https://github.com/SyneRBI/SIRF-SuperBuild/issues/729#issuecomment-1173548769
