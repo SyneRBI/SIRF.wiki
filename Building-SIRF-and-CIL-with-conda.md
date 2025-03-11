@@ -55,7 +55,7 @@ This is likely hard, as Gadgetron is currently (8 Mar 2025) supported for g++-11
 
 The following lines could work after those fixes are merged (to be executed after the above):
 ```
-conda install armadillo=12.8.4 dcmtk howardhinnant_date eigen libcurl mkl mkl-include range-v3 libblas=*=*mkl gtest gmock plplot go
+conda install armadillo=12.8.4 dcmtk=3.6.1 howardhinnant_date eigen libcurl mkl mkl-include range-v3 libblas=*=*mkl gtest gmock plplot go
 cmake -DBUILD_Gadgetron=ON -DGadgetron_TAG=origin/master -DISMRMRD_TAG=origin/master -DUSE_SYSTEM_Armadillo=ON -DUSE_SYSTEM_GTest=ON -DUSE_SYSTEM_range-v3=ON -DUSE_SYSTEM_Date=ON -DGadgetron_USE_MKL=ON -B .
 cmake --build . --config Release
 ```
