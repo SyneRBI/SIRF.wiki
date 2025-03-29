@@ -1,6 +1,6 @@
 These are instructions to build SIRF, CIL and all prerequisites using conda for dependencies. It is recommended to do this if you use conda for your normal python development. The instructions are for a Linux system although minor variations should work on other systems (see also below).
 
-***WARNING: These instructions are currently not working due to https://github.com/UCL/STIR/issues/1557 and a problem with CCPI-Regularisation-Toolkit. Fixes coming soon.***
+***WARNING: These instructions might currently fail due to a problem with the CCPi-Regularisation-Toolkit. Fixes coming soon.***
 
 First, install [miniconda](https://docs.conda.io/en/latest/miniconda.html).
 
