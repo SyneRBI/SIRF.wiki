@@ -1,6 +1,6 @@
 These are instructions to build SIRF, CIL and all prerequisites using conda for dependencies. It is recommended to do this if you use conda for your normal python development. The instructions are for a Linux system although minor variations should work on other systems (see also below).
 
-***WARNING: These instructions might currently fail due to a problem with the CCPi-Regularisation-Toolkit. Fixes coming soon.***
+These instructions might currently fail due to a problem with the CCPi-Regularisation-Toolkit. Fixes coming soon.***
 
 First, install [miniconda](https://docs.conda.io/en/latest/miniconda.html).
 
@@ -26,10 +26,12 @@ Now proceed with building
 ```
 conda activate cilsirfbuild
 
-cmake -G Ninja -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH=~/devel/install -DCMAKE_PREFIX_PATH:PATH="$CONDA_PREFIX" -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=OFF -DBUILD_CIL=ON 
+cmake -G Ninja -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH=~/devel/install -DCMAKE_PREFIX_PATH:PATH="$CONDA_PREFIX" -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=OFF -DBUILD_CIL=ON -DCCPi-Regularisation-Toolkit_USE_CUDA=OFF
 
 cmake --build . --config Release
 ```
+Note: See https://github.com/SyneRBI/SIRF-SuperBuild/issues/948 for why we do `-DCCPi-Regularisation-Toolkit_USE_CUDA=OFF` at the moment.
+
 Usual CMake build instructions apply. For instance, if you prefer to use a build tool such as `make` over `Ninja`, you will have to install it, and use that for the `-G` option of `cmake` above.
 
 This will download, build, & install all CIL & SIRF dependencies in `~/devel/install`, however without Gadgetron toolbox support (see below).
