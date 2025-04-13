@@ -4,8 +4,9 @@ These instructions might currently fail due to a problem with the CCPi-Regularis
 
 First, install [miniconda](https://docs.conda.io/en/latest/miniconda.html).
 
-Then follow these steps (see below for modifications if you encounter problems):
+Then follow these steps (see below for modifications if you encounter problems).
 
+First create the Conda environment:
 ```bash
 mkdir ~/devel
 cd ~/devel
@@ -13,20 +14,22 @@ git clone https://github.com/SyneRBI/SIRF-SuperBuild
 mkdir buildConda
 cd buildConda
 
-conda create --name cilsirfbuild python=3 cxx-compiler cmake ninja swig setuptools pip wheel \
+conda create --name cilsirfbuild python=3 cxx-compiler cmake=3.* ninja swig setuptools pip wheel \
   scipy python-wget cython six pillow nose h5py numpy matplotlib pytest pytest-cov \
   boost pugixml libitk-devel libitk nlohmann_json libparallelproj fftw docopt deprecation niftyreg \
   tqdm pywavelets numba zenodo_get -c conda-forge
 ```
 If you have CUDA >= 12.0, add `cuda-driver-dev cuda-cudart-dev cuda-nvcc` to the above list.
+When using clang (e.g. on MacOS), add `llvm-openmp`. On other systems, if OpenMP support is not found, you could try to add `libgomp`.
 
 You might want to add other packages as well, such as pytorch or whatever. (It is generally recommended to install all conda packages when you create the environment, to give conda the opportunity to find matching versions.)
 
-Now proceed with building
+Now proceed with building. The instructions here are for Linux (and MacOS?). See below for modifications for Windows.
+
 ```
 conda activate cilsirfbuild
 
-cmake -G Ninja -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH=~/devel/install -DCMAKE_PREFIX_PATH:PATH="$CONDA_PREFIX" -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=OFF -DBUILD_CIL=ON -DCCPi-Regularisation-Toolkit_USE_CUDA=OFF
+cmake -G Ninja -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH="$CONDA_PREFIX" -DCMAKE_PREFIX_PATH:PATH="$CONDA_PREFIX" -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=OFF -DBUILD_CIL=ON -DCCPi-Regularisation-Toolkit_USE_CUDA=OFF
 
 cmake --build . --config Release
 ```
@@ -34,7 +37,7 @@ Note: See https://github.com/SyneRBI/SIRF-SuperBuild/issues/948 for why we do `-
 
 Usual CMake build instructions apply. For instance, if you prefer to use a build tool such as `make` over `Ninja`, you will have to install it, and use that for the `-G` option of `cmake` above.
 
-This will download, build, & install all CIL & SIRF dependencies in `~/devel/install`, however without Gadgetron toolbox support (see below).
+This will download, build, & install all CIL & SIRF dependencies in `$CONDA_PREFIX`, however without Gadgetron toolbox support (see below).
 
 To run SIRF+CIL you need to create a shell script like the following and `source` it:
 
@@ -42,7 +45,7 @@ To run SIRF+CIL you need to create a shell script like the following and `source
 # activate conda environment
 conda activate cilsirfbuild
 # source the SIRF environment file
-source ~/devel/install/bin/env_sirf.sh
+source "$CONDA_PREFIX"/bin/env_sirf.sh
 ```
 
 Note that ideally we'd have a `requirements.yml` to specify all of the above. Work in progress...
@@ -77,10 +80,16 @@ You could try to use `conda` to install Gadgetron as well. Please check the [Gad
 
 ### Windows
 
+***WARNING***: Do not use the `Ninja` generator nor the `clang` compiler with conda builds, as conda libraries are compiled with Visual Studio.
+
 You will need some obvious changes from the above to accommodate for the shell syntax of course. Surprisingly, you also have to substitute `$CONDA_PREFIX` with `$Env:CONDA_PREFIX/Library` (when using Powershell).
 
 It is highly recommended to use `-DCMAKE_INSTALL_PREFIX:PATH=$Env:CONDA_PREFIX/Library -DPYTHON_DEST_DIR:PATH=$Env:CONDA_PREFIX/lib/site-packages` to avoid problems with Python permissions, see
 https://github.com/SyneRBI/SIRF-SuperBuild/issues/729#issuecomment-1173548769
+
+```
+cmake -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH=$Env:CONDA_PREFIX/Library -DPYTHON_DEST_DIR:PATH=$Env:CONDA_PREFIX/lib/site-packages` -DCMAKE_PREFIX_PATH:PATH=$Env:CONDA_PREFIX <copy options from above>
+```
 
 ## Problems and potential solutions:
 
