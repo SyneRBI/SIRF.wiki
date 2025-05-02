@@ -19,12 +19,11 @@ conda create --name cilsirfbuild python=3 cxx-compiler cmake=3.* ninja swig setu
   boost pugixml libitk-devel libitk nlohmann_json libparallelproj fftw docopt deprecation niftyreg \
   tqdm pywavelets numba zenodo_get -c conda-forge
 ```
-Extra packages:
+Extra packages: (It is generally recommended to install all conda packages when you create the environment, to give conda the opportunity to find matching versions.)
 - If you have CUDA >= 12.0, add `cuda-driver-dev cuda-cudart-dev cuda-nvcc` to the above list.
 - When using clang (e.g. on MacOS), add `llvm-openmp`. On other systems, if OpenMP support is not found, you could try to add `libgomp`.
 - For some CIL functionality (including its tests), you will need to add `olefile dxchange`.
-
-You might want to add other packages as well, such as pytorch or whatever. (It is generally recommended to install all conda packages when you create the environment, to give conda the opportunity to find matching versions.)
+- You might want to add other packages as well, such as pytorch or whatever. 
 
 Now proceed with building. The instructions here are for Linux (and MacOS?). See below for modifications for Windows.
 
