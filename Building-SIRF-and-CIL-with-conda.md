@@ -91,6 +91,12 @@ https://github.com/SyneRBI/SIRF-SuperBuild/issues/729#issuecomment-1173548769
 cmake -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH=$Env:CONDA_PREFIX/Library -DPYTHON_DEST_DIR:PATH=$Env:CONDA_PREFIX/lib/site-packages` -DCMAKE_PREFIX_PATH:PATH=$Env:CONDA_PREFIX <copy options from above>
 ```
 
+At the time of writing, you will still need to do
+```powershell
+Move-Item $Env:CONDA_PREFIX/Library/Library/bin/*.* $Env:CONDA_PREFIX/Library/bin
+```
+check https://github.com/TomographicImaging/CIL/issues/2141 for latest updates on this problem.
+
 ## Problems and potential solutions:
 
 On older Linux, e.g. Ubuntu 20.04, you might have some linking problems. You can try the following work-arounds:
