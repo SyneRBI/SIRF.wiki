@@ -63,13 +63,6 @@ conda install armadillo=12.8.4 dcmtk howardhinnant_date eigen libcurl mkl mkl-in
 cmake -DBUILD_Gadgetron=ON -DGadgetron_TAG=origin/master -DISMRMRD_TAG=origin/master -DUSE_SYSTEM_Armadillo=ON -DUSE_SYSTEM_GTest=ON -DUSE_SYSTEM_range-v3=ON -DUSE_SYSTEM_Date=ON -DGadgetron_USE_MKL=ON -B .
 cmake --build . --config Release
 ```
-If there are compilation errors, you could try and suppress warnings (which Gadgetron's CMakeLists.txt by default converts to errors). At present, the following would help with that
-```sh
-cd builds/Gadgetron/build
-cmake -DBUILD_SUPPRESS_WARNINGS=ON -B .
-cd ../../..
-cmake --build . --config Release
-```
 
 ### Install Gadgetron via conda.
 
