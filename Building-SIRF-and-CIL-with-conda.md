@@ -57,10 +57,11 @@ The above lines don't have all dependencies for Gadgetron. You have 2 options
 
 ### Build Gadgetron via the SIRF-SuperBuild
 
-This is likely hard, as the Gadgetron version we are using currently (8 Mar 2025) supports g++-11, while conda uses g++-13. You would need to use the `master` version of Gadgetron. The following lines could work (to be executed after the above):
+This is likely hard, as the Gadgetron version we are using currently (8 Mar 2025) supports g++-11, while conda uses g++-13. You would need to use a very recent version of Gadgetron. The following lines could work (to be executed after the above):
 ```
 conda install armadillo=12.8.4 dcmtk howardhinnant_date eigen libcurl mkl mkl-include range-v3 libblas=*=*mkl gtest gmock plplot go
-cmake -DBUILD_Gadgetron=ON -DGadgetron_TAG=origin/master -DISMRMRD_TAG=origin/master -DUSE_SYSTEM_Armadillo=ON -DUSE_SYSTEM_GTest=ON -DUSE_SYSTEM_range-v3=ON -DUSE_SYSTEM_Date=ON -DGadgetron_USE_MKL=ON -B .
+export CGO_ENABLED=1 # make sure the C interface for "go" is enabled.
+cmake -DBUILD_Gadgetron=ON -DGadgetron_TAG=avoid_test_compilation_error -DGadgetron_URL=https://github.com/SyneRBI/gadgetron.git -DISMRMRD_TAG=origin/master -DUSE_SYSTEM_Armadillo=ON -DUSE_SYSTEM_GTest=ON -DUSE_SYSTEM_range-v3=ON -DUSE_SYSTEM_Date=ON -DGadgetron_USE_MKL=ON -B .
 cmake --build . --config Release
 ```
 
