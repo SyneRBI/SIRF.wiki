@@ -112,3 +112,8 @@ On older Linux, e.g. Ubuntu 20.04, you might have some linking problems. You can
   cmake -DUSE_SYSTEM_parallelproj:BOOL=OFF -B .
   cmake --build . --config Release
   ```
+- The conda packages might install an OpenSSL version that is more recent than your system one, leading to interesting failures about mismatches. Safest is to do
+  ```sh
+  conda install git openssh openssl
+  ```
+  (or add this to the list of dependencies for the environment)
