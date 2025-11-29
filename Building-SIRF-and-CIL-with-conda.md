@@ -33,6 +33,9 @@ conda activate cilsirfbuild
 cmake -G Ninja -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH="$CONDA_PREFIX" -DCMAKE_PREFIX_PATH:PATH="$CONDA_PREFIX" -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=OFF -DBUILD_CIL=ON -DCCPi-Regularisation-Toolkit_USE_CUDA=OFF
 
 cmake --build . --config Release
+cp -p $CONDA_PREFIX/bin/env_sirf.sh $CONDA_PREFIX/etc/conda/activate.d/
+conda deactivate
+conda activate cilsirfbuild
 ```
 Note: See https://github.com/SyneRBI/SIRF-SuperBuild/issues/948 for why we do `-DCCPi-Regularisation-Toolkit_USE_CUDA=OFF` at the moment.
 
@@ -40,13 +43,9 @@ Usual CMake build instructions apply. For instance, if you prefer to use a build
 
 This will download, build, & install all CIL & SIRF dependencies in `$CONDA_PREFIX`, however without Gadgetron toolbox support (see below).
 
-To run SIRF+CIL you need to create a shell script like the following and `source` it:
-
+To run SIRF+CIL in the future, you need to activate the conda environment
 ```bash
-# activate conda environment
 conda activate cilsirfbuild
-# source the SIRF environment file
-source "$CONDA_PREFIX"/bin/env_sirf.sh
 ```
 
 Note that ideally we'd have a `requirements.yml` to specify all of the above. Work in progress...
@@ -57,13 +56,14 @@ The above lines don't have all dependencies for Gadgetron. You have 2 options
 
 ### Build Gadgetron via the SIRF-SuperBuild
 
-This is likely hard, as the Gadgetron version we are using currently (8 Mar 2025) supports g++-11, while conda uses g++-13. You would need to use a very recent version of Gadgetron. The following lines could work (to be executed after the above):
+This is likely hard, as the Gadgetron version we are using currently (8 Mar 2025) supports g++-11, while conda currently uses g++-13 or more recent, while Gadgetron is no longer actively maintained. The following lines could work (to be executed after the above lines, but before building):
 ```
-conda install armadillo=12.8.4 dcmtk howardhinnant_date eigen libcurl mkl mkl-include range-v3 libblas=*=*mkl gtest gmock plplot go
+conda install armadillo=12.8.4 dcmtk howardhinnant_date eigen libcurl mkl mkl-include range-v3 libblas=*=*mkl gtest gmock plplot go cxx-compiler=1.5.2
 export CGO_ENABLED=1 # make sure the C interface for "go" is enabled.
 cmake -DBUILD_Gadgetron=ON -DGadgetron_TAG=avoid_test_compilation_error -DGadgetron_URL=https://github.com/SyneRBI/gadgetron.git -DISMRMRD_TAG=origin/master -DUSE_SYSTEM_Armadillo=ON -DUSE_SYSTEM_GTest=ON -DUSE_SYSTEM_range-v3=ON -DUSE_SYSTEM_Date=ON -DGadgetron_USE_MKL=ON -B .
 cmake --build . --config Release
 ```
+Please note that this downgrades the g++ version to g++-11.
 
 ### Install Gadgetron via conda.
 
