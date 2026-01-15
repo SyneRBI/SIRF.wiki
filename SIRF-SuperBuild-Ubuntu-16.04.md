@@ -1,1 +1,0 @@
-Installing SIRF on Ubuntu 16.04 is no longer recommended. Please refer to our [generic Ubuntu page](SIRF-SuperBuild-Ubuntu).
