@@ -1,1 +1,0 @@
-See https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/VirtualBox/documentation/README.md
