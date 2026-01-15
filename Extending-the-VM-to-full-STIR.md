@@ -1,1 +1,0 @@
-See https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/VirtualBox/documentation/Extending-the-VM-to-full-STIR.md
