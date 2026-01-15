@@ -1,1 +1,0 @@
-Obsolete page. Will be removed.
