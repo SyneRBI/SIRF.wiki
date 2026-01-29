@@ -52,6 +52,7 @@ cp "$CONDA_PREFIX"/bin/env_sirf.sh "$CONDA_PREFIX"/etc/conda/activate.d/
 conda deactivate
 conda activate sirfetc
 ```
+Note that as https://github.com/SyneRBI/SIRF-SuperBuild/pull/946 has now been merged, you should be able to skip the "remove cil" step and set `-DDBUILD_CIL=OFF`. Let us know!
 
 ## alternative for step 2: manual steps
 This section does the above in steps with some extra explanation/flexibility.
@@ -110,6 +111,8 @@ You could try to use `conda` to install Gadgetron as well. Please check the [Gad
 ## Building on non-Linux systems
 
 ### Windows
+
+Note: these instructions are when using PowerShell and the Visual Studio compiler. It might be easier to use WSL instead and follow the Linux instructions above.
 
 ***WARNING***: Do not use the `Ninja` generator nor the `clang` compiler with conda builds, as conda libraries are compiled with Visual Studio.
 
