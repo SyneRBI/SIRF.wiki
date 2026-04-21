@@ -110,9 +110,13 @@ You could try to use `conda` to install Gadgetron as well. Please check the [Gad
 
 ## Building on non-Linux systems
 
-### Windows
+### Windows Subsystem for Linux
 
-Note: these instructions are when using PowerShell and the Visual Studio compiler. It might be easier to use WSL instead and follow the Linux instructions above.
+See [[SIRF-Superbuild-with-WSL-on-Windows-11]]
+
+### Windows and Powershell/Visual Studio
+
+Note: these instructions are when using PowerShell and the Visual Studio compiler.
 
 ***WARNING***: Do not use the `Ninja` generator nor the `clang` compiler with conda builds, as conda libraries are compiled with Visual Studio.
 
