@@ -1,4 +1,4 @@
-**This page is outdated. When using WSL2, our normal Linux installation instructions apply.**
+**This page is outdated. See [[SIRF-Superbuild-with-WSL-on-Windows-11]].**
 
 This page explains how to install the SIRF-SuperBuild and its dependencies using a clean install of "Ubuntu Bash for Windows".
 
