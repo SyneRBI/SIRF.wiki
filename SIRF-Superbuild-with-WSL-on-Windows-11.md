@@ -1,4 +1,4 @@
-Our normal Linux installation instructions apply (see [[SIRF-SuperBuild-Ubuntu | here for Ubuntu and other Devbian systems]]), with a few small changes.
+Our normal Linux installation instructions apply (see [[SIRF-SuperBuild-Ubuntu]] for Ubuntu and other Debian systems), with a few small changes.
 
 ## Enabling cgo
 
