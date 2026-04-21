@@ -1,8 +1,8 @@
-Our normal Linux installation instructions apply, with a few small changes.
+Our normal Linux installation instructions apply (see [[SIRF-SuperBuild-Ubuntu | here for Ubuntu and other Devbian systems]]), with a few small changes.
 
 ## Enabling cgo
 
-KT had to set
+When using `go` from conda-forge, KT had to set
 ```
 export CGO_ENABLED=1
 ```
