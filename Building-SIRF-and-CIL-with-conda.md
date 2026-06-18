@@ -10,7 +10,6 @@ To run SIRF+CIL+STIR in the future, you will need to activate the conda environm
 conda activate sirfetc
 ```
 
-Note that ideally we'd have a `requirements.yml` to specify all of the requirements. Work in progress...
 
 A note on extra packages: (It is generally recommended to install all conda packages when you create the environment, to give conda the opportunity to find matching versions.)
 - When using clang (e.g. on MacOS), add `llvm-openmp`. On other systems, if OpenMP support is not found, you could try to add `libgomp`.
