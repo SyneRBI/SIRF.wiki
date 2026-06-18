@@ -10,10 +10,10 @@ To run SIRF+CIL+STIR in the future, you will need to activate the conda environm
 conda activate sirfetc
 ```
 
-
-A note on extra packages: (It is generally recommended to install all conda packages when you create the environment, to give conda the opportunity to find matching versions.)
-- When using clang (e.g. on MacOS), add `llvm-openmp`. On other systems, if OpenMP support is not found, you could try to add `libgomp`.
-- You might want to add other packages as well, such as pytorch or whatever. 
+> [!NOTE]
+> A note on extra packages: (It is generally recommended to install all conda packages when you create the environment, to give conda the opportunity to find matching versions.)
+> - When using clang (e.g. on MacOS), add `llvm-openmp`. On other systems, if OpenMP support is not found, you could try to add `libgomp`.
+> - You might want to add other packages as well, such as pytorch or whatever. 
 
 ## 1. clone the SIRF-SuperBuild:
 ```bash
