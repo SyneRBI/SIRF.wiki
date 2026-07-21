@@ -32,3 +32,7 @@ where the `--nv` option should enable GPU support, see [Apptainer GPU doc](https
 (Note that SIRF 3.10 images probably need adding `--env LD_LIBRARY_PATH=/opt/SIRF-SuperBuild/INSTALL/lib`, but this is no longer required for "edge" images).
 
 Depending on your local set-up, Apptainer might have mounted a local directory for you already. Checkout the Apptainer doc for more information on mounting.
+
+# Using Singularity
+
+The above should apply, but replacing `apptainer` with `singularity` and `APPTAINER_TMPDIR` with `SINGULARITY_TMPDIR`.
