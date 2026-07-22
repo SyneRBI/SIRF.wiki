@@ -27,31 +27,43 @@ git clone https://github.com/SyneRBI/SIRF-SuperBuild
 You could copy this into a script, and modify for your own needs
 ```bash
 # default locations
+# default locations
 : ${DEVELROOT:=~/devel}
-: ${BUILDDIR:=${DEVELROOT}/build_sirfetc}
+: ${ENV:=sirfetctest}
+: ${BUILDDIR:=${DEVELROOT}/build_${ENV}}
 : ${SBDIR:=${DEVELROOT}/SIRF-SuperBuild}
 mkdir -p "$BUILDDIR"
 cd "$BUILDDIR"
+# Create requirements.yml
+cp "$SBDIR"/docker/requirements.yml .
 eval "$(conda shell.bash hook)"
-conda env create -n sirfetc -f "$SBDIR"/docker/requirements.yml
-conda activate sirfetc
-# build CIL ourselves. Not necessary with https://github.com/SyneRBI/SIRF-SuperBuild/pull/946
-conda remove -y cil ccpi-regulariser
-conda install -y numpy\>=2
+PACKAGES=""
 if command -v nvcc >& /dev/null
 then
-   conda install -y cuda-driver-dev cuda-cudart-dev cuda-nvcc
+   PACKAGES="cuda-driver-dev cuda-cudart-dev cuda-nvcc"
 fi
-conda install -y ninja swig go ccache cmake=3.* cxx-compiler=1.5.2 \
+PACKAGES="$PACKAGES ninja go ccache cmake=3.* cxx-compiler \
    armadillo=12.8.4 dcmtk howardhinnant_date eigen libcurl mkl mkl-include range-v3 libblas=*=*mkl gtest gmock plplot pugixml \
-  python-wget cython six h5py boost libitk-devel libitk nlohmann_json libparallelproj fftw niftyreg -c conda-forge
-cmake -GNinja -S "$SBDIR" -B . -DUSE_SYSTEM_Armadillo=ON -DUSE_SYSTEM_GTest=ON -DUSE_SYSTEM_range-v3=ON -DUSE_SYSTEM_Date=ON -DGadgetron_USE_MKL=ON -DCMAKE_INSTALL_PREFIX:PATH="$CONDA_PREFIX" -DCMAKE_PREFIX_PATH:PATH="$CONDA_PREFIX" -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=ON -DBUILD_CIL=ON -DCCPi-Regularisation-Toolkit_USE_CUDA=OFF -DGadgetron_TAG=avoid_test_compilation_error -DGadgetron_URL=https://github.com/SyneRBI/gadgetron.git -DISMRMRD_TAG=v1.14.3
+  python-wget six boost libitk-devel libitk nlohmann_json libparallelproj fftw niftyreg"
+for package in ${PACKAGES}; do
+  echo "  - $package" >> requirements.yml
+done
+# KT experiences a problem with ccpi-regulariser (rattler solver does not find it), so remove it
+sed -i /ccpi-regulariser/d requirements.yml
+# create conda env and activate
+conda env create -n ${ENV} --solver rattler -f requirements.yml
+conda activate ${ENV}
+# CMake and build
+cmake -GNinja -S "$SBDIR" -B . -DUSE_SYSTEM_Armadillo=ON -DUSE_SYSTEM_GTest=ON -DUSE_SYSTEM_range-v3=ON -DUSE_SYSTEM_Date=ON \
+  -DGadgetron_USE_MKL=ON -DCMAKE_INSTALL_PREFIX:PATH="$CONDA_PREFIX" -DCMAKE_PREFIX_PATH:PATH="$CONDA_PREFIX" \
+  -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON \
+  -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=ON -DBUILD_CIL=ON
 cmake --build . --config Release
+# If you csh or so, modify the following line
 cp "$CONDA_PREFIX"/bin/env_sirf.sh "$CONDA_PREFIX"/etc/conda/activate.d/
 conda deactivate
-conda activate sirfetc
+conda activate ${ENV}
 ```
-Note that as https://github.com/SyneRBI/SIRF-SuperBuild/pull/946 has now been merged, you should be able to skip the "remove cil" step and set `-DDBUILD_CIL=OFF`. Let us know!
 
 ## alternative for step 2: manual steps
 This section does the above in steps with some extra explanation/flexibility.
