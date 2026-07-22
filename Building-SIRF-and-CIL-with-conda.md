@@ -26,10 +26,9 @@ git clone https://github.com/SyneRBI/SIRF-SuperBuild
 
 You could copy this into a script, and modify for your own needs
 ```bash
-# default locations
-# default locations
+# default locations and environment name
 : ${DEVELROOT:=~/devel}
-: ${ENV:=sirfetctest}
+: ${ENV:=sirfetc}
 : ${BUILDDIR:=${DEVELROOT}/build_${ENV}}
 : ${SBDIR:=${DEVELROOT}/SIRF-SuperBuild}
 mkdir -p "$BUILDDIR"
