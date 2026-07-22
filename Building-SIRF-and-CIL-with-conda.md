@@ -1,6 +1,6 @@
 These are instructions to build SIRF, CIL and all prerequisites using conda for dependencies. It is recommended to do this if you use conda for your normal python development. The instructions are for a Linux system although minor variations should work on other systems (see also below).
 
-First, install [miniconda](https://docs.conda.io/en/latest/miniconda.html).
+First, install [miniforge](https://github.com/conda-forge/miniforge#install).
 
 Then follow the instructions below (see end of the page for modifications if you encounter problems). 
 This will download, build, & install all CIL & SIRF dependencies in `$CONDA_PREFIX`.
@@ -11,8 +11,7 @@ conda activate sirfetc
 ```
 
 > [!NOTE]
-> A note on extra packages: (It is generally recommended to install all conda packages when you create the environment, to give conda the opportunity to find matching versions.)
-> - When using clang (e.g. on MacOS), add `llvm-openmp`. On other systems, if OpenMP support is not found, you could try to add `libgomp`.
+> A note on extra packages: It is generally recommended to install all conda packages when you create the environment, to give conda the opportunity to find matching versions.
 > - You might want to add other packages as well, such as pytorch or whatever. 
 
 ## 1. clone the SIRF-SuperBuild:
@@ -56,73 +55,24 @@ conda activate ${ENV}
 cmake -GNinja -S "$SBDIR" -B . -DUSE_SYSTEM_Armadillo=ON -DUSE_SYSTEM_GTest=ON -DUSE_SYSTEM_range-v3=ON -DUSE_SYSTEM_Date=ON \
   -DGadgetron_USE_MKL=ON -DCMAKE_INSTALL_PREFIX:PATH="$CONDA_PREFIX" -DCMAKE_PREFIX_PATH:PATH="$CONDA_PREFIX" \
   -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON \
-  -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=ON -DBUILD_CIL=ON
+  -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_CIL=ON
 cmake --build . --config Release
 # If you csh or so, modify the following line
 cp "$CONDA_PREFIX"/bin/env_sirf.sh "$CONDA_PREFIX"/etc/conda/activate.d/
 conda deactivate
 conda activate ${ENV}
 ```
+#### Install more packages via conda.
 
-## alternative for step 2: manual steps
-This section does the above in steps with some extra explanation/flexibility.
-### Without Gadgetron
-This will build SIRF without Gadgetron toolbox support (see below).
-```sh
-cd ~/devel
-mkdir build_sirfetc
-cd build_sirfetc
+You can add `stir` to the list of packages (and then set `USE_SYSTEM_STIR=ON`). However, at the time of writing, this installs on the (old) 6.2 version of STIR, due to conda solver resolution.
 
-conda create --name sirfetc python=3 cxx-compiler cmake=3.* ninja swig setuptools pip wheel \
-  scipy python-wget cython six pillow nose h5py numpy matplotlib pytest pytest-cov \
-  boost pugixml libitk-devel libitk nlohmann_json libparallelproj fftw docopt deprecation niftyreg \
-  tqdm pywavelets numba zenodo_get -c conda-forge
-```
-Extra packages:
-- If you have CUDA >= 12.0, add `cuda-driver-dev cuda-cudart-dev cuda-nvcc` to the above list.
-- When using clang (e.g. on MacOS), add `llvm-openmp`. On other systems, if OpenMP support is not found, you could try to add `libgomp`.
-- For some CIL functionality (including its tests), you will need to add `olefile dxchange`.
-
-Now proceed with building. The instructions here are for Linux (and MacOS?). See below for modifications for Windows.
-
-```
-conda activate sirfetc
-
-cmake -G Ninja -S ../SIRF-SuperBuild/ -B . -DCMAKE_INSTALL_PREFIX:PATH="$CONDA_PREFIX" -DCMAKE_PREFIX_PATH:PATH="$CONDA_PREFIX" -DUSE_SYSTEM_ACE=OFF -DUSE_SYSTEM_Boost=ON -DUSE_SYSTEM_ITK=ON -DUSE_SYSTEM_parallelproj=ON -DUSE_SYSTEM_FFTW3=ON -DUSE_SYSTEM_SWIG=ON -DUSE_SYSTEM_HDF5=ON -DUSE_SYSTEM_JSON=ON -DUSE_SYSTEM_NIFTYREG=ON -DUSE_ITK=ON -DBUILD_Gadgetron=OFF -DBUILD_CIL=ON -DCCPi-Regularisation-Toolkit_USE_CUDA=OFF
-
-cmake --build . --config Release
-cp -p $CONDA_PREFIX/bin/env_sirf.sh $CONDA_PREFIX/etc/conda/activate.d/
-conda deactivate
-conda activate sirfetc
-```
-Note: See https://github.com/SyneRBI/SIRF-SuperBuild/issues/948 for why we do `-DCCPi-Regularisation-Toolkit_USE_CUDA=OFF` at the moment.
-
-Usual CMake build instructions apply. For instance, if you prefer to use a build tool such as `make` over `Ninja`, you will have to install it, and use that for the `-G` option of `cmake` above.
-
-### Building Gadgetron
-
-The above lines don't have all dependencies for Gadgetron. You have 2 options
-
-#### Build Gadgetron via the SIRF-SuperBuild
-
-This is likely hard, as the Gadgetron version we are using currently (8 Mar 2025) supports g++-11, while conda currently uses g++-13 or more recent, while Gadgetron is no longer actively maintained. The following lines could work (to be executed after the above lines, but before building):
-```
-conda install armadillo=12.8.4 dcmtk howardhinnant_date eigen libcurl mkl mkl-include range-v3 libblas=*=*mkl gtest gmock plplot go cxx-compiler=1.5.2
-export CGO_ENABLED=1 # make sure the C interface for "go" is enabled.
-cmake -DBUILD_Gadgetron=ON -DGadgetron_TAG=avoid_test_compilation_error -DGadgetron_URL=https://github.com/SyneRBI/gadgetron.git -DISMRMRD_TAG=origin/master -DUSE_SYSTEM_Armadillo=ON -DUSE_SYSTEM_GTest=ON -DUSE_SYSTEM_range-v3=ON -DUSE_SYSTEM_Date=ON -DGadgetron_USE_MKL=ON -B .
-cmake --build . --config Release
-```
-Please note that this downgrades the g++ version to g++-11.
-
-#### Install Gadgetron via conda.
-
-You could try to use `conda` to install Gadgetron as well. Please check the [Gadgetron conda](https://gadgetron.readthedocs.io/en/latest/obtaining.html#installing-in-conda-environment) instructions. Essentially, you'd have to add gadgetron and its channel to the original `conda install` line, and hope that versions can be resolved... We haven't tried this ourselves yet.
+You could try to use `conda` to install Gadgetron as well. Please check the [Gadgetron conda](https://gadgetron.readthedocs.io/en/latest/obtaining.html#installing-in-conda-environment) instructions. Essentially, you'd have to add gadgetron and its channel to the `requirements.yml`, and hope that versions can be resolved... We haven't tried this ourselves yet.
 
 ## Building on non-Linux systems
 
 ### Windows Subsystem for Linux
 
-See [[SIRF-Superbuild-with-WSL-on-Windows-11]]
+The above should work. See also [[SIRF-Superbuild-with-WSL-on-Windows-11]]
 
 ### Windows and Powershell/Visual Studio
 
@@ -147,17 +97,18 @@ check https://github.com/TomographicImaging/CIL/issues/2141 for latest updates o
 
 ## Problems and potential solutions:
 
-On older Linux, e.g. Ubuntu 20.04, you might have some linking problems. You can try the following work-arounds:
-
-- add `sysroot_linux-64` to the list of conda packages. This could resolve linking problems with the system GLIBC being older than what was used to build certain conda packages. An example error is `undefined reference to memcpy@GLIBC_2.14` (arguably, this should have been solved by conda or the relevant packages, but adding the dependency yourself could work around this problem).
-- add the envs lib folder directly to the path of the run-time loader of shared libraries. This could resolve linking problems finding the correct openmp library for instance:
-  ```sh
-  export LD_LIBRARY_PATH="$CONDA_PREFIX/lib/:$LD_LIBRARY_PATH"
-  ```
-- If you still have problems building the ISMRMRD examples, you could just switch them off:
+- If you have problems with a component that you don't need, you could of course switch it off, e.g. add to the `cmake` line `-DBUILD_Gadgetron=OFF -DBUILD_CIL=ON`. If you have problems building the ISMRMRD examples, you could just switch them off:
   ```sh
   cmake -DISMRMRD_EXTRA_CMAKE_ARGS:STRING="-DBUILD_EXAMPLES:BOOL=OFF" -B .
-  cmake --build . --config Release
+  ```
+
+- When using clang (e.g. on MacOS), add `llvm-openmp`. On other systems, if OpenMP support is not found, you could try to add `libgomp`.
+
+- On older Linux, e.g. Ubuntu 20.04, you might have some linking problems. You can try the following work-arounds:
+  - add `sysroot_linux-64` to the list of conda packages. This could resolve linking problems with the system GLIBC being older than what was used to build certain conda packages. An example error is `undefined reference to memcpy@GLIBC_2.14` (arguably, this should have been solved by conda or the relevant packages, but adding the dependency yourself could work around this problem).
+  - add the envs lib folder directly to the path of the run-time loader of shared libraries. This could resolve linking problems finding the correct openmp library for instance:
+  ```sh
+  export LD_LIBRARY_PATH="$CONDA_PREFIX/lib/:$LD_LIBRARY_PATH"
   ```
 - If you have problems with a conda package that we can build ourselves, you can do that as opposed to the above, e.g. when experiencing problems with parallelproj:
   ```sh
