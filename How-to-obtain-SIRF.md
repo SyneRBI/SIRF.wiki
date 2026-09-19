@@ -13,10 +13,13 @@ more integrated with your own OS.
 * Using a Python IDE is possible depending on your host OS, preferred IDE, and whether you need the IDE installed in the host, in the container, or both.
 * See [SIRF using Docker](https://github.com/SyneRBI/SIRF-SuperBuild/tree/master/docker/README.md) for more information, including installation instructions.
 
-
 ## A Virtual Machine
 A [VM](https://en.wikipedia.org/wiki/Virtual_machine) for VirtualBox running Ubuntu with everything pre-installed.
 * [Download/install/usage information](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/VirtualBox/documentation/README.md)
+
+## Devcontainer and Visual Studio Code
+A [devcontainer](https://code.visualstudio.com/docs/devcontainers/containers) allows code development in an isolated environment.
+* [usage information](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#running-sirf-in-a-devcontainer)
 
 ## Building the software yourself
 This will give you the most flexibility and best performance, but needs more work to get you going. Only try this if you know what you are doing...
@@ -24,4 +27,4 @@ This will give you the most flexibility and best performance, but needs more wor
 * [[Rebuilding after upgrades ]]
 
 ## Conda
-* coming soon
+* STIR is on conda-forge, but SIRF not yet. Sorry.
