@@ -1,5 +1,7 @@
 # How to get SIRF
-We provide several different ways to install SIRF and 1 way to run it in the cloud, all with different advantages.
+We provide several different ways to install SIRF and 1 way to run it in the cloud, all with different advantages. They are roughly ordered from "user only" to "developer".
+
+Note that the distributions below also give you access to [STIR](https://stir.sourceforge.net/), although sometimes a bit more work is needed for full STIR functionality.
 
 ## Running in GitHub Codespaces
 You can run the SIRF-Exercises directly in the cloud without any set-up, if you have a GitHub account, see
