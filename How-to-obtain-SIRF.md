@@ -27,4 +27,4 @@ This will give you the most flexibility and best performance, but needs more wor
 * [[Rebuilding after upgrades ]]
 
 ## Conda
-* STIR is on conda-forge, but SIRF not yet. Sorry.
+* STIR is on conda-forge, see [instructions](https://github.com/UCL/STIR/wiki/Installing-STIR-with-conda), but SIRF not yet. Coming soon!
