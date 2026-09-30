@@ -16,6 +16,8 @@ more integrated with your own OS.
 * See [SIRF using Docker](https://github.com/SyneRBI/SIRF-SuperBuild/tree/master/docker/README.md) for more information, including installation instructions.
 
 ## A Virtual Machine
+**Note**: our VM is currently out-of-date. Hopefully we will be able to upload a new one soon.
+
 A [VM](https://en.wikipedia.org/wiki/Virtual_machine) for VirtualBox running Ubuntu with everything pre-installed.
 * [Download/install/usage information](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/VirtualBox/documentation/README.md)
 
