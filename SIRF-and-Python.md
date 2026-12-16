@@ -19,9 +19,9 @@ set the CMake variable PYTHON_EXECUTABLE (use an absolute path!). For instance,
 ```
     # find out where python3 sits
     which python3
-    cmake -DPYTHON_EXECUTABLE=/wherever/it/was/python3
+    cmake -DPython_EXECUTABLE=/wherever/it/was/python3
 ```
-If that fails, set both `PYTHON_LIBRARY` and `PYTHON_INCLUDE_DIR`.
+If that fails, set both `Python_LIBRARIES` and `Python_INCLUDE_DIRS`.
 On many systems `python-config` or `python3-config` can help (but [not when using Anaconda](https://github.com/ContinuumIO/anaconda-issues/issues/1009)).
 
 Please make sure that you always use the Python version that you used to build SIRF.
@@ -36,8 +36,8 @@ $ python3-config --cflags
 ```
 This tells you that appropriate settings are
 ```
-PYTHON_LIBRARY=/usr/lib/x86_64-linux-gnu/libpython3.4m.so
-PYTHON_INCLUDE_DIR=/usr/include/python3.4m
+Python_LIBRARIES=/usr/lib/x86_64-linux-gnu/libpython3.4m.so
+Python_INCLUDE_DIRS=/usr/include/python3.4m
 ```
 
 ## MacOS and brew
@@ -63,9 +63,9 @@ Note that specifying `PYTHON_EXECUTABLE=/usr/local/bin/python` for CMake will sa
 
 After building and installing SIRF with the SuperBuild, several environment files for different shells (such as bash and csh) are created. These files contain all the necessary information about the binary installation to avoid conflicts of versions of software. 
 
-Before using SIRF, these files should be sourced in a shell session. In particular, they set the variables 
+Before using SIRF, these files should be sourced in a shell session. In particular, they set the variables
 
-* `SIRF_PYTHON_EXECUTABLE` which points to the python executable that was used during the build. 
+* `SIRF_PYTHON_EXECUTABLE` which points to the python executable that was used during the build.
 * `PYTHONPATH` which points to the location of the python modules for SIRF
 
 # Python packages
@@ -75,7 +75,9 @@ Use the [SIRF `requirements.txt`](../blob/master/requirements.txt) to install pa
 We also recommend a Python IDE, e.g. `spyder` or VS Code.
 
 ## Using pip
-If you are using `pip install` (either with the SuperBuild or manually installing the dependencies of SIRF), you need to ensure that the same version of python is used throughout the installation. Assuming that this executable is stored in `SIRF_PYTHON_EXECUTABLE`,
+If you are using `pip install` (either with the SuperBuild or manually installing the dependencies of SIRF), you need to ensure that the same version of python is used for this as will be used throughout the installation.
+
+You can/should specify the python executable that you want to use for pip by replacing the `pip install` command with `/path/to/desired/python/executable -m pip install`. Assuming that this executable is stored in `SIRF_PYTHON_EXECUTABLE`,
 the following might work:
 ```
 $SIRF_PYTHON_EXECUTABLE -m pip install --upgrade pip setuptools wheel
@@ -94,9 +96,9 @@ sudo apt-get install python-scipy  python-docopt python-numpy python-h5py python
 
 # Run-time conflicts with shared libraries
 
-Despite best efforts, it is possible that SIRF is compiled using a version of a library that is 
+Despite best efforts, it is possible that SIRF is compiled using a version of a library that is
 different from what is used by Python itself, for example if you compile SIRF with a more recent
-compiler than your normal system compiler. CMake should normally 
+compiler than your normal system compiler. CMake should normally
 warn you about this with something like
 ```
   Cannot generate a safe runtime search path for target _pysirfreg because
