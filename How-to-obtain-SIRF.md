@@ -21,6 +21,33 @@ more integrated with your own OS.
 A [VM](https://en.wikipedia.org/wiki/Virtual_machine) for VirtualBox running Ubuntu with everything pre-installed.
 * [Download/install/usage information](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/VirtualBox/documentation/README.md)
 
+## Conda
+Available for CPU, CUDA 12/13, and Linux/Windows/Mac. Problems? [Report issues here](https://github.com/SyneRBI/SIRF-SuperBuild/issues/1050).
+
+dependency | `-c` channel
+--|--
+`synerbi/label/dev::sirf` | `synerbi`
+[`stir`](https://github.com/UCL/STIR/wiki/Installing-STIR-with-conda) | `conda-forge`
+**————— optional —————** |
+[`sirf-data`](https://github.com/SyneRBI/SIRF_data) | `synerbi`
+[`sirf-contrib`](https://github.com/SyneRBI/SIRF-Contribs) | `synerbi`
+[`sirf-exercises`](https://github.com/SyneRBI/SIRF-Exercises) | `synerbi`
+[`ccpi/label/dev::cil`](https://github.com/TomographicImaging/CIL/#conda) | `ccpi`
+[`ccpi-regulariser`](https://github.com/TomographicImaging/CCPi-Regularisation-Toolkit#installation) (requires CUDA GPU) | `ccpi`
+[`pet-rd-tools`](https://github.com/conda-forge/pet-rd-tools-feedstock/) | `conda-forge`
+[`ismrmrd`, `siemens_to_ismrmrd`, etc](https://github.com/SyneRBI/abandonware-feedstocks) | `synerbi`
+[`tomophantom`](https://dkazanc.github.io/TomoPhantom/howto/installation.html) | `httomo`
+[`gadgetron`](https://github.com/SyneRBI/gadgetron/blob/synerbi/conda/recipe.yaml) | `synerbi`
+
+
+e.g. for SIRF & CIL:
+
+```sh
+conda install -c conda-forge -c ccpi -c synerbi synerbi/label/dev::sirf ccpi/label/dev::cil
+```
+
+We will drop the `*/label/dev::` prefixes once enough people confirm that the packages are stable.
+
 ## Devcontainer and Visual Studio Code
 A [devcontainer](https://code.visualstudio.com/docs/devcontainers/containers) allows code development in an isolated environment.
 * [usage information](https://github.com/SyneRBI/SIRF-SuperBuild/blob/master/README.md#running-sirf-in-a-devcontainer)
@@ -29,6 +56,3 @@ A [devcontainer](https://code.visualstudio.com/docs/devcontainers/containers) al
 This will give you the most flexibility and best performance, but needs more work to get you going. Only try this if you know what you are doing...
 * [[Installation instructions ]]
 * [[Rebuilding after upgrades ]]
-
-## Conda
-* STIR is on conda-forge, see [instructions](https://github.com/UCL/STIR/wiki/Installing-STIR-with-conda), but SIRF not yet. Coming soon!
