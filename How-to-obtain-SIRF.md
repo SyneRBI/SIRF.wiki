@@ -24,6 +24,8 @@ A [VM](https://en.wikipedia.org/wiki/Virtual_machine) for VirtualBox running Ubu
 ## Conda
 Available for CPU, CUDA 12/13, and Linux/Windows/Mac. Problems? [Report issues here](https://github.com/SyneRBI/SIRF-SuperBuild/issues/1050).
 
+We recommend installing [Miniforge](https://conda-forge.org/download/), but Anaconda, mamba etc should all work. Of course, you will want to install SIRF in a [conda environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html).
+
 dependency | `-c` channel
 --|--
 `synerbi/label/dev::sirf` | `synerbi`
@@ -43,7 +45,7 @@ dependency | `-c` channel
 e.g. for SIRF & CIL:
 
 ```sh
-conda install -c conda-forge -c ccpi -c synerbi synerbi/label/dev::sirf ccpi/label/dev::cil
+conda create -n sirfenv -c conda-forge -c ccpi -c synerbi synerbi/label/dev::sirf ccpi/label/dev::cil
 ```
 
 We will drop the `*/label/dev::` prefixes once enough people confirm that the packages are stable.
