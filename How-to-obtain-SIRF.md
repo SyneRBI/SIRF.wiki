@@ -47,6 +47,7 @@ e.g. for SIRF & CIL:
 ```sh
 conda create -n sirfenv -c conda-forge -c ccpi -c synerbi synerbi/label/dev::sirf ccpi/label/dev::cil
 ```
+(as usual, you will likely want to add `matplotlib` and any other packages that you need to the line above).
 
 We will drop the `*/label/dev::` prefixes once enough people confirm that the packages are stable.
 
